@@ -38,12 +38,12 @@ Files:
 | `intake/server.mjs` | Local HTTP API used by the n8n workflow and synthetic tests. Binds `127.0.0.1` by default and requires a configured API token on every non-`/health` route. |
 | `intake/cli.mjs` | Reproducible synthetic demo, ingest, query, stats, purge and serve commands. |
 | `intake/n8n/overseas-opportunity-intake.n8n.json` | Importable n8n workflow with email trigger, synthetic webhook test entry, subject filter, core HTTP call, retry/error log and status routes. |
-| `intake/fixtures/` | Synthetic-only email envelopes: valid mixed categories, invalid anonymous customer and corrected signal replay. |
+| `intake/fixtures/` | Synthetic-only email envelopes plus the Issue #59 public research sample fixture (conservatively mapped, with optional public `phone` values). |
 | `tests/overseas-intake.test.mjs` | Automated contract, idempotency, quarantine/replay, query isolation, persistence, n8n JSON and HTTP end-to-end tests. |
 
 ## 3. Data contract and field mapping
 
-The authoritative contract is [`docs/gpt-overseas-opportunity-email-data-format.md`](gpt-overseas-opportunity-email-data-format.md) (merged in PR #58 and corrected by PR #60).
+The authoritative contract is [`docs/gpt-overseas-opportunity-email-data-format.md`](gpt-overseas-opportunity-email-data-format.md) (merged in PR #58 and corrected by PR #60; the optional `phone` field is added in PR #61 and remains backward-compatible with emails that omit it).
 
 ### Subject formats
 
@@ -66,7 +66,7 @@ The email body must contain **exactly one** fenced ```` ```json ```` code block.
 | `record_type` | `record_type` | `customer`, `supplier`, `procurement_signal` or `data_source`. |
 | `company` | `company` | Required for `customer`, `supplier` and `data_source`; may be empty for an anonymous signal. |
 | `country` | `country` | Preserved for query isolation. |
-| `contact_name`, `email`, `website` | same columns | Contact evidence; `email` must be valid when non-empty; URLs must be direct HTTP(S) URLs, never Google redirect links. |
+| `contact_name`, `email`, `phone`, `website` | same columns | Contact evidence; `email` must be valid when non-empty; `phone` is optional (missing/empty stored as `""`) and, when present, must be a phone number using digits with optional `+`, spaces, dashes or parentheses; URLs must be direct HTTP(S) URLs, never Google redirect links. |
 | `demand` | `demand` | Preserved lead/source detail. |
 | `product_line` | `product_line` | Empty or one of the 7 enum values: 电力配件、光伏配件、热泵及配件、储能配套配件、液冷组件、消防模块、定制机床加工. |
 | `source_url` | `source_url` | Required direct URL; provenance is always retained. |
@@ -92,13 +92,14 @@ Overseas demand and Chinese supply records are stored and queried as separate ca
 
 ### Business-rule enforcement
 
-- Anonymous, company-less, contact-less, low-confidence (`confidence < 0.6`) or `待核实` company leads cannot be `customer` or `supplier`; validation fails with an actionable error instead of silently reclassifying or storing them.
+- Anonymous, company-less, contact-less (`contact_name`, `email`, `phone`, `website` all empty), low-confidence (`confidence < 0.6`) or `待核实` company leads cannot be `customer` or `supplier`; validation fails with an actionable error instead of silently reclassifying or storing them.
 - `procurement_signal` must use `verification_status = 待核实` and `outreach_eligible = false`.
-- `data_source` keeps `contact_name` and `email` empty, has a source title in `company`, a direct `website` URL and `outreach_eligible = false`; its status may be `已核实` or `待核实`.
+- `data_source` keeps `contact_name`, `email` and `phone` empty, has a source title in `company`, a direct `website` URL and `outreach_eligible = false`; its status may be `已核实` or `待核实`.
+- `phone` is optional in incoming JSON; missing values are normalized to `""`, and existing local SQLite files are migrated by adding the `phone` column. A valid phone counts as a contact channel, but `outreach_eligible` still requires a valid email.
 - Google redirect URLs (`google.*/url?q=...`) are rejected with `SOURCE_URL_GOOGLE_REDIRECT` / `URL_GOOGLE_REDIRECT`.
 - Subject and body validation errors quarantine the entire message atomically: no partial record is inserted.
 
-Actionable error codes include `SUBJECT_UNSUPPORTED`, `SUBJECT_DATE_INVALID`, `JSON_BLOCK_MISSING`, `JSON_BLOCK_MULTIPLE`, `JSON_BLOCK_MALFORMED`, `JSON_INVALID`, `JSON_NOT_OBJECT`, `FIELD_MISSING`, `FIELD_TYPE_INVALID`, `RECORD_TYPE_INVALID`, `PRODUCT_LINE_INVALID`, `VERIFICATION_STATUS_INVALID`, `RECORD_DATE_INVALID`, `URL_INVALID`, `SOURCE_URL_GOOGLE_REDIRECT`, `EMAIL_INVALID`, `CONFIDENCE_OUT_OF_RANGE`, `ANONYMOUS_MUST_BE_PROCUREMENT_SIGNAL`, `MISSING_CONTACT_MUST_BE_PROCUREMENT_SIGNAL`, `LOW_CONFIDENCE_MUST_BE_PROCUREMENT_SIGNAL`, `UNVERIFIED_MUST_BE_PROCUREMENT_SIGNAL`, `OUTREACH_ELIGIBLE_INVALID`, `DATA_SOURCE_CONTACT_MUST_BE_EMPTY`, `PROCUREMENT_SIGNAL_MUST_BE_PENDING` and `EVIDENCE_REQUIRED`. Each error carries `code`, `path` and `message`.
+Actionable error codes include `SUBJECT_UNSUPPORTED`, `SUBJECT_DATE_INVALID`, `JSON_BLOCK_MISSING`, `JSON_BLOCK_MULTIPLE`, `JSON_BLOCK_MALFORMED`, `JSON_INVALID`, `JSON_NOT_OBJECT`, `FIELD_MISSING`, `FIELD_TYPE_INVALID`, `RECORD_TYPE_INVALID`, `PRODUCT_LINE_INVALID`, `VERIFICATION_STATUS_INVALID`, `RECORD_DATE_INVALID`, `URL_INVALID`, `SOURCE_URL_GOOGLE_REDIRECT`, `EMAIL_INVALID`, `PHONE_INVALID`, `CONFIDENCE_OUT_OF_RANGE`, `ANONYMOUS_MUST_BE_PROCUREMENT_SIGNAL`, `MISSING_CONTACT_MUST_BE_PROCUREMENT_SIGNAL`, `LOW_CONFIDENCE_MUST_BE_PROCUREMENT_SIGNAL`, `UNVERIFIED_MUST_BE_PROCUREMENT_SIGNAL`, `OUTREACH_ELIGIBLE_INVALID`, `DATA_SOURCE_CONTACT_MUST_BE_EMPTY`, `PROCUREMENT_SIGNAL_MUST_BE_PENDING` and `EVIDENCE_REQUIRED`. Each error carries `code`, `path` and `message`.
 
 ## 4. Idempotency, quarantine and replay
 
@@ -163,12 +164,12 @@ The synthetic demo uses `intake/fixtures/valid-mixed-email.json` (1 customer, 1 
 
 ### Issue #59 public research sample fixture
 
-`intake/fixtures/real-public-sample-2026-12-21.json` maps the 2026-12-21 public research sample from Issue #59 (27 records) conservatively under the PR #58/#60 contract:
+`intake/fixtures/real-public-sample-2026-12-21.json` maps the 2026-12-21 public research sample from Issue #59 (27 records) conservatively under the PR #58/#60 contract with the optional `phone` field added in PR #61:
 
 - 12 Chinese manufacturers/factories → `supplier` / `china_supply` (`已核实` against their public official websites; independent identity/capacity/certification due diligence remains a separate step), with only explicitly published emails and websites.
 - 13 overseas channel/project organizations and 2 macro market signals → `procurement_signal` / `market_signal` / `待核实`, because the sample does not establish confirmed purchases from Chinese suppliers; none is misclassified as `customer` or marked `outreach_eligible`.
 - Provenance fields `source_url`, `record_date`, `observed_at`/`collected_at`, `country`, `product_line` and `evidence` are preserved for every record.
-- The contract has no phone field; phone numbers in the source sample are intentionally not forced into another field and are noted in the fixture's demand text where relevant. No contacts or dates were invented.
+- Publicly listed phone numbers from the source sample are stored in the optional `phone` field (11 of 27 records: 9 Chinese suppliers plus Thermal Earth and Hawco); records without a published phone store `""`. No contacts, phone numbers or dates were invented.
 
 ## 6. n8n workflow setup
 

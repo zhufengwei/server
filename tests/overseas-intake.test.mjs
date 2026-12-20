@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
@@ -165,12 +166,16 @@ test("valid mixed fixture classifies and stores four categories separately", () 
     assert.equal(queryRecords(store, { category: "market_signal" })[0].company, "");
     assert.equal(queryRecords(store, { category: "data_source" })[0].company, "Example Solar Leads Directory (Synthetic)");
     const storedCustomer = queryRecords(store, { category: "overseas_demand" })[0];
+    assert.equal(storedCustomer.phone, "+49 30 0000000");
     assert.equal(storedCustomer.outreach_eligible, true);
     assert.ok(storedCustomer.source_url.startsWith("https://"));
     assert.ok(storedCustomer.evidence.includes("Synthetic fixture"));
     assert.equal(storedCustomer.collected_at, "2026-12-21T03:10:00.000Z");
     assert.equal(storedCustomer.observed_at, "2026-12-21T01:00:00.000Z");
+    const supplierRecord = queryRecords(store, { category: "china_supply" })[0];
+    assert.equal(supplierRecord.phone, "+86 000 00000000");
     const signal = queryRecords(store, { category: "market_signal" })[0];
+    assert.equal(signal.phone, "");
     assert.equal(signal.outreach_eligible, false);
     assert.equal(signal.verification_status, "待核实");
     assert.equal(store.getSummary().messages.accepted, 1);
@@ -305,6 +310,79 @@ test("anonymous or incomplete customers are rejected instead of entering custome
     const stored = queryRecords(store, { category: "overseas_demand" })[0];
     assert.equal(stored.outreach_eligible, false);
     assert.equal(stored.email, "");
+  } finally {
+    store.close();
+  }
+});
+
+test("optional phone is validated, stored, backward-compatible and can be a contact channel", () => {
+  const store = createSqliteStore(":memory:");
+  try {
+    const legacySupplier = supplier({
+      company: "Legacy No Phone Supplier (Synthetic)",
+      email: "legacy@example-factory.example",
+      website: "https://legacy.example-factory.example",
+      source_url: "https://legacy.example-factory.example/catalog",
+    });
+    const legacyResult = ingestEmail(
+      makeEnvelope([legacySupplier], { email_summary: "合成测试：旧邮件不含 phone 字段。" }),
+      { store },
+    );
+    assert.equal(legacyResult.status, "accepted");
+    const legacyStored = queryRecords(store, { category: "china_supply" }).find((record) =>
+      record.company.startsWith("Legacy No Phone"),
+    );
+    assert.equal(legacyStored.phone, "");
+
+    const phoneOnlySupplier = supplier({
+      company: "Phone Only Factory (Synthetic)",
+      contact_name: "",
+      email: "",
+      website: "",
+      phone: "+86 755 00000000",
+      source_url: "https://example-factory.example/phone-only",
+    });
+    const phoneOnlyCustomer = customer({
+      company: "Phone Only Buyer (Synthetic)",
+      email: "",
+      phone: "+49 30 0000000",
+      outreach_eligible: false,
+    });
+    const phoneResult = ingestEmail(
+      makeEnvelope([phoneOnlySupplier, phoneOnlyCustomer], {
+        email_summary: "合成测试：仅公开电话的联系方式应可入库。",
+      }),
+      { store },
+    );
+    assert.equal(phoneResult.status, "accepted");
+    const storedSupplier = queryRecords(store, { category: "china_supply" }).find(
+      (record) => record.company === "Phone Only Factory (Synthetic)",
+    );
+    assert.equal(storedSupplier.phone, "+86 755 00000000");
+    const storedCustomer = queryRecords(store, { category: "overseas_demand" })[0];
+    assert.equal(storedCustomer.phone, "+49 30 0000000");
+    assert.equal(storedCustomer.outreach_eligible, false);
+
+    const invalidCases = [
+      ["phone contains label text", supplier({ phone: "WhatsApp +86 151 6777 7322" }), "PHONE_INVALID", "records[0].phone"],
+      ["phone too short", supplier({ phone: "123" }), "PHONE_INVALID", "records[0].phone"],
+      ["phone wrong type", supplier({ phone: 8613800000000 }), "FIELD_TYPE_INVALID", "records[0].phone"],
+      ["data source phone must be empty", dataSource({ phone: "+86 10 00000000" }), "DATA_SOURCE_CONTACT_MUST_BE_EMPTY", "records[0].contact_name"],
+    ];
+    for (const [name, record, code, pathValue] of invalidCases) {
+      const badStore = createSqliteStore(":memory:");
+      try {
+        const result = ingestEmail(makeEnvelope([record], { email_summary: "合成测试：非法电话校验。" }), {
+          store: badStore,
+        });
+        assert.equal(result.status, "quarantined", name);
+        const error = result.errors.find((item) => item.code === code);
+        assert.ok(error, `${name}: expected ${code}, got ${JSON.stringify(result.errors)}`);
+        assert.equal(error.path, pathValue, name);
+      } finally {
+        badStore.close();
+      }
+    }
   } finally {
     store.close();
   }
@@ -579,15 +657,81 @@ test("Issue 59 real public sample fixture maps conservatively with provenance an
     assert.equal(solarJuice.category, "market_signal");
     const thermalEarth = all.find((record) => record.company === "Thermal Earth");
     assert.equal(thermalEarth.email, "trade@thermalearth.co.uk");
+    assert.equal(thermalEarth.phone, "+44 1269 833100");
     assert.equal(thermalEarth.verification_status, "待核实");
     const gmcc = all.find((record) => record.company === "GMCC");
     assert.equal(gmcc.category, "china_supply");
     assert.equal(gmcc.email, "gmccwelling@chinagmcc.com");
+    assert.equal(gmcc.phone, "");
+
+    assert.equal(all.filter((record) => record.phone !== "").length, 11);
+    assert.equal(
+      all.filter((record) => record.record_type === "supplier" && record.phone !== "").length,
+      9,
+    );
+    const ggldf = all.find((record) => record.company.includes("GGLDF"));
+    assert.equal(ggldf.phone, "+86 15825688289");
+    const furen = all.find((record) => record.company === "Jiangsu Furen Energy Technology");
+    assert.equal(furen.phone, "400-828-0555");
+    const worldPrecision = all.find((record) => record.company === "World Precision Part");
+    assert.equal(worldPrecision.phone, "+86 769 8920 2266");
+    const treasun = all.find((record) => record.company.includes("Treasun"));
+    assert.equal(treasun.phone, "");
     const taihan = all.find((record) => record.company === "Taihan Cable");
     assert.equal(taihan.record_type, "procurement_signal");
     assert.equal(taihan.category, "market_signal");
   } finally {
     store.close();
+  }
+});
+
+test("existing SQLite databases without phone are migrated in place", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "nomi-intake-migrate-"));
+  const dbPath = path.join(dir, "legacy.sqlite");
+  try {
+    const legacy = new DatabaseSync(dbPath);
+    legacy.exec(`
+      CREATE TABLE records (
+        idempotency_key TEXT PRIMARY KEY,
+        message_key TEXT NOT NULL,
+        record_type TEXT NOT NULL,
+        category TEXT NOT NULL,
+        company TEXT NOT NULL DEFAULT '',
+        country TEXT NOT NULL DEFAULT '',
+        contact_name TEXT NOT NULL DEFAULT '',
+        email TEXT NOT NULL DEFAULT '',
+        website TEXT NOT NULL DEFAULT '',
+        demand TEXT NOT NULL DEFAULT '',
+        product_line TEXT NOT NULL DEFAULT '',
+        source_url TEXT NOT NULL,
+        record_date TEXT NOT NULL DEFAULT '',
+        confidence REAL NOT NULL,
+        verification_status TEXT NOT NULL,
+        outreach_eligible INTEGER NOT NULL,
+        evidence TEXT NOT NULL,
+        source_ref TEXT,
+        observed_at TEXT,
+        collected_at TEXT NOT NULL
+      );
+    `);
+    legacy.close();
+
+    const store = createSqliteStore(dbPath);
+    try {
+      const columns = store.db.prepare("PRAGMA table_info(records)").all().map((column) => column.name);
+      assert.ok(columns.includes("phone"));
+      const result = ingestEmail(loadFixture("valid-mixed-email.json"), {
+        store,
+        now: "2026-12-21T06:30:00.000Z",
+      });
+      assert.equal(result.status, "accepted");
+      const stored = queryRecords(store, { category: "china_supply" })[0];
+      assert.equal(stored.phone, "+86 000 00000000");
+    } finally {
+      store.close();
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 

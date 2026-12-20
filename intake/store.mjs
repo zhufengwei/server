@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS records (
   country TEXT NOT NULL DEFAULT '',
   contact_name TEXT NOT NULL DEFAULT '',
   email TEXT NOT NULL DEFAULT '',
+  phone TEXT NOT NULL DEFAULT '',
   website TEXT NOT NULL DEFAULT '',
   demand TEXT NOT NULL DEFAULT '',
   product_line TEXT NOT NULL DEFAULT '',
@@ -85,6 +86,7 @@ function rowToRecord(row) {
     country: row.country,
     contact_name: row.contact_name,
     email: row.email,
+    phone: row.phone ?? "",
     website: row.website,
     demand: row.demand,
     product_line: row.product_line,
@@ -135,6 +137,14 @@ export class SqliteIntakeStore {
       this.db.exec("PRAGMA journal_mode = WAL");
     }
     this.db.exec(SCHEMA);
+    this.migrate();
+  }
+
+  migrate() {
+    const columns = this.db.prepare("PRAGMA table_info(records)").all();
+    if (!columns.some((column) => column.name === "phone")) {
+      this.db.exec("ALTER TABLE records ADD COLUMN phone TEXT NOT NULL DEFAULT ''");
+    }
   }
 
   close() {
@@ -283,9 +293,9 @@ export class SqliteIntakeStore {
       .prepare(
         `INSERT OR IGNORE INTO records (
           idempotency_key, message_key, record_type, category, company, country, contact_name, email,
-          website, demand, product_line, source_url, record_date, confidence, verification_status,
+          phone, website, demand, product_line, source_url, record_date, confidence, verification_status,
           outreach_eligible, evidence, source_ref, observed_at, collected_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .run(
         record.idempotency_key,
@@ -296,6 +306,7 @@ export class SqliteIntakeStore {
         record.country,
         record.contact_name,
         record.email,
+        record.phone ?? "",
         record.website,
         record.demand,
         record.product_line,

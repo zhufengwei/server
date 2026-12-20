@@ -27,6 +27,7 @@ export const RECORD_FIELDS = [
   "country",
   "contact_name",
   "email",
+  "phone",
   "website",
   "demand",
   "product_line",
@@ -38,12 +39,15 @@ export const RECORD_FIELDS = [
   "evidence",
 ];
 
+export const OPTIONAL_RECORD_FIELDS = new Set(["phone"]);
+
 export const STRING_RECORD_FIELDS = [
   "record_type",
   "company",
   "country",
   "contact_name",
   "email",
+  "phone",
   "website",
   "demand",
   "product_line",
@@ -59,6 +63,7 @@ const SUBJECT_PATTERNS = [
 ];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_REGEX = /^[0-9+()\-.\s]{6,32}$/;
 
 export function isPlainObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -112,6 +117,13 @@ export function validateSubject(value) {
 
 export function validateEmailAddress(value) {
   return typeof value === "string" && EMAIL_REGEX.test(value.trim());
+}
+
+export function validatePhoneNumber(value) {
+  const phone = typeof value === "string" ? value.trim() : "";
+  if (!phone || !PHONE_REGEX.test(phone)) return false;
+  const digits = phone.replace(/\D/g, "");
+  return digits.length >= 6 && digits.length <= 20;
 }
 
 export function validateDirectUrl(value) {
@@ -170,6 +182,7 @@ export function validateRecord(raw, index) {
   let structurallyValid = true;
   for (const field of RECORD_FIELDS) {
     if (!Object.prototype.hasOwnProperty.call(raw, field)) {
+      if (OPTIONAL_RECORD_FIELDS.has(field)) continue;
       errors.push(makeError("FIELD_MISSING", `${path}.${field}`, `Missing required field: ${field}`));
       structurallyValid = false;
       continue;
@@ -273,6 +286,17 @@ export function validateRecord(raw, index) {
     );
   }
 
+  const phoneValid = record.phone === "" || validatePhoneNumber(record.phone);
+  if (!phoneValid) {
+    errors.push(
+      makeError(
+        "PHONE_INVALID",
+        `${path}.phone`,
+        "phone must be a valid phone number (digits with optional +, spaces, dashes or parentheses) or an empty string",
+      ),
+    );
+  }
+
   if (record.website !== "") {
     const websiteCheck = validateDirectUrl(record.website);
     if (!websiteCheck.ok) {
@@ -311,7 +335,9 @@ export function validateRecord(raw, index) {
 
   const hasCompany = record.company.length > 0;
   const hasEmail = record.email !== "" && emailValid;
-  const hasContact = hasEmail || record.contact_name.length > 0 || record.website.length > 0;
+  const hasPhone = record.phone !== "" && phoneValid;
+  const hasContact =
+    hasEmail || hasPhone || record.contact_name.length > 0 || record.website.length > 0;
 
   if (recordType === "customer") {
     if (!hasCompany) {
@@ -328,7 +354,7 @@ export function validateRecord(raw, index) {
         makeError(
           "MISSING_CONTACT_MUST_BE_PROCUREMENT_SIGNAL",
           `${path}.record_type`,
-          "customer requires a contact name, valid email, or website; otherwise use procurement_signal",
+          "customer requires a contact name, valid email, phone, or website; otherwise use procurement_signal",
         ),
       );
     }
@@ -374,7 +400,7 @@ export function validateRecord(raw, index) {
         makeError(
           "MISSING_CONTACT_MUST_BE_PROCUREMENT_SIGNAL",
           `${path}.record_type`,
-          "supplier requires a contact name, valid email, or website; otherwise use procurement_signal",
+          "supplier requires a contact name, valid email, phone, or website; otherwise use procurement_signal",
         ),
       );
     }
@@ -443,12 +469,12 @@ export function validateRecord(raw, index) {
         ),
       );
     }
-    if (record.contact_name !== "" || record.email !== "") {
+    if (record.contact_name !== "" || record.email !== "" || record.phone !== "") {
       errors.push(
         makeError(
           "DATA_SOURCE_CONTACT_MUST_BE_EMPTY",
           `${path}.contact_name`,
-          "data_source must leave contact_name and email empty",
+          "data_source must leave contact_name, email and phone empty",
         ),
       );
     }
