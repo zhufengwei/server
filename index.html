@@ -734,11 +734,12 @@
           <p class="error" id="message-err"></p>
         </div>
         <div class="form-actions">
-          <button class="btn btn-dark" type="submit" data-i18n="form.submit">Prepare my inquiry</button>
+          <button class="btn btn-dark" type="button" id="prepareInquiryBtn" data-i18n="form.submit">Prepare my inquiry</button>
           <button class="btn btn-ghost" type="button" id="resetBtn" style="color:var(--navy);border-color:var(--line)" data-i18n="form.reset">Clear form</button>
         </div>
         <div class="form-status" id="formStatus" role="status" aria-live="polite" tabindex="-1"></div>
         <p class="fineprint" data-i18n="form.privacy">This is a static website with no server-side form handler. Nothing you type is uploaded or stored by this page. After validation, you can copy or download the inquiry summary yourself.</p>
+        <noscript><p class="fineprint" data-i18n="form.noscript">JavaScript is disabled. This local form cannot prepare a summary, and no information will be submitted.</p></noscript>
         <p class="fineprint" data-i18n="form.sensitive">Do not enter trade secrets, unpublished drawings, passwords, identity numbers, bank details or personal data about your customers. This form is not a secure document-transfer channel.</p>
       </form>
     </div>
@@ -1032,6 +1033,7 @@
     "form.submit":"生成我的咨询内容",
     "form.reset":"清空表单",
     "form.privacy":"这是一个静态网站，没有服务端表单处理程序。您输入的内容不会被本页面上传或保存；通过校验后，您可以自行复制或下载咨询摘要。",
+    "form.noscript":"当前浏览器未启用 JavaScript，无法生成本地咨询摘要；表单不会提交任何信息。",
     "form.sensitive":"请勿填写商业秘密、未公开图纸、密码、身份证件号码、银行信息或客户个人资料。本表单不是安全的文件传输渠道。",
     "footer.about":"面向中国制造商的出口增长服务：市场研究、买家与渠道梳理、认证准备、出口型线上形象与就绪评估。我们是服务机构，不是供应商数据库。",
     "footer.nav":"本页导航",
@@ -1090,6 +1092,7 @@
   var form = document.getElementById("inquiryForm");
   var status = document.getElementById("formStatus");
   var resetBtn = document.getElementById("resetBtn");
+  var prepareBtn = document.getElementById("prepareInquiryBtn");
   var yearEl = document.getElementById("year");
   yearEl.textContent = String(new Date().getFullYear());
 
@@ -1182,8 +1185,7 @@
 
   function isEmail(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); }
 
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
+  prepareBtn.addEventListener("click", function(){
     status.className = "form-status";
     status.innerHTML = "";
     if (!validate()){

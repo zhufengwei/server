@@ -764,11 +764,12 @@
           <p class="error" id="message-err"></p>
         </div>
         <div class="form-actions">
-          <button class="btn btn-dark" type="submit">生成我的咨询内容</button>
+          <button class="btn btn-dark" type="button" id="prepareInquiryBtn">生成我的咨询内容</button>
           <button class="btn btn-ghost" type="button" id="resetBtn" style="color:var(--navy);border-color:var(--line)">清空表单</button>
         </div>
         <div class="form-status" id="formStatus" role="status" aria-live="polite" tabindex="-1"></div>
         <p class="fineprint">这是一个静态网站，没有服务端表单处理程序。您输入的内容不会被本页面上传或保存；通过校验后，您可以自行复制或下载咨询摘要。</p>
+        <noscript><p class="fineprint">当前浏览器未启用 JavaScript，无法生成本地咨询摘要；表单不会提交任何信息。</p></noscript>
         <p class="fineprint">请勿填写商业秘密、未公开图纸、密码、身份证件号码、银行信息或客户个人资料。本表单不是安全的文件传输渠道。</p>
       </form>
     </div>
@@ -840,6 +841,7 @@
   var form = document.getElementById("inquiryForm");
   var status = document.getElementById("formStatus");
   var resetBtn = document.getElementById("resetBtn");
+  var prepareBtn = document.getElementById("prepareInquiryBtn");
   var yearEl = document.getElementById("year");
   yearEl.textContent = String(new Date().getFullYear());
 
@@ -932,8 +934,7 @@
 
   function isEmail(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); }
 
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
+  prepareBtn.addEventListener("click", function(){
     status.className = "form-status";
     status.innerHTML = "";
     if (!validate()){

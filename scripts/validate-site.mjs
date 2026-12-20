@@ -613,10 +613,12 @@ if (!releaseGuardViewportMeta || !releaseGuardReducedMotion || !releaseGuardResp
 
 const releaseGuardInquiryFormTag = html.match(/<form\b([^>]*)id=["']inquiryForm["']([^>]*)>/i);
 const releaseGuardInquiryFormHasAction = releaseGuardInquiryFormTag && /\baction\s*=/i.test(releaseGuardInquiryFormTag[0]);
-const releaseGuardInquiryFormPreventsSubmission = /form\.addEventListener\(["']submit["'],\s*function\(e\)\s*\{\s*e\.preventDefault\(\)/.test(html);
-if (!releaseGuardInquiryFormTag || releaseGuardInquiryFormHasAction || !releaseGuardInquiryFormPreventsSubmission) {
-  fail("Inquiry form must remain local-only until an approved secure intake endpoint and privacy design exist");
-} else pass("Inquiry form remains local-only and does not post visitor data");
+const releaseGuardInquiryFormUsesLocalClick = /prepareBtn\.addEventListener\(["']click["']/.test(html);
+const releaseGuardPrepareButtonIsNonSubmit = /<button\b(?=[^>]*\bid=["']prepareInquiryBtn["'])(?=[^>]*\btype=["']button["'])[^>]*>/i.test(html);
+if (!releaseGuardInquiryFormTag || releaseGuardInquiryFormHasAction ||
+    !releaseGuardInquiryFormUsesLocalClick || !releaseGuardPrepareButtonIsNonSubmit) {
+  fail("Inquiry form must remain local-only and use a non-submitting JavaScript-only preparation control");
+} else pass("Inquiry form remains local-only and has no native submit path");
 
 const workflowConfig = readFileSync(".github/workflows/site-check.yml", "utf8");
 if (!workflowConfig.includes("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1") ||
@@ -722,6 +724,35 @@ function validateRoute(routeHtml, routeName, expectedLang) {
 }
 validateRoute(html, "English route", "en");
 validateRoute(localizedRouteHtml, "Chinese route", "zh-CN");
+
+
+function validateNoScriptFormSafety(routeHtml, routeName, expectedNotice) {
+  const start = routeHtml.indexOf('id="inquiryForm"');
+  const end = routeHtml.indexOf("</form>", start);
+  const form = start >= 0 && end > start ? routeHtml.slice(start, end) : "";
+  const prepare = form.match(/<button\b([^>]*)\bid=["']prepareInquiryBtn["'][^>]*>/i);
+  const noNativeSubmit = !/<button\b[^>]*\btype=["']submit["']/i.test(form) &&
+    !/\baction=["']/i.test(form) && !/\bmethod=["']/i.test(form);
+  const noScriptNotice = routeHtml.match(/<noscript>([\s\S]*?)<\/noscript>/i)?.[1] || "";
+  const clickHandler = routeHtml.includes('prepareBtn.addEventListener("click"');
+  const submitHandler = routeHtml.includes('form.addEventListener("submit"');
+  if (!form || !prepare || !/\btype=["']button["']/i.test(prepare[1]) ||
+      !noNativeSubmit || !clickHandler || submitHandler ||
+      !noScriptNotice.includes(expectedNotice)) {
+    fail(routeName + ": inquiry form must not natively submit and must explain its JavaScript-only behavior");
+  } else pass(routeName + ": no-script inquiry form cannot send field values through a native GET/POST submission");
+}
+validateNoScriptFormSafety(
+  html,
+  "English route",
+  "JavaScript is disabled. This local form cannot prepare a summary, and no information will be submitted."
+);
+validateNoScriptFormSafety(
+  localizedRouteHtml,
+  "Chinese route",
+  "当前浏览器未启用 JavaScript，无法生成本地咨询摘要；表单不会提交任何信息。"
+);
+
 
 
 const localizedSchemaMatch = localizedRouteHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
