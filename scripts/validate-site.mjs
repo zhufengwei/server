@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/illustrative-export-readiness-assessment.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -234,6 +234,23 @@ if (!buyerSection || !buyerTerms.every((term) => buyerSection.includes('data-i18
     !buyerSection.includes("current purchasing intent")) {
   fail("Industry-specific buyer mapping must cover all six sectors, buyer roles, fit evidence and intent boundary");
 } else pass("Industry-specific buyer mapping covers six industrial groups and avoids implying confirmed buyer intent");
+
+const certificationSample = readFileSync("docs/illustrative-certification-readiness-pack.md", "utf8");
+const certificationLower = certificationSample.toLowerCase();
+if (!certificationSample.includes("Hypothetical process example only") ||
+    !certificationSample.includes("Requirement-confirmation matrix") ||
+    !certificationLower.includes("independent qualified laboratory") ||
+    !certificationLower.includes("does not perform tests")) {
+  fail("Certification readiness sample is missing hypothetical labeling or independent-provider boundaries");
+} else pass("Certification readiness sample separates coordination from independent testing and certification");
+
+const leadPrivacy = readFileSync("docs/lead-intake-security-and-privacy-checklist.md", "utf8");
+if (!leadPrivacy.includes("current website form remains local-only") ||
+    !leadPrivacy.includes("Retention") ||
+    !leadPrivacy.includes("Incident response minimum") ||
+    !leadPrivacy.includes("Owner explicitly approves collection and deployment")) {
+  fail("Lead-intake privacy checklist is missing current-state, retention, incident or owner-approval controls");
+} else pass("Lead-intake checklist preserves local-only state and requires privacy, incident and owner gates");
 
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
