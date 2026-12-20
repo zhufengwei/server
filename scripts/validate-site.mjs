@@ -184,7 +184,7 @@ const launchChecklist = readFileSync("docs/website-launch-qa-checklist.md", "utf
 if (!launchChecklist.includes("Desktop and mobile") ||
     !launchChecklist.includes("Language and accessibility") ||
     !launchChecklist.includes("Inquiry form and privacy") ||
-    !launchChecklist.includes("Release authorization")) {
+    !launchChecklist.includes("release authorization")) {
   fail("Website launch QA checklist is missing critical manual acceptance gates");
 } else pass("Website launch QA checklist covers responsive, language, privacy and release gates");
 
