@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -317,6 +317,20 @@ if (!html.includes('id="formStatus" role="status" aria-live="polite"') ||
     !html.includes('t("Inquiry summary", "咨询摘要")')) {
   fail("Live feedback, mobile navigation or generated inquiry-summary accessibility labels are missing");
 } else pass("Live feedback, mobile navigation and generated summary have accessible names");
+
+const discoveryGuide = readFileSync("docs/client-discovery-and-proposal-worksheet.md", "utf8");
+const requiredDiscoverySections = [
+  "20–30 分钟需求访谈流程",
+  "四类服务的关键追问",
+  "客户适配度与承接判断",
+  "报价拆分方法（不填虚构单价）",
+  "项目范围确认单（复制填写）",
+  "开始条件",
+  "未经客户书面许可"
+];
+if (!requiredDiscoverySections.every((section) => discoveryGuide.includes(section))) {
+  fail("Client discovery guide must include qualification, measurable scoping, commercial safeguards and approval gates");
+} else pass("Client discovery guide includes qualification, proposal and project-start safeguards");
 
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");

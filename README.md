@@ -32,6 +32,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/client-onboarding-pack.md` | Client and product intake fields, evidence register and permission gates. |
 | `docs/project-delivery-sop.md` | Project stages, ownership, QA, change control and closeout. |
 | `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
+| `docs/client-discovery-and-proposal-worksheet.md` | Internal discovery-call guide, four service-specific qualification questions, scope units, quote structure and project-start checklist. |
 | `docs/service-engagement-options.md` | Client-facing starting scopes, required inputs, acceptance criteria, exclusions and project-start rules for four paid service lines. |
 | `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
 | `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |
@@ -213,3 +214,8 @@ No paid services, paid subscriptions, external tracking scripts, or customer-dat
 ## Lead-intake security and privacy controls
 
 [docs/lead-intake-security-and-privacy-checklist.md](docs/lead-intake-security-and-privacy-checklist.md) defines pre-implementation controls for data minimization, server-side validation, administrator access, retention, deletion, incidents and release approval. It is not a privacy notice and does not authorize collection. The current inquiry form remains local-only.
+
+
+## Client discovery and proposal workflow
+
+[docs/client-discovery-and-proposal-worksheet.md](docs/client-discovery-and-proposal-worksheet.md) is an internal working sheet for qualifying inquiries and turning them into measurable project scopes, proposals and acceptance criteria. It contains no public prices or unapproved payment/legal terms.
