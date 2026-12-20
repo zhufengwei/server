@@ -41,6 +41,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/client-discovery-and-proposal-worksheet.md` | Internal discovery-call guide, four service-specific qualification questions, scope units, quote structure and project-start checklist. |
 | `docs/client-proposal-template.md` | Bilingual client proposal template with scope, deliverables, milestones, acceptance, fees, exclusions, change control and approvals. |
 | `docs/project-kickoff-and-handover-pack.md` | Bilingual kickoff, material collection, roles, cadence, milestone, change, access, acceptance and closeout pack. |
+| `docs/client-website-delivery-and-acceptance-checklist.md` | Bilingual website project inputs, scope control, responsive/accessibility, localization, SEO, privacy, security, testing and acceptance checklist. |
 | `docs/service-engagement-options.md` | Client-facing starting scopes, required inputs, acceptance criteria, exclusions and project-start rules for four paid service lines. |
 | `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
 | `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |
