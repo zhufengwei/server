@@ -1071,13 +1071,13 @@
       var href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
       showStatus("ok",
         "<p>" + t("Your inquiry is valid. Opening your email client with a prefilled draft to " + escapeHtml(email) + ". If nothing opens, use the copy button below and send it yourself.", "您的咨询信息已通过校验。正在打开您的邮件客户端，并向 " + escapeHtml(email) + " 生成预填草稿。若没有打开，请使用下方复制按钮自行发送。") + "</p>" +
-        "<textarea class=\"copy-box\" id=\"copyBox\" readonly>" + escapeHtml(text) + "</textarea>" +
+        "<textarea class=\"copy-box\" id=\"copyBox\" aria-label=\"" + t("Inquiry summary", "咨询摘要") + "\" readonly>" + escapeHtml(text) + "</textarea>" +
         "<p class=\"form-actions\"><button class=\"btn btn-dark\" type=\"button\" id=\"copyBtn\">" + t("Copy inquiry text", "复制咨询内容") + "</button> <button class=\"btn btn-ghost\" type=\"button\" id=\"downloadBtn\">" + t("Download inquiry (.txt)", "下载咨询摘要（.txt）") + "</button> <span id=\"copyNote\" role=\"status\"></span></p>");
       window.location.href = href;
     } else {
       showStatus("info",
         "<p>" + t("Thank you. This is a static website with no backend, so nothing has been sent and nothing has been stored. No contact email address has been configured for this site yet, so we cannot open an email draft for you. Please copy or download the text below, then send it through your own email or messaging tool.", "谢谢。本网站为静态网站，没有后端服务，因此没有发送或存储任何信息。本站尚未配置联系邮箱，所以无法为您生成邮件草稿。请复制或下载下面的内容，再通过您自己的邮箱或即时通讯工具发送。") + "</p>" +
-        "<textarea class=\"copy-box\" id=\"copyBox\" readonly>" + escapeHtml(text) + "</textarea>" +
+        "<textarea class=\"copy-box\" id=\"copyBox\" aria-label=\"" + t("Inquiry summary", "咨询摘要") + "\" readonly>" + escapeHtml(text) + "</textarea>" +
         "<p class=\"form-actions\"><button class=\"btn btn-dark\" type=\"button\" id=\"copyBtn\">" + t("Copy inquiry text", "复制咨询内容") + "</button> <button class=\"btn btn-ghost\" type=\"button\" id=\"downloadBtn\">" + t("Download inquiry (.txt)", "下载咨询摘要（.txt）") + "</button> <span id=\"copyNote\" role=\"status\"></span></p>" +
         "<p class=\"fineprint\">" + t("Please copy or download this summary and send it through your own email or messaging channel.", "请复制或下载这份摘要，再通过您自己的邮箱或即时通讯工具发送。") + "</p>");
     }

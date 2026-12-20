@@ -265,5 +265,37 @@ if (!leadPrivacy.includes("current website form remains local-only") ||
   fail("Lead-intake privacy checklist is missing current-state, retention, incident or owner-approval controls");
 } else pass("Lead-intake checklist preserves local-only state and requires privacy, incident and owner gates");
 
+const formStart = html.indexOf('id="inquiryForm"');
+const formEnd = html.indexOf("</form>", formStart);
+const formHtml = formStart >= 0 && formEnd > formStart ? html.slice(formStart, formEnd) : "";
+const labelledControlIds = new Set([...formHtml.matchAll(/<label\b[^>]*for=["']([^"']+)["']/gi)].map((match) => match[1]));
+const formControls = [...formHtml.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)];
+const unlabelledControls = formControls.filter((match) => {
+  const attrs = match[2];
+  if (/\btype=["']hidden["']/i.test(attrs)) return false;
+  const id = (attrs.match(/\bid=["']([^"']+)["']/i) || [])[1];
+  return id && !labelledControlIds.has(id) && !/\baria-label=/i.test(attrs);
+});
+if (!formHtml || unlabelledControls.length) {
+  fail("Inquiry form contains controls without an associated label or accessible name");
+} else pass("Inquiry form controls have associated labels or accessible names");
+
+const blankTargetLinks = [...html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)].map((match) => match[0]);
+if (blankTargetLinks.some((tag) => !/\brel=["'][^"']*noopener/i.test(tag))) {
+  fail("Links opening a new tab must include rel=noopener");
+} else pass("New-tab links include opener isolation");
+
+const buttonTags = [...html.matchAll(/<button\b([^>]*)>/gi)];
+if (buttonTags.some((match) => !/\btype=/i.test(match[1]))) {
+  fail("Every button must declare an explicit type");
+} else pass("All buttons declare an explicit type");
+
+if (!html.includes('id="formStatus" role="status" aria-live="polite"') ||
+    !html.includes('aria-controls="primaryNav"') ||
+    !html.includes('aria-expanded="false"') ||
+    !html.includes('t("Inquiry summary", "咨询摘要")')) {
+  fail("Live feedback, mobile navigation or generated inquiry-summary accessibility labels are missing");
+} else pass("Live feedback, mobile navigation and generated summary have accessible names");
+
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
