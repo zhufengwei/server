@@ -1,0 +1,119 @@
+# NOMI GLOBAL — static landing website
+
+A single-file, bilingual (English default with a Chinese toggle) static landing page for **NOMI GLOBAL**, a China manufacturing export-growth services company.
+
+> This repository hosts a marketing/landing website only. NOMI GLOBAL is an export-growth **services** provider (market research, buyer and channel mapping, certification readiness, export-ready websites/SEO, export readiness assessment). This is **not** a supplier database product.
+
+## Contents
+
+- [Files](#files)
+- [Requirements](#requirements)
+- [Local preview](#local-preview)
+- [Static deployment](#static-deployment)
+- [Editing contact details](#editing-contact-details)
+- [The inquiry form and its limitation](#the-inquiry-form-and-its-limitation)
+- [Content and compliance notes](#content-and-compliance-notes)
+- [Browser support](#browser-support)
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The entire website. Semantic HTML, all CSS in an inline `&lt;style&gt;` block and all JavaScript in an inline `&lt;script&gt;` block. No build step, no bundler, no external JS or CSS dependencies, no web fonts, no favicon file. |
+| `README.md` | This document. |
+
+## Requirements
+
+None beyond a modern web browser and a static file server. There is nothing to install, compile or build.
+
+## Local preview
+
+Because the page is a single self-contained file, the simplest preview is to open it directly:
+
+```text
+Open index.html in your browser (double-click it, or drag it into a browser window).
+```
+
+If you prefer a local HTTP server (useful for testing how it behaves on a real origin), run one of the following from the repository root:
+
+```bash
+# Python 3
+python3 -m http.server 8000
+
+# Node (no install required if you already have npx)
+npx --yes serve .
+```
+
+Then visit `http://localhost:8000/`.
+
+To check the mobile layout, open the browser dev tools, enable a narrow viewport (for example 390px wide) and confirm that the hamburger "Menu" button reveals the navigation and that the language toggle still works.
+
+## Static deployment
+
+Any static host works. Copy `index.html` (and optionally `README.md`) to your web root, or publish the repository contents as a static site.
+
+- **GitHub Pages:** the file is already at the repository root as `index.html`, so enabling Pages on the `main` branch serves it at `https://&lt;owner&gt;.github.io/&lt;repo&gt;/`.
+- **Netlify / Vercel / Cloudflare Pages:** set the build command to none and the publish/output directory to the repository root. No framework preset is needed.
+- **Any nginx/Apache/object-storage host:** upload `index.html` and serve it as `text/html`.
+
+There are no environment variables, no server-side code and no API endpoints to configure.
+
+Because there is no build step, updates are made by editing `index.html` and re-uploading/committing it.
+
+## Editing contact details
+
+All editable site configuration lives in one place near the top of the inline script in `index.html`:
+
+```js
+var SITE_CONFIG = {
+  contactEmail: ""   /* e.g. "you@example.com" -- edit this line */
+};
+```
+
+- **To publish a contact email address:** replace the empty string with the real address, for example `contactEmail: "hello@example.com"`. Save and redeploy.
+- **To leave it unpublished:** keep the value as an empty string. The page then never claims an address exists, and the footer states that no office address, phone number or email address is published on this site yet.
+
+Other text you may want to change is stored in the same inline script, in the `ZH` translation object. Each entry is keyed (for example `"hero.title"`, `"form.submit"`) and pairs an English string that is written directly in the HTML with its Chinese equivalent. To edit the English copy, change the text inside the element that carries the matching `data-i18n` attribute; to edit the Chinese copy, change the matching key in `ZH`. Both languages are updated live by the language toggle, which also sets the `lang` attribute on the `&lt;html&gt;` element.
+
+Design tokens (deep navy, warm off-white, lime accent, radii, shadows, max width) are CSS custom properties at the top of the `&lt;style&gt;` block:
+
+```css
+:root{
+  --navy:#0a1f33;
+  --cream:#faf7f1;
+  --lime:#c8e94a;
+  /* ... */
+}
+```
+
+## The inquiry form and its limitation
+
+The inquiry form is **client-side only**. This repository contains no backend, no form handler and no third-party form service, so:
+
+- Nothing typed into the form is transmitted, uploaded or stored by the page.
+- The page says this plainly, both next to the form and in the footer.
+- On submit the form validates the required fields (name, company, a valid email address, product sector, and a message of at least 20 characters), then composes a plain-text summary of the inquiry.
+
+What happens next depends on `SITE_CONFIG.contactEmail`:
+
+1. **If a contact email is configured**, the page builds a `mailto:` link with a prefilled subject and body and navigates to it, so the visitor's own email client opens a draft addressed to that inbox. Nothing is sent by the website; the visitor still has to press send in their mail client. A read-only copy of the same text is shown with a "Copy inquiry text" button as a fallback. Note that `mailto:` behaviour varies by operating system and browser, some visitors have no default mail client, and very long messages can be truncated by mail clients.
+2. **If no contact email is configured (the default)**, the page does not attempt to open anything. Instead it shows an honest message explaining that this is a static site with no backend, that nothing has been sent or stored, and that no contact email has been configured yet — then displays the composed inquiry text in a read-only box with a "Copy inquiry text" button so the visitor can paste it into their own email or messaging tool.
+
+The copy button uses the async Clipboard API when available and falls back to `document.execCommand("copy")`. Clipboard writes generally require a secure (HTTPS) context or `localhost`; if copying is blocked, the message tells the visitor to select the text manually.
+
+If you need submissions to arrive automatically, you must add a backend or a form-processing service and replace the submit handler in `index.html`. That is intentionally out of scope for this repository, and the current code does not pretend otherwise.
+
+## Content and compliance notes
+
+The page is deliberately conservative about claims:
+
+- No client logos, no testimonials, no named or implied customers.
+- No certification marks, certificate numbers or accreditations.
+- No office address, phone number, email address or social profiles.
+- No performance statistics, years-in-business figures or outcome guarantees.
+
+The certification section states explicitly that NOMI GLOBAL provides **readiness assessment, documentation preparation, application coordination and project management only**; that all **testing, audits and the issuing of certificates are performed by independent qualified certification bodies and laboratories**; and that **no certification, approval or market admission is guaranteed**. The same disclaimer is repeated in the footer.
+
+## Browser support
+
+Targeted at current evergreen desktop and mobile browsers (Chrome, Edge, Firefox, Safari). The layout uses CSS Grid and Flexbox, honours `prefers-reduced-motion`, and the page remains readable with JavaScript disabled — the English content is present in the HTML, while the language toggle and the inquiry form require JavaScript.
