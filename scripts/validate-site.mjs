@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -128,6 +128,31 @@ const robots = readFileSync("robots.txt", "utf8");
 if (!/^User-agent:\s*\*/m.test(robots) || !/^Allow:\s*\//m.test(robots)) {
   fail("robots.txt does not contain the expected public crawl policy");
 } else pass("robots.txt contains the public crawl policy");
+
+
+const onboarding = readFileSync("docs/client-onboarding-pack.md", "utf8");
+if (!onboarding.includes("Intake completeness gate") ||
+    !onboarding.includes("Client confirmation before research or publication") ||
+    !onboarding.includes("Data minimization and retention") ||
+    !onboarding.includes("MOQ")) {
+  fail("Client onboarding pack is missing its readiness, permission, data or product controls");
+} else pass("Client onboarding pack includes intake, evidence, permission and data-minimization controls");
+
+const deliverySop = readFileSync("docs/project-delivery-sop.md", "utf8");
+if (!deliverySop.includes("Standard project stages") ||
+    !deliverySop.includes("Change control") ||
+    !deliverySop.includes("Internal quality gate") ||
+    !deliverySop.includes("Client review and acceptance")) {
+  fail("Project delivery SOP is missing stage, change, QA or acceptance controls");
+} else pass("Project delivery SOP includes lifecycle, change control, QA and acceptance");
+
+const scopeMatrix = readFileSync("docs/service-scope-and-acceptance-matrix.md", "utf8");
+if (!scopeMatrix.includes("Service packaging matrix") ||
+    !scopeMatrix.includes("Proposal template") ||
+    !scopeMatrix.includes("Deliverable acceptance checklists") ||
+    !scopeMatrix.includes("Commercial safeguards")) {
+  fail("Service scope matrix is missing quoting or acceptance sections");
+} else pass("Service scope matrix includes measurable packages, proposal and acceptance controls");
 
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");

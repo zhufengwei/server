@@ -15,6 +15,9 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 - [Private lead-intake plan](#private-lead-intake-plan)
 - [Overseas market and buyer research](#overseas-market-and-buyer-research)
 - [Export readiness assessment playbook](#export-readiness-assessment-playbook)
+- [Client onboarding pack](#client-onboarding-pack)
+- [Project delivery SOP](#project-delivery-sop)
+- [Service scope and acceptance](#service-scope-and-acceptance)
 - [Content and compliance notes](#content-and-compliance-notes)
 - [Browser support](#browser-support)
 
@@ -26,6 +29,9 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `favicon.svg` | Lightweight NOMI GLOBAL browser icon. |
 | `robots.txt` | Basic public crawler policy. |
 | `README.md` | Setup, maintenance and release notes. |
+| `docs/client-onboarding-pack.md` | Client and product intake fields, evidence register and permission gates. |
+| `docs/project-delivery-sop.md` | Project stages, ownership, QA, change control and closeout. |
+| `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
 
 ## Requirements
 
@@ -112,6 +118,18 @@ The internal operating procedure, client intake checklist, evidence-confidence s
 ## Overseas market and buyer research
 
 The internal research procedure defines product-to-buyer mapping, source hierarchy, Q1/Q2/Q3 qualification, freshness and public-contact rules, sector-specific checks and quality gates in [docs/market-and-buyer-research-playbook.md](docs/market-and-buyer-research-playbook.md). A reusable client report structure is available in [docs/market-buyer-research-report-template.md](docs/market-buyer-research-report-template.md). Research qualification is not confirmation of purchasing intent.
+
+## Client onboarding pack
+
+Use [docs/client-onboarding-pack.md](docs/client-onboarding-pack.md) to collect only the company, product, factory, market and evidence details required by the agreed service. It includes a minimum-start gate, evidence naming rules and client confirmation / publication permissions. Client-supplied information must not be represented as independently verified.
+
+## Project delivery SOP
+
+[docs/project-delivery-sop.md](docs/project-delivery-sop.md) defines the standard stages from inquiry triage through closeout, project ownership, evidence controls, work-package QA, change control, client review and acceptance. Use one written scope and one project record as the source of truth.
+
+## Service scope and acceptance
+
+[docs/service-scope-and-acceptance-matrix.md](docs/service-scope-and-acceptance-matrix.md) turns each service line into measurable work units, complexity drivers, proposal fields, explicit exclusions and objective deliverable acceptance checklists. It is an internal quoting guide, not a public price list or binding offer.
 
 ## Private lead-intake plan
 
