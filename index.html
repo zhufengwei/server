@@ -1,0 +1,858 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;NOMI GLOBAL | Export Growth Services for China Manufacturers&lt;/title&gt;
+&lt;meta name="description" content="NOMI GLOBAL is an export growth services partner for China manufacturers: overseas market research, buyer and channel mapping, certification readiness, export-ready websites and SEO, plus export readiness assessments. This is a services website, not a supplier database."&gt;
+&lt;meta name="robots" content="index, follow"&gt;
+&lt;meta name="color-scheme" content="light"&gt;
+&lt;meta name="theme-color" content="#0a1f33"&gt;
+&lt;meta property="og:type" content="website"&gt;
+&lt;meta property="og:site_name" content="NOMI GLOBAL"&gt;
+&lt;meta property="og:title" content="NOMI GLOBAL | Export Growth Services for China Manufacturers"&gt;
+&lt;meta property="og:description" content="Market research, buyer and channel mapping, certification readiness, export-ready websites and SEO, and export readiness assessments for industrial manufacturers in China."&gt;
+&lt;meta property="og:locale" content="en_US"&gt;
+&lt;meta property="og:locale:alternate" content="zh_CN"&gt;
+&lt;meta name="twitter:card" content="summary"&gt;
+&lt;meta name="twitter:title" content="NOMI GLOBAL | Export Growth Services for China Manufacturers"&gt;
+&lt;meta name="twitter:description" content="Market research, buyer and channel mapping, certification readiness, export-ready websites and SEO, and export readiness assessments for industrial manufacturers in China."&gt;
+&lt;style&gt;
+  :root{
+    --navy:#0a1f33;
+    --navy-700:#12304c;
+    --navy-500:#2a4c6d;
+    --ink:#152430;
+    --ink-soft:#44586a;
+    --cream:#faf7f1;
+    --cream-2:#f1ece1;
+    --line:#ded6c8;
+    --lime:#c8e94a;
+    --lime-deep:#6d8b12;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(10,31,51,.10);
+    --maxw:1140px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Inter","Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em;color:var(--navy)}
+  h1{font-size:clamp(2.1rem,1.3rem + 3.4vw,3.6rem);font-weight:800}
+  h2{font-size:clamp(1.6rem,1.1rem + 1.9vw,2.4rem);font-weight:800}
+  h3{font-size:clamp(1.1rem,1rem + .5vw,1.28rem);font-weight:700}
+  p{margin:0 0 1em}
+  a{color:var(--navy-700)}
+  ul{margin:0 0 1em;padding-left:1.1em}
+  li{margin-bottom:.4em}
+  img,svg{max-width:100%}
+  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:var(--cream);padding:12px 18px;z-index:100}
+  .skip:focus{left:12px;top:12px}
+  :focus-visible{outline:3px solid var(--lime-deep);outline-offset:3px;border-radius:4px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(10,31,51,.97);color:var(--cream);border-bottom:1px solid rgba(250,247,241,.12)}
+  .header-inner{display:flex;align-items:center;gap:16px;min-height:68px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.92rem;margin-right:auto}
+  .brand .mark{width:26px;height:26px;border-radius:7px;background:var(--lime);display:inline-block;flex:none}
+  .nav-toggle{display:none;background:transparent;border:1px solid rgba(250,247,241,.35);color:var(--cream);border-radius:10px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+  .primary-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+  .primary-nav a{display:block;color:rgba(250,247,241,.86);text-decoration:none;font-size:.92rem;padding:9px 12px;border-radius:9px}
+  .primary-nav a:hover,.primary-nav a:focus-visible{background:rgba(250,247,241,.12);color:#fff}
+  .lang-toggle{background:transparent;border:1px solid rgba(200,233,74,.6);color:var(--lime);border-radius:999px;padding:8px 16px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .lang-toggle:hover{background:rgba(200,233,74,.14)}
+
+  /* Hero */
+  .hero{background:var(--navy);color:var(--cream);padding:clamp(56px,7vw,104px) 0 clamp(48px,6vw,88px)}
+  .hero-grid{display:grid;gap:36px;grid-template-columns:1.15fr .85fr;align-items:start}
+  .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(200,233,74,.4);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+  .hero h1{color:#fff}
+  .hero .lead{font-size:clamp(1.02rem,.95rem + .35vw,1.2rem);color:rgba(250,247,241,.86);max-width:56ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.98rem;padding:14px 24px;border-radius:11px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--lime);color:#12293f}
+  .btn-primary:hover{background:#d6f36a}
+  .btn-ghost{border-color:rgba(250,247,241,.4);color:var(--cream)}
+  .btn-ghost:hover{background:rgba(250,247,241,.1)}
+  .btn-dark{background:var(--navy);color:var(--cream)}
+  .btn-dark:hover{background:var(--navy-700)}
+  .hero-panel{background:rgba(250,247,241,.06);border:1px solid rgba(250,247,241,.16);border-radius:var(--radius);padding:26px}
+  .hero-panel h2{color:#fff;font-size:1.05rem;letter-spacing:.02em;margin-bottom:14px}
+  .hero-panel ul{list-style:none;padding:0;margin:0}
+  .hero-panel li{padding:10px 0;border-bottom:1px solid rgba(250,247,241,.14);color:rgba(250,247,241,.9);font-size:.95rem}
+  .hero-panel li:last-child{border-bottom:0}
+  .hero-note{margin-top:26px;font-size:.88rem;color:rgba(250,247,241,.72);max-width:70ch}
+
+  /* Sections */
+  section{padding:clamp(48px,6vw,86px) 0}
+  .section-alt{background:var(--cream-2);border-block:1px solid var(--line)}
+  .section-head{max-width:72ch;margin-bottom:40px}
+  .kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime-deep);font-weight:700;margin-bottom:12px}
+  .section-head p{color:var(--ink-soft);font-size:1.02rem}
+  .grid{display:grid;gap:22px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card h3{margin-bottom:8px}
+  .card p{color:var(--ink-soft);margin-bottom:0}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--navy);color:var(--lime);font-weight:800;font-size:.95rem;margin-bottom:16px}
+  .card ul{margin:14px 0 0;padding-left:1.05em;color:var(--ink-soft);font-size:.95rem}
+  .tag-row{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+  .tag-row li{margin:0}
+  .tag{display:inline-block;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:.95rem;font-weight:600;color:var(--navy)}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:var(--radius);padding:22px 24px}
+  .step h3{margin-bottom:6px}
+  .step p{color:var(--ink-soft);margin:0;font-size:.96rem}
+  .deliverables{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deliverables li{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0;font-size:.97rem}
+  .deliverables b{display:block;color:var(--navy);margin-bottom:2px}
+  .notice{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius);padding:24px 26px}
+  .notice p:last-child,.notice ul:last-child{margin-bottom:0}
+  .two-col{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  /* Form */
+  .form-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,34px);box-shadow:var(--shadow)}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:600;font-size:.93rem;margin-bottom:6px;color:var(--navy)}
+  .field .hint{font-weight:400;color:var(--ink-soft);font-size:.86rem}
+  .field input,.field select,.field textarea{width:100%;font:inherit;font-size:.97rem;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .field textarea{min-height:130px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lime-deep);background:#fff}
+  .field .error{display:none;margin:6px 0 0;color:#8c2f1f;font-size:.87rem;font-weight:600}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#b3402c;background:#fdf5f3}
+  .field.invalid .error{display:block}
+  fieldset{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 18px}
+  legend{font-weight:600;font-size:.93rem;color:var(--navy);padding-inline:6px}
+  .checks{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;color:var(--ink-soft)}
+  .check input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--navy)}
+  .form-status{margin-top:18px;border-radius:12px;padding:16px 18px;font-size:.95rem;display:none}
+  .form-status.is-visible{display:block}
+  .form-status.ok{background:#f3f7e6;border:1px solid #cfe08d;color:#3f5210}
+  .form-status.info{background:#eef3f8;border:1px solid #c8d6e3;color:#25415c}
+  .form-status.warn{background:#fdf6e8;border:1px solid #e6d3a3;color:#6b5320}
+  .copy-box{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;min-height:150px;margin-top:12px;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .fineprint{font-size:.85rem;color:var(--ink-soft);margin-top:14px}
+
+  /* Footer */
+  .site-footer{background:var(--navy);color:rgba(250,247,241,.78);padding:44px 0;font-size:.92rem}
+  .footer-grid{display:grid;gap:24px;grid-template-columns:1.4fr 1fr 1fr}
+  .site-footer h2,.site-footer h3{color:#fff;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase}
+  .site-footer a{color:rgba(250,247,241,.9)}
+  .site-footer ul{list-style:none;padding:0;margin:0}
+  .site-footer li{margin-bottom:6px}
+  .footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(250,247,241,.16);font-size:.85rem;color:rgba(250,247,241,.6)}
+
+  @media (max-width:900px){
+    .hero-grid,.grid-3,.grid-2,.two-col,.steps,.deliverables,.footer-grid,.checks{grid-template-columns:1fr}
+    .nav-toggle{display:inline-block}
+    .primary-nav{position:absolute;left:0;right:0;top:100%;background:var(--navy);border-bottom:1px solid rgba(250,247,241,.16);display:none}
+    .primary-nav.open{display:block}
+    .primary-nav ul{flex-direction:column;align-items:stretch;gap:0;padding:10px 20px 18px}
+    .primary-nav a{padding:12px 8px;font-size:1rem;border-bottom:1px solid rgba(250,247,241,.1);border-radius:0}
+    .header-inner{flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;a class="skip" href="#main" data-i18n="skip"&gt;Skip to main content&lt;/a&gt;
+
+&lt;header class="site-header"&gt;
+  &lt;div class="wrap header-inner"&gt;
+    &lt;a class="brand" href="#top"&gt;&lt;span class="mark" aria-hidden="true"&gt;&lt;/span&gt;NOMI GLOBAL&lt;/a&gt;
+    &lt;button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" data-i18n="menu"&gt;Menu&lt;/button&gt;
+    &lt;nav class="primary-nav" id="primaryNav" aria-label="Primary"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#services" data-i18n="nav.services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#sectors" data-i18n="nav.sectors"&gt;Sectors&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#process" data-i18n="nav.process"&gt;How we work&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#deliverables" data-i18n="nav.deliverables"&gt;Deliverables&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#certification" data-i18n="nav.certification"&gt;Certification&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#contact" data-i18n="nav.contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language"&gt;中文&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main id="main"&gt;
+&lt;span id="top"&gt;&lt;/span&gt;
+
+&lt;section class="hero"&gt;
+  &lt;div class="wrap hero-grid"&gt;
+    &lt;div&gt;
+      &lt;span class="eyebrow" data-i18n="hero.eyebrow"&gt;Export growth services for manufacturers&lt;/span&gt;
+      &lt;h1 data-i18n="hero.title"&gt;Help China manufacturers win overseas orders.&lt;/h1&gt;
+      &lt;p class="lead" data-i18n="hero.lead"&gt;NOMI GLOBAL is a services partner, not a supplier database. We work with factories and trading teams to research overseas markets, map real buyers and channels, prepare certification and compliance documentation, and build export-ready websites that are findable by search engines and AI assistants.&lt;/p&gt;
+      &lt;div class="cta-row"&gt;
+        &lt;a class="btn btn-primary" href="#contact" data-i18n="hero.cta1"&gt;Request a consultation&lt;/a&gt;
+        &lt;a class="btn btn-ghost" href="#services" data-i18n="hero.cta2"&gt;See what we do&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;p class="hero-note" data-i18n="hero.note"&gt;Every engagement starts with your actual product, capacity and documents. Scope, effort and pricing are agreed before work begins, and nothing is delivered that we cannot source or verify.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="hero-panel"&gt;
+      &lt;h2 data-i18n="hero.panel.title"&gt;What we focus on&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li data-i18n="hero.panel.1"&gt;Overseas market research and opportunity intelligence&lt;/li&gt;
+        &lt;li data-i18n="hero.panel.2"&gt;Buyer, distributor and channel research&lt;/li&gt;
+        &lt;li data-i18n="hero.panel.3"&gt;Certification and compliance readiness support&lt;/li&gt;
+        &lt;li data-i18n="hero.panel.4"&gt;Export-ready websites, SEO and AI search visibility&lt;/li&gt;
+        &lt;li data-i18n="hero.panel.5"&gt;Export readiness assessment and improvement roadmap&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="services"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head"&gt;
+      &lt;p class="kicker" data-i18n="svc.kicker"&gt;Five service pillars&lt;/p&gt;
+      &lt;h2 data-i18n="svc.title"&gt;Services built around export execution&lt;/h2&gt;
+      &lt;p data-i18n="svc.lead"&gt;Each pillar produces documented output your team can use directly, whether you are starting from zero or already exporting and want to grow a specific market.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="grid grid-3"&gt;
+      &lt;article class="card"&gt;
+        &lt;span class="num" aria-hidden="true"&gt;1&lt;/span&gt;
+        &lt;h3 data-i18n="svc.1.title"&gt;Overseas market research and opportunity intelligence&lt;/h3&gt;
+        &lt;p data-i18n="svc.1.body"&gt;Research on target countries and demand segments, so decisions are based on evidence rather than assumptions.&lt;/p&gt;
+        &lt;ul&gt;
+          &lt;li data-i18n="svc.1.a"&gt;Market and demand review for your product category&lt;/li&gt;
+          &lt;li data-i18n="svc.1.b"&gt;Competitor and price-position landscape&lt;/li&gt;
+          &lt;li data-i18n="svc.1.c"&gt;Regulatory, tariff and trade-requirement overview&lt;/li&gt;
+          &lt;li data-i18n="svc.1.d"&gt;Prioritised market shortlist with rationale&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/article&gt;
+      &lt;article class="card"&gt;
+        &lt;span class="num" aria-hidden="true"&gt;2&lt;/span&gt;
+        &lt;h3 data-i18n="svc.2.title"&gt;Overseas buyer, distributor and channel research&lt;/h3&gt;
+        &lt;p data-i18n="svc.2.body"&gt;Structured research on who actually buys and sells your category in each market, and how to reach them.&lt;/p&gt;
+        &lt;ul&gt;
+          &lt;li data-i18n="svc.2.a"&gt;Company long and short lists by segment and region&lt;/li&gt;
+          &lt;li data-i18n="svc.2.b"&gt;Distributor, wholesaler, integrator and OEM/ODM channel mapping&lt;/li&gt;
+          &lt;li data-i18n="svc.2.c"&gt;Publicly available contact routes and decision-maker roles&lt;/li&gt;
+          &lt;li data-i18n="svc.2.d"&gt;Outreach sequencing and qualification criteria&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/article&gt;
+      &lt;article class="card"&gt;
+        &lt;span class="num" aria-hidden="true"&gt;3&lt;/span&gt;
+        &lt;h3 data-i18n="svc.3.title"&gt;Certification and international compliance support&lt;/h3&gt;
+        &lt;p data-i18n="svc.3.body"&gt;Preparation and coordination so your application reaches a qualified body complete and on schedule. See the certification scope note below for exactly what this does and does not include.&lt;/p&gt;
+        &lt;ul&gt;
+          &lt;li data-i18n="svc.3.a"&gt;Requirement mapping to the target market and standard&lt;/li&gt;
+          &lt;li data-i18n="svc.3.b"&gt;Documentation gap review and preparation&lt;/li&gt;
+          &lt;li data-i18n="svc.3.c"&gt;Application coordination and timeline management&lt;/li&gt;
+          &lt;li data-i18n="svc.3.d"&gt;Labeling, manual and declaration review&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/article&gt;
+      &lt;article class="card"&gt;
+        &lt;span class="num" aria-hidden="true"&gt;4&lt;/span&gt;
+        &lt;h3 data-i18n="svc.4.title"&gt;Export-ready websites, SEO and AI search visibility&lt;/h3&gt;
+        &lt;p data-i18n="svc.4.body"&gt;Websites and content structured for international buyers, search engines and AI answer engines.&lt;/p&gt;
+        &lt;ul&gt;
+          &lt;li data-i18n="svc.4.a"&gt;Bilingual site structure and product page architecture&lt;/li&gt;
+          &lt;li data-i18n="svc.4.b"&gt;Technical SEO, metadata and structured data&lt;/li&gt;
+          &lt;li data-i18n="svc.4.c"&gt;Clear, crawlable product and capability content&lt;/li&gt;
+          &lt;li data-i18n="svc.4.d"&gt;AI search visibility basics and content guidance&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/article&gt;
+      &lt;article class="card"&gt;
+        &lt;span class="num" aria-hidden="true"&gt;5&lt;/span&gt;
+        &lt;h3 data-i18n="svc.5.title"&gt;Export readiness assessment&lt;/h3&gt;
+        &lt;p data-i18n="svc.5.body"&gt;An honest review of where your business stands today and what to fix first, in priority order.&lt;/p&gt;
+        &lt;ul&gt;
+          &lt;li data-i18n="svc.5.a"&gt;Product, capability and documentation review&lt;/li&gt;
+          &lt;li data-i18n="svc.5.b"&gt;Scored assessment across readiness areas&lt;/li&gt;
+          &lt;li data-i18n="svc.5.c"&gt;Gap list with effort and impact rating&lt;/li&gt;
+          &lt;li data-i18n="svc.5.d"&gt;Sequenced 90-day improvement roadmap&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/article&gt;
+      &lt;article class="card"&gt;
+        &lt;h3 data-i18n="svc.how.title"&gt;How engagements are scoped&lt;/h3&gt;
+        &lt;p data-i18n="svc.how.body"&gt;We start with a discovery call, confirm the deliverable and the evidence sources, then agree scope, timeline and price in writing. Work proceeds in milestones so you can review output before the next phase is approved. You keep every document and dataset produced during the project.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="section-alt" id="sectors"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head"&gt;
+      &lt;p class="kicker" data-i18n="sec.kicker"&gt;Target sectors&lt;/p&gt;
+      &lt;h2 data-i18n="sec.title"&gt;Industries we work with&lt;/h2&gt;
+      &lt;p data-i18n="sec.lead"&gt;We work with manufacturers and engineering suppliers whose products are specified, tested and bought on technical criteria rather than impulse.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;ul class="tag-row"&gt;
+      &lt;li&gt;&lt;span class="tag" data-i18n="sec.1"&gt;Power and grid components&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class="tag" data-i18n="sec.2"&gt;Solar and energy storage components&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class="tag" data-i18n="sec.3"&gt;Heat pump and HVAC components&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class="tag" data-i18n="sec.4"&gt;Machining and hardware&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class="tag" data-i18n="sec.5"&gt;Industrial equipment and engineered metal parts&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class="tag" data-i18n="sec.6"&gt;OEM and ODM programs&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="process"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head"&gt;
+      &lt;p class="kicker" data-i18n="proc.kicker"&gt;A practical workflow&lt;/p&gt;
+      &lt;h2 data-i18n="proc.title"&gt;From product discovery to ongoing execution&lt;/h2&gt;
+      &lt;p data-i18n="proc.lead"&gt;The sequence below is the standard path we follow. Phases can be run individually or combined, and each one ends with a document you own.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;ol class="steps"&gt;
+      &lt;li class="step"&gt;
+        &lt;h3 data-i18n="proc.1.title"&gt;1. Product and capability discovery&lt;/h3&gt;
+        &lt;p data-i18n="proc.1.body"&gt;We review what you actually make, your tolerances, certifications held, MOQs, lead times, existing export history and internal constraints, so the plan reflects reality rather than a wish list.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li class="step"&gt;
+        &lt;h3 data-i18n="proc.2.title"&gt;2. Market and regulatory research&lt;/h3&gt;
+        &lt;p data-i18n="proc.2.body"&gt;We narrow candidate markets by demand fit, entry requirements, tariff and standards landscape, then document why each market is in or out of scope.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li class="step"&gt;
+        &lt;h3 data-i18n="proc.3.title"&gt;3. Buyer and channel mapping&lt;/h3&gt;
+        &lt;p data-i18n="proc.3.body"&gt;We build the target list of importers, distributors, wholesalers, integrators and OEM/ODM buyers, define qualification criteria and set the outreach sequence for your team.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li class="step"&gt;
+        &lt;h3 data-i18n="proc.4.title"&gt;4. Readiness improvements&lt;/h3&gt;
+        &lt;p data-i18n="proc.4.body"&gt;We close the gaps that block inquiries: documentation, certification preparation, product data, quotation templates, and an export-ready website with search and AI visibility.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li class="step"&gt;
+        &lt;h3 data-i18n="proc.5.title"&gt;5. Ongoing execution and review&lt;/h3&gt;
+        &lt;p data-i18n="proc.5.body"&gt;We support live inquiries, refresh research as markets and standards change, and review results on a regular cadence with clear next actions for your team.&lt;/p&gt;
+      &lt;/li&gt;
+      &lt;li class="step"&gt;
+        &lt;h3 data-i18n="proc.6.title"&gt;Working method throughout&lt;/h3&gt;
+        &lt;p data-i18n="proc.6.body"&gt;Research sources are recorded, findings are dated, and recommendations are written as actions with an owner. Where a question is outside our scope, we say so and point you to the qualified specialist.&lt;/p&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="section-alt" id="deliverables"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head"&gt;
+      &lt;p class="kicker" data-i18n="del.kicker"&gt;Tangible deliverables&lt;/p&gt;
+      &lt;h2 data-i18n="del.title"&gt;What you receive&lt;/h2&gt;
+      &lt;p data-i18n="del.lead"&gt;Deliverables depend on the agreed scope. The items below are typical outputs from the five pillars.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;ul class="deliverables"&gt;
+      &lt;li&gt;&lt;b data-i18n="del.1.t"&gt;Market research brief&lt;/b&gt;&lt;span data-i18n="del.1.b"&gt;Demand, competition, requirement overview and a prioritised market shortlist with sources.&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;b data-i18n="del.2.t"&gt;Buyer and channel list&lt;/b&gt;&lt;span data-i18n="del.2.b"&gt;Structured spreadsheet of target companies by segment, region and channel type, with contact routes.&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;b data-i18n="del.3.t"&gt;Compliance requirement map&lt;/b&gt;&lt;span data-i18n="del.3.b"&gt;Applicable standards, required documents, testing needs and responsible parties per market.&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;b data-i18n="del.4.t"&gt;Documentation pack review&lt;/b&gt;&lt;span data-i18n="del.4.b"&gt;Gap list, corrected document checklist and preparation notes for certification applications.&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;b data-i18n="del.5.t"&gt;Export-ready website&lt;/b&gt;&lt;span data-i18n="del.5.b"&gt;Bilingual pages, product structure, metadata and structured data ready to publish.&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;b data-i18n="del.6.t"&gt;SEO and AI visibility plan&lt;/b&gt;&lt;span data-i18n="del.6.b"&gt;Keyword and query mapping, content backlog and technical recommendations.&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;b data-i18n="del.7.t"&gt;Export readiness report&lt;/b&gt;&lt;span data-i18n="del.7.b"&gt;Scored assessment across readiness areas with an effort and impact gap list.&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;b data-i18n="del.8.t"&gt;90-day action roadmap&lt;/b&gt;&lt;span data-i18n="del.8.b"&gt;Sequenced tasks with owners, dependencies and review checkpoints.&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;b data-i18n="del.9.t"&gt;Outreach and follow-up kit&lt;/b&gt;&lt;span data-i18n="del.9.b"&gt;Sequencing plan, qualification criteria and reply templates for your sales team.&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;b data-i18n="del.10.t"&gt;Periodic review notes&lt;/b&gt;&lt;span data-i18n="del.10.b"&gt;Update notes on market, standards and pipeline changes, with recommended next actions.&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="certification"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head"&gt;
+      &lt;p class="kicker" data-i18n="cert.kicker"&gt;Certification and compliance scope&lt;/p&gt;
+      &lt;h2 data-i18n="cert.title"&gt;What our certification support does and does not include&lt;/h2&gt;
+      &lt;p data-i18n="cert.lead"&gt;We want this section to be unambiguous, so please read it before any certification project is agreed.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="two-col"&gt;
+      &lt;div class="notice"&gt;
+        &lt;h3 data-i18n="cert.do.title"&gt;What NOMI GLOBAL provides&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;li data-i18n="cert.do.1"&gt;Readiness assessment against the applicable standard or market requirement.&lt;/li&gt;
+          &lt;li data-i18n="cert.do.2"&gt;Documentation preparation, gap review and organisation of technical files.&lt;/li&gt;
+          &lt;li data-i18n="cert.do.3"&gt;Application coordination with qualified bodies and laboratories.&lt;/li&gt;
+          &lt;li data-i18n="cert.do.4"&gt;Project management, scheduling and follow-up until the application is complete.&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div class="notice"&gt;
+        &lt;h3 data-i18n="cert.not.title"&gt;What NOMI GLOBAL does not do&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;li data-i18n="cert.not.1"&gt;We are not a certification body or laboratory and we do not perform testing or audits.&lt;/li&gt;
+          &lt;li data-i18n="cert.not.2"&gt;We do not issue certificates, conformity marks or declarations of conformity.&lt;/li&gt;
+          &lt;li data-i18n="cert.not.3"&gt;We cannot guarantee certification, approval or admission to any market.&lt;/li&gt;
+          &lt;li data-i18n="cert.not.4"&gt;Certification outcomes are decided solely by the independent, qualified body involved.&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="fineprint" data-i18n="cert.note"&gt;All testing, audits and the issuing of certificates are carried out by independent qualified certification bodies and laboratories. NOMI GLOBAL supports preparation, coordination and project management only.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="section-alt" id="contact"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head"&gt;
+      &lt;p class="kicker" data-i18n="form.kicker"&gt;Contact and consultation&lt;/p&gt;
+      &lt;h2 data-i18n="form.title"&gt;Tell us about your product and target market&lt;/h2&gt;
+      &lt;p data-i18n="form.lead"&gt;Share the basics and we will reply with an initial view of scope, deliverables and next steps. No obligation, and no charge for the first review of your situation.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="form-card"&gt;
+      &lt;form id="inquiryForm" novalidate&gt;
+        &lt;div class="field" id="f-name"&gt;
+          &lt;label for="name" data-i18n="form.name.label"&gt;Your name &lt;span aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+          &lt;input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-err"&gt;
+          &lt;p class="error" id="name-err"&gt;&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="field" id="f-company"&gt;
+          &lt;label for="company" data-i18n="form.company.label"&gt;Company name &lt;span aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+          &lt;input id="company" name="company" type="text" autocomplete="organization" required aria-required="true" aria-describedby="company-err"&gt;
+          &lt;p class="error" id="company-err"&gt;&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="grid grid-2"&gt;
+          &lt;div class="field" id="f-email"&gt;
+            &lt;label for="email" data-i18n="form.email.label"&gt;Your email &lt;span aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+            &lt;input id="email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="email-err"&gt;
+            &lt;p class="error" id="email-err"&gt;&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="field" id="f-website"&gt;
+            &lt;label for="website" data-i18n="form.website.label"&gt;Website &lt;span class="hint" data-i18n="form.optional"&gt;(optional)&lt;/span&gt;&lt;/label&gt;
+            &lt;input id="website" name="website" type="text" inputmode="url" aria-describedby="website-err"&gt;
+            &lt;p class="error" id="website-err"&gt;&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="grid grid-2"&gt;
+          &lt;div class="field" id="f-market"&gt;
+            &lt;label for="market" data-i18n="form.market.label"&gt;Target market or country &lt;span class="hint" data-i18n="form.optional"&gt;(optional)&lt;/span&gt;&lt;/label&gt;
+            &lt;input id="market" name="market" type="text" aria-describedby="market-err"&gt;
+            &lt;p class="error" id="market-err"&gt;&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="field" id="f-sector"&gt;
+            &lt;label for="sector" data-i18n="form.sector.label"&gt;Product sector &lt;span aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+            &lt;select id="sector" name="sector" required aria-required="true" aria-describedby="sector-err"&gt;
+              &lt;option value="" data-i18n="form.sector.ph"&gt;Please select&lt;/option&gt;
+              &lt;option value="power-grid" data-i18n="form.sector.1"&gt;Power and grid components&lt;/option&gt;
+              &lt;option value="solar-storage" data-i18n="form.sector.2"&gt;Solar and energy storage components&lt;/option&gt;
+              &lt;option value="hvac" data-i18n="form.sector.3"&gt;Heat pump and HVAC components&lt;/option&gt;
+              &lt;option value="machining" data-i18n="form.sector.4"&gt;Machining and hardware&lt;/option&gt;
+              &lt;option value="industrial" data-i18n="form.sector.5"&gt;Industrial equipment and engineered metal parts&lt;/option&gt;
+              &lt;option value="oem-odm" data-i18n="form.sector.6"&gt;OEM / ODM program&lt;/option&gt;
+              &lt;option value="other" data-i18n="form.sector.7"&gt;Other&lt;/option&gt;
+            &lt;/select&gt;
+            &lt;p class="error" id="sector-err"&gt;&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;fieldset id="f-services"&gt;
+          &lt;legend data-i18n="form.services.legend"&gt;Services you are interested in &lt;span class="hint" data-i18n="form.optional"&gt;(optional)&lt;/span&gt;&lt;/legend&gt;
+          &lt;div class="checks"&gt;
+            &lt;label class="check"&gt;&lt;input type="checkbox" name="services" value="market-research"&gt;&lt;span data-i18n="form.services.1"&gt;Overseas market research&lt;/span&gt;&lt;/label&gt;
+            &lt;label class="check"&gt;&lt;input type="checkbox" name="services" value="buyer-research"&gt;&lt;span data-i18n="form.services.2"&gt;Buyer and channel research&lt;/span&gt;&lt;/label&gt;
+            &lt;label class="check"&gt;&lt;input type="checkbox" name="services" value="certification"&gt;&lt;span data-i18n="form.services.3"&gt;Certification readiness support&lt;/span&gt;&lt;/label&gt;
+            &lt;label class="check"&gt;&lt;input type="checkbox" name="services" value="web-seo"&gt;&lt;span data-i18n="form.services.4"&gt;Website, SEO and AI visibility&lt;/span&gt;&lt;/label&gt;
+            &lt;label class="check"&gt;&lt;input type="checkbox" name="services" value="readiness"&gt;&lt;span data-i18n="form.services.5"&gt;Export readiness assessment&lt;/span&gt;&lt;/label&gt;
+            &lt;label class="check"&gt;&lt;input type="checkbox" name="services" value="unsure"&gt;&lt;span data-i18n="form.services.6"&gt;Not sure yet&lt;/span&gt;&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/fieldset&gt;
+        &lt;div class="field" id="f-message"&gt;
+          &lt;label for="message" data-i18n="form.message.label"&gt;What do you make, and what do you need? &lt;span aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+          &lt;textarea id="message" name="message" required aria-required="true" aria-describedby="message-err" data-i18n-ph="form.message.ph" placeholder="For example: we manufacture aluminium heat sink profiles for LED drivers, no export experience, looking at Germany and Poland."&gt;&lt;/textarea&gt;
+          &lt;p class="error" id="message-err"&gt;&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="form-actions"&gt;
+          &lt;button class="btn btn-dark" type="submit" data-i18n="form.submit"&gt;Prepare my inquiry&lt;/button&gt;
+          &lt;button class="btn btn-ghost" type="button" id="resetBtn" style="color:var(--navy);border-color:var(--line)" data-i18n="form.reset"&gt;Clear form&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="form-status" id="formStatus" role="status" aria-live="polite" tabindex="-1"&gt;&lt;/div&gt;
+        &lt;p class="fineprint" data-i18n="form.privacy"&gt;This is a static website with no server side form handler. Nothing you type here is uploaded or stored anywhere by this page.&lt;/p&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+
+&lt;footer class="site-footer"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="footer-grid"&gt;
+      &lt;div&gt;
+        &lt;h3&gt;NOMI GLOBAL&lt;/h3&gt;
+        &lt;p data-i18n="footer.about"&gt;Export growth services for China manufacturers: market research, buyer and channel mapping, certification readiness, export-ready web presence and readiness assessment. Services company, not a supplier database.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h2 data-i18n="footer.nav"&gt;On this page&lt;/h2&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="#services" data-i18n="nav.services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#sectors" data-i18n="nav.sectors"&gt;Sectors&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#process" data-i18n="nav.process"&gt;How we work&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#deliverables" data-i18n="nav.deliverables"&gt;Deliverables&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#certification" data-i18n="nav.certification"&gt;Certification&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h2 data-i18n="footer.contact"&gt;Contact&lt;/h2&gt;
+        &lt;p data-i18n="footer.contact.body"&gt;Use the inquiry form above to prepare your message. No office address, phone number or email address is published on this site yet.&lt;/p&gt;
+        &lt;p&gt;&lt;a href="#contact" data-i18n="nav.contact"&gt;Contact&lt;/a&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="footer-bottom"&gt;&lt;span id="year"&gt;2026&lt;/span&gt; NOMI GLOBAL. &lt;span data-i18n="footer.disclaimer"&gt;Certification testing, audits and certificates are issued only by independent qualified certification bodies and laboratories. NOMI GLOBAL provides readiness assessment, documentation preparation, application coordination and project management, and does not guarantee certification or market admission.&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;script&gt;
+(function(){
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     EDITABLE SITE CONFIGURATION
+     Set contactEmail to your real inbox to enable the "prepare email"
+     behaviour of the inquiry form. Leave it empty to keep the honest
+     copy-and-send-it-yourself behaviour. No address is invented here.
+  ------------------------------------------------------------------ */
+  var SITE_CONFIG = {
+    contactEmail: ""   /* e.g. "you@example.com" -- edit this line */
+  };
+
+  /* ---------------- Language toggle ---------------- */
+  var ZH = {
+    "skip":"跳到主要内容",
+    "menu":"菜单",
+    "nav.services":"服务",
+    "nav.sectors":"行业",
+    "nav.process":"工作方式",
+    "nav.deliverables":"交付成果",
+    "nav.certification":"认证说明",
+    "nav.contact":"联系我们",
+    "hero.eyebrow":"面向制造企业的出口增长服务",
+    "hero.title":"帮助中国制造商赢得海外订单。",
+    "hero.lead":"NOMI GLOBAL 是一家服务机构，而不是供应商数据库。我们与工厂和外贸团队协作：研究海外市场、梳理真实买家与渠道、准备认证与合规文件，并建设能够被搜索引擎和 AI 助手找到的出口型网站。",
+    "hero.cta1":"预约咨询",
+    "hero.cta2":"了解服务内容",
+    "hero.note":"每个项目都从您的产品、产能与现有文件出发。范围、工作量与报价会在工作开始前确认，我们不交付无法核实的内容。",
+    "hero.panel.title":"我们的重点",
+    "hero.panel.1":"海外市场研究与机会情报",
+    "hero.panel.2":"买家、分销商与渠道调研",
+    "hero.panel.3":"认证与合规准备支持",
+    "hero.panel.4":"出口型网站、SEO 与 AI 搜索可见度",
+    "hero.panel.5":"出口就绪评估与改进路线图",
+    "svc.kicker":"五大服务板块",
+    "svc.title":"围绕出口执行落地的服务",
+    "svc.lead":"每个板块都会产出可直接使用的书面成果，无论您是刚刚起步，还是已在出口并希望深耕某个市场。",
+    "svc.1.title":"海外市场研究与机会情报",
+    "svc.1.body":"针对目标国家与需求细分开展研究，让决策基于证据而非猜测。",
+    "svc.1.a":"您所在品类的市场与需求梳理",
+    "svc.1.b":"竞争对手与价格定位概览",
+    "svc.1.c":"法规、关税与贸易要求概览",
+    "svc.1.d":"带理由说明的优先市场清单",
+    "svc.2.title":"海外买家、分销商与渠道调研",
+    "svc.2.body":"结构化研究每个市场中真正采购与销售您产品的一方，以及触达方式。",
+    "svc.2.a":"按细分区域整理的长名单与短名单",
+    "svc.2.b":"分销商、批发商、系统集成商与 OEM/ODM 渠道梳理",
+    "svc.2.c":"公开可查的联系路径与决策角色",
+    "svc.2.d":"开发顺序与客户筛选标准",
+    "svc.3.title":"认证与国际合规支持",
+    "svc.3.body":"通过准备与协调，让您的申请完整、按期送达合格机构。关于本项服务的具体边界，请参阅下方认证说明。",
+    "svc.3.a":"对照目标市场与标准的适用要求梳理",
+    "svc.3.b":"文件差距审阅与准备",
+    "svc.3.c":"申请协调与时间安排管理",
+    "svc.3.d":"标签、说明书与声明文件审阅",
+    "svc.4.title":"出口型网站、SEO 与 AI 搜索可见度",
+    "svc.4.body":"为国际买家、搜索引擎与 AI 答案引擎设计结构的网站与内容。",
+    "svc.4.a":"双语站点结构与产品页架构",
+    "svc.4.b":"技术 SEO、元数据与结构化数据",
+    "svc.4.c":"清晰、可抓取的产品与能力内容",
+    "svc.4.d":"AI 搜索可见度基础与内容建议",
+    "svc.5.title":"出口就绪评估",
+    "svc.5.body":"对您当下出口准备的坦诚评估，并按优先级给出改进顺序。",
+    "svc.5.a":"产品、能力与文件审阅",
+    "svc.5.b":"各准备维度的评分评估",
+    "svc.5.c":"标注工作量与影响的差距清单",
+    "svc.5.d":"90 天分阶段改进路线图",
+    "svc.how.title":"项目如何界定范围",
+    "svc.how.body":"我们先进行需求沟通，确认可交付成果与信息来源，再以书面形式确认范围、时间与价格。工作按里程碑推进，您可以在下一阶段开始前审阅成果。项目中产生的所有文件与数据均归您所有。",
+    "sec.kicker":"目标行业",
+    "sec.title":"我们服务的行业",
+    "sec.lead":"我们服务的制造与工程配套企业，其产品的采购决策基于技术规格与测试标准，而非冲动消费。",
+    "sec.1":"电力与电网组件",
+    "sec.2":"光伏与储能组件",
+    "sec.3":"热泵与暖通空调组件",
+    "sec.4":"机加工与五金",
+    "sec.5":"工业设备与工程金属件",
+    "sec.6":"OEM 与 ODM 项目",
+    "proc.kicker":"务实的工作流程",
+    "proc.title":"从产品梳理到持续执行",
+    "proc.lead":"以下是我们的标准推进路径。各阶段可以单独执行，也可以组合进行，每个阶段都以一份您拥有的文件结束。",
+    "proc.1.title":"1. 产品与能力梳理",
+    "proc.1.body":"我们了解您真实生产什么、精度与认证情况、起订量、交期、既有出口经历以及内部限制，确保计划符合现实而非愿望清单。",
+    "proc.2.title":"2. 市场与法规研究",
+    "proc.2.body":"按需求匹配度、准入门槛、关税与标准环境筛选候选市场，并记录每个市场进入或排除的原因。",
+    "proc.3.title":"3. 买家与渠道梳理",
+    "proc.3.body":"建立进口商、分销商、批发商、系统集成商与 OEM/ODM 买家的目标清单，明确筛选标准并制定开发顺序。",
+    "proc.4.title":"4. 就绪度改进",
+    "proc.4.body":"补齐影响询盘的短板：文件资料、认证准备、产品数据、报价模板，以及具备搜索与 AI 可见度的出口型网站。",
+    "proc.5.title":"5. 持续执行与复盘",
+    "proc.5.body":"支持实际询盘跟进，随市场与标准变化更新研究，并按固定节奏复盘结果，为团队给出明确的下一步。",
+    "proc.6.title":"贯穿全程的工作方法",
+    "proc.6.body":"研究来源均被记录，结论标注日期，建议以带责任人的行动项形式呈现。超出我们范围的问题，我们会如实说明并指引到合格的專業机构。",
+    "del.kicker":"具体交付成果",
+    "del.title":"您将收到的成果",
+    "del.lead":"交付内容取决于双方确认的范围，以下为五大板块常见的产出。",
+    "del.1.t":"市场研究简报","del.1.b":"需求、竞争、准入要求概览，以及带来源的优先市场清单。",
+    "del.2.t":"买家与渠道清单","del.2.b":"按细分、区域与渠道类型整理的目标公司表格，含联系路径。",
+    "del.3.t":"合规要求对照表","del.3.b":"各市场适用标准、所需文件、测试需求与责任方。",
+    "del.4.t":"文件包审阅意见","del.4.b":"差距清单、修订后的文件清单，以及认证申请准备说明。",
+    "del.5.t":"出口型网站","del.5.b":"双语页面、产品结构、元数据与结构化数据，可直接发布。",
+    "del.6.t":"SEO 与 AI 可见度方案","del.6.b":"关键词与搜索意图映射、内容排期与技术建议。",
+    "del.7.t":"出口就绪评估报告","del.7.b":"各准备维度评分，以及带工作量与影响的差距清单。",
+    "del.8.t":"90 天行动路线图","del.8.b":"分阶段任务，含责任人、依赖关系与复盘节点。",
+    "del.9.t":"开发与跟进工具包","del.9.b":"开发顺序、筛选标准与回复模板，供销售团队使用。",
+    "del.10.t":"定期复盘记录","del.10.b":"市场、标准与商机变化的更新说明，以及建议的下一步。",
+    "cert.kicker":"认证与合规范围",
+    "cert.title":"我们的认证支持包括什么、不包括什么",
+    "cert.lead":"这一部分需要明确无误，请在确认任何认证项目之前先阅读。",
+    "cert.do.title":"NOMI GLOBAL 提供的服务",
+    "cert.do.1":"对照适用标准或市场要求的就绪度评估。",
+    "cert.do.2":"文件准备、差距审阅与技术资料整理。",
+    "cert.do.3":"与合格认证机构、实验室的申请协调。",
+    "cert.do.4":"项目管理、排期与跟进，直至申请完整提交。",
+    "cert.not.title":"NOMI GLOBAL 不提供的服务",
+    "cert.not.1":"我们不是认证机构或实验室，不执行测试或审核。",
+    "cert.not.2":"我们不出具证书、合规标志或符合性声明。",
+    "cert.not.3":"我们无法保证获得认证、批准或进入任何市场。",
+    "cert.not.4":"认证结果完全由独立合格的认证机构决定。",
+    "cert.note":"所有测试、审核与证书签发均由独立合格的认证机构与实验室完成。NOMI GLOBAL 仅提供就绪评估、文件准备、申请协调与项目管理服务。",
+    "form.kicker":"联系与咨询",
+    "form.title":"告诉我们您的产品与目标市场",
+    "form.lead":"留下基本信息，我们会回复初步的范围、交付物与下一步建议。首次沟通免费，也不产生任何义务。",
+    "form.name.label":"您的姓名 *",
+    "form.company.label":"公司名称 *",
+    "form.email.label":"您的邮箱 *",
+    "form.website.label":"公司网站 ",
+    "form.optional":"（选填）",
+    "form.market.label":"目标市场或国家 ",
+    "form.sector.label":"产品所属行业 *",
+    "form.sector.ph":"请选择",
+    "form.sector.1":"电力与电网组件",
+    "form.sector.2":"光伏与储能组件",
+    "form.sector.3":"热泵与暖通空调组件",
+    "form.sector.4":"机加工与五金",
+    "form.sector.5":"工业设备与工程金属件",
+    "form.sector.6":"OEM / ODM 项目",
+    "form.sector.7":"其他",
+    "form.services.legend":"您感兴趣的服务 ",
+    "form.services.1":"海外市场研究",
+    "form.services.2":"买家与渠道调研",
+    "form.services.3":"认证准备支持",
+    "form.services.4":"网站、SEO 与 AI 可见度",
+    "form.services.5":"出口就绪评估",
+    "form.services.6":"暂不确定",
+    "form.message.label":"您生产什么，需要什么帮助？ *",
+    "form.submit":"生成我的咨询内容",
+    "form.reset":"清空表单",
+    "form.privacy":"这是一个静态网站，没有服务端表单处理程序。您在此输入的内容不会被本页面上传或存储。",
+    "footer.about":"面向中国制造商的出口增长服务：市场研究、买家与渠道梳理、认证准备、出口型线上形象与就绪评估。我们是服务机构，不是供应商数据库。",
+    "footer.nav":"本页导航",
+    "footer.contact":"联系方式",
+    "footer.contact.body":"请使用上方表单准备您的咨询内容。本站尚未公布办公地址、电话或邮箱。",
+    "footer.disclaimer":"认证测试、审核与证书仅由独立合格的认证机构与实验室签发。NOMI GLOBAL 提供就绪评估、文件准备、申请协调与项目管理，不保证获得认证或进入市场。"
+  };
+
+  var lang = "en";
+  var originals = {};
+  var langBtn = document.getElementById("langToggle");
+
+  function applyLang(next){
+    lang = next;
+    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i &lt; nodes.length; i++){
+      var el = nodes[i];
+      var key = el.getAttribute("data-i18n");
+      if (!originals.hasOwnProperty("t:" + key)){ originals["t:" + key] = el.innerHTML; }
+      el.innerHTML = (lang === "zh" &amp;&amp; ZH[key]) ? ZH[key] : originals["t:" + key];
+    }
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for (var j = 0; j &lt; phs.length; j++){
+      var p = phs[j];
+      var pkey = p.getAttribute("data-i18n-ph");
+      if (!originals.hasOwnProperty("p:" + pkey)){ originals["p:" + pkey] = p.getAttribute("placeholder"); }
+      p.setAttribute("placeholder", (lang === "zh" &amp;&amp; ZH[pkey]) ? ZH[pkey] : originals["p:" + pkey]);
+    }
+    langBtn.textContent = (lang === "zh") ? "English" : "中文";
+    langBtn.setAttribute("aria-label", (lang === "zh") ? "Switch language to English" : "切换语言为中文");
+  }
+  langBtn.addEventListener("click", function(){ applyLang(lang === "en" ? "zh" : "en"); });
+
+  /* ---------------- Mobile navigation ---------------- */
+  var navBtn = document.getElementById("navToggle");
+  var nav = document.getElementById("primaryNav");
+  function setNav(open){
+    nav.classList.toggle("open", open);
+    navBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  navBtn.addEventListener("click", function(){ setNav(!nav.classList.contains("open")); });
+  nav.addEventListener("click", function(e){ if (e.target.tagName === "A"){ setNav(false); } });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" &amp;&amp; nav.classList.contains("open")){ setNav(false); navBtn.focus(); }
+  });
+
+  /* ---------------- Inquiry form ---------------- */
+  var form = document.getElementById("inquiryForm");
+  var status = document.getElementById("formStatus");
+  var resetBtn = document.getElementById("resetBtn");
+  var yearEl = document.getElementById("year");
+  yearEl.textContent = String(new Date().getFullYear());
+
+  function t(en, zh){ return (lang === "zh" &amp;&amp; zh) ? zh : en; }
+
+  function showStatus(kind, html){
+    status.className = "form-status is-visible " + kind;
+    status.innerHTML = html;
+    status.focus();
+  }
+
+  function setError(fieldId, msg){
+    var wrap = document.getElementById(fieldId);
+    var errEl = wrap.querySelector(".error");
+    var input = wrap.querySelector("input,select,textarea");
+    if (msg){
+      wrap.classList.add("invalid");
+      errEl.textContent = msg;
+      if (input){ input.setAttribute("aria-invalid", "true"); }
+    } else {
+      wrap.classList.remove("invalid");
+      errEl.textContent = "";
+      if (input){ input.removeAttribute("aria-invalid"); }
+    }
+    return !msg;
+  }
+
+  function validate(){
+    var ok = true;
+    var firstBad = null;
+    function check(cond, fieldId, enMsg, zhMsg){
+      var valid = setError(fieldId, cond ? "" : t(enMsg, zhMsg));
+      if (!valid){ ok = false; if (!firstBad){ firstBad = document.getElementById(fieldId).querySelector("input,select,textarea"); } }
+    }
+    check(document.getElementById("name").value.trim().length &gt;= 2, "f-name", "Please enter your name.", "请填写您的姓名。");
+    check(document.getElementById("company").value.trim().length &gt;= 2, "f-company", "Please enter your company name.", "请填写公司名称。");
+    var email = document.getElementById("email").value.trim();
+    check(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email), "f-email", "Please enter a valid email address.", "请输入有效的邮箱地址。");
+    var site = document.getElementById("website").value.trim();
+    check(site === "" || /^(\s|https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(site), "f-website", "Please enter a valid website, or leave it empty.", "请输入有效的网址，或留空。");
+    check(document.getElementById("sector").value !== "", "f-sector", "Please choose a product sector.", "请选择产品所属行业。");
+    check(document.getElementById("message").value.trim().length &gt;= 20, "f-message", "Please describe your product and needs in at least 20 characters.", "请至少用 20 个字符描述您的产品与需求。");
+    if (firstBad){ firstBad.focus(); }
+    return ok;
+  }
+
+  function collect(){
+    var data = new FormData(form);
+    var services = [];
+    var boxes = form.querySelectorAll('input[name="services"]:checked');
+    for (var i = 0; i &lt; boxes.length; i++){ services.push(boxes[i].value); }
+    return {
+      name: data.get("name") ? String(data.get("name")).trim() : "",
+      company: data.get("company") ? String(data.get("company")).trim() : "",
+      email: data.get("email") ? String(data.get("email")).trim() : "",
+      website: data.get("website") ? String(data.get("website")).trim() : "",
+      market: data.get("market") ? String(data.get("market")).trim() : "",
+      sector: data.get("sector") ? String(form.getElementById("sector").selectedOptions[0].textContent).trim() : "",
+      services: services,
+      message: data.get("message") ? String(data.get("message")).trim() : ""
+    };
+  }
+
+  function buildText(d){
+    var lines = [];
+    lines.push(t("NOMI GLOBAL website inquiry", "NOMI GLOBAL 网站咨询"));
+    lines.push("");
+    lines.push(t("Name:", "姓名：") + " " + d.name);
+    lines.push(t("Company:", "公司：") + " " + d.company);
+    lines.push(t("Email:", "邮箱：") + " " + d.email);
+    if (d.website){ lines.push(t("Website:", "网站：") + " " + d.website); }
+    if (d.market){ lines.push(t("Target market:", "目标市场：") + " " + d.market); }
+    lines.push(t("Sector:", "行业：") + " " + d.sector);
+    if (d.services.length){ lines.push(t("Services:", "意向服务：") + " " + d.services.join(", ")); }
+    lines.push("");
+    lines.push(t("Message:", "留言："));
+    lines.push(d.message);
+    lines.push("");
+    lines.push(t("Prepared on:", "生成时间：") + " " + new Date().toISOString());
+    return lines.join("\n");
+  }
+
+  function isEmail(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    status.className = "form-status";
+    status.innerHTML = "";
+    if (!validate()){
+      showStatus("warn", t("Some fields need attention. Please review the highlighted items and try again.", "部分内容需要修改，请检查标红的项目后重试。"));
+      return;
+    }
+    var d = collect();
+    var text = buildText(d);
+    var email = (SITE_CONFIG.contactEmail || "").trim();
+
+    if (isEmail(email)){
+      var subject = t("Website inquiry - ", "网站咨询 - ") + d.company;
+      var href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(subject) + "&amp;body=" + encodeURIComponent(text);
+      showStatus("ok",
+        "&lt;p&gt;" + t("Your inquiry is valid. Opening your email client with a prefilled draft to " + escapeHtml(email) + ". If nothing opens, use the copy button below and send it yourself.", "您的咨询信息已通过校验。正在打开您的邮件客户端，并向 " + escapeHtml(email) + " 生成预填草稿。若没有打开，请使用下方复制按钮自行发送。") + "&lt;/p&gt;" +
+        "&lt;textarea class=\"copy-box\" id=\"copyBox\" readonly&gt;" + escapeHtml(text) + "&lt;/textarea&gt;" +
+        "&lt;p&gt;&lt;button class=\"btn btn-dark\" type=\"button\" id=\"copyBtn\"&gt;" + t("Copy inquiry text", "复制咨询内容") + "&lt;/button&gt; &lt;span id=\"copyNote\" role=\"status\"&gt;&lt;/span&gt;&lt;/p&gt;");
+      window.location.href = href;
+    } else {
+      showStatus("info",
+        "&lt;p&gt;" + t("Thank you. This is a static website with no backend, so nothing has been sent and nothing has been stored. No contact email address has been configured for this site yet, so we cannot open an email draft for you. Please copy the text below and send it through your own email or messaging tool.", "谢谢。本网站为静态网站，没有后端服务，因此没有发送或存储任何信息。本站尚未配置联系邮箱，所以无法为您生成邮件草稿。请复制下面的内容，通过您自己的邮箱或即时通讯工具发送。") + "&lt;/p&gt;" +
+        "&lt;textarea class=\"copy-box\" id=\"copyBox\" readonly&gt;" + escapeHtml(text) + "&lt;/textarea&gt;" +
+        "&lt;p&gt;&lt;button class=\"btn btn-dark\" type=\"button\" id=\"copyBtn\"&gt;" + t("Copy inquiry text", "复制咨询内容") + "&lt;/button&gt; &lt;span id=\"copyNote\" role=\"status\"&gt;&lt;/span&gt;&lt;/p&gt;" +
+        "&lt;p class=\"fineprint\"&gt;" + t("Site owner: to enable the automatic email draft, set contactEmail in the SITE_CONFIG constant inside this page.", "网站维护者提示：如需启用自动生成邮件草稿，请在本页的 SITE_CONFIG 常量中填写 contactEmail。") + "&lt;/p&gt;");
+    }
+    var copyBtn = document.getElementById("copyBtn");
+    if (copyBtn){ copyBtn.addEventListener("click", function(){ copyText(text); }); }
+  });
+
+  function copyText(text){
+    var note = document.getElementById("copyNote");
+    function done(okMsg){ if (note){ note.textContent = okMsg; } }
+    if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(t("Copied to clipboard.", "已复制到剪贴板。")); }, function(){ fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done){
+    var box = document.getElementById("copyBox");
+    if (!box){ return; }
+    box.focus();
+    box.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err){ ok = false; }
+    done(ok ? t("Copied to clipboard.", "已复制到剪贴板。") : t("Copy is not supported here. Please select the text above and copy it manually.", "当前环境不支持自动复制，请手动选中上方内容后复制。"));
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/&amp;/g, "&amp;amp;").replace(/&lt;/g, "&amp;lt;").replace(/&gt;/g, "&amp;gt;").replace(/"/g, "&amp;quot;");
+  }
+
+  resetBtn.addEventListener("click", function(){
+    form.reset();
+    status.className = "form-status";
+    status.innerHTML = "";
+    var wraps = form.querySelectorAll(".field");
+    for (var i = 0; i &lt; wraps.length; i++){ wraps[i].classList.remove("invalid"); }
+  });
+
+  form.addEventListener("input", function(e){
+    var wrap = e.target.closest ? e.target.closest(".field") : null;
+    if (wrap &amp;&amp; wrap.classList.contains("invalid")){ setError(wrap.id, ""); }
+  });
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
