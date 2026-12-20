@@ -294,7 +294,8 @@ if (!launchChecklist.includes("Desktop and mobile") ||
     !launchChecklist.includes("Inquiry form and privacy") ||
     !launchChecklist.includes("release authorization") ||
     !launchChecklist.includes("at least 4.5:1") ||
-    !launchChecklist.includes("3:1 threshold")) {
+    !launchChecklist.includes("3:1 threshold") ||
+    !launchChecklist.includes("the inquiry preparation control is inert")) {
   fail("Website launch QA checklist is missing responsive, privacy or measurable WCAG contrast acceptance gates");
 } else pass("Website launch QA checklist covers responsive, language, privacy and measurable WCAG contrast gates");
 
