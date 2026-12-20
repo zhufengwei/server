@@ -701,5 +701,26 @@ function validateRoute(routeHtml, routeName, expectedLang) {
 validateRoute(html, "English route", "en");
 validateRoute(localizedRouteHtml, "Chinese route", "zh-CN");
 
+
+const localizedSchemaMatch = localizedRouteHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+if (!localizedSchemaMatch) {
+  fail("Chinese route is missing its JSON-LD organization schema");
+} else {
+  try {
+    const localizedSchema = JSON.parse(localizedSchemaMatch[1]);
+    const expectedTopics = ["海外工业市场研究", "国际 B2B 买家研究", "工业品经销商与渠道开发", "认证准备与合规文件", "出口网站建设", "搜索引擎优化", "AI 搜索可见度", "中国制造与 OEM/ODM"];
+    const expectedServices = ["海外市场研究与机会情报", "国际买家、经销商与渠道研究", "认证准备与申请协调", "出口网站建设、SEO 与 AI 搜索可见度", "出口准备度评估"];
+    const actualServices = localizedSchema.hasOfferCatalog?.itemListElement?.map((offer) => offer.itemOffered?.name) || [];
+    if (localizedSchema.hasOfferCatalog?.name !== "NOMI GLOBAL 出海增长服务" ||
+        !expectedTopics.every((topic) => localizedSchema.knowsAbout?.includes(topic)) ||
+        expectedServices.length !== actualServices.length ||
+        !expectedServices.every((service, index) => actualServices[index] === service)) {
+      fail("Chinese route JSON-LD must localize industry topics and all five service names");
+    } else pass("Chinese route JSON-LD uses Chinese industry topics and service names");
+  } catch (error) {
+    fail("Chinese route JSON-LD is invalid: " + error.message);
+  }
+}
+
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
