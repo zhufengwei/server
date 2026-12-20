@@ -35,7 +35,7 @@ Files:
 | `intake/parser.mjs` | Email envelope normalization, single JSON fenced-block extraction, classification, canonical idempotency keys. |
 | `intake/service.mjs` | Ingest orchestration, duplicate detection, quarantine, retry/replay, queries. |
 | `intake/store.mjs` | Private-by-default local SQLite adapter (`:memory:` for tests, file path for local persistence), indexes, summary and retention purge. |
-| `intake/server.mjs` | Local HTTP API used by the n8n workflow and synthetic tests. Binds `127.0.0.1` by default. |
+| `intake/server.mjs` | Local HTTP API used by the n8n workflow and synthetic tests. Binds `127.0.0.1` by default and requires a configured API token on every non-`/health` route. |
 | `intake/cli.mjs` | Reproducible synthetic demo, ingest, query, stats, purge and serve commands. |
 | `intake/n8n/overseas-opportunity-intake.n8n.json` | Importable n8n workflow with email trigger, synthetic webhook test entry, subject filter, core HTTP call, retry/error log and status routes. |
 | `intake/fixtures/` | Synthetic-only email envelopes: valid mixed categories, invalid anonymous customer and corrected signal replay. |
@@ -129,7 +129,8 @@ node --test tests/*.test.mjs
 # Run the reproducible synthetic end-to-end demo (in-memory SQLite)
 node intake/cli.mjs demo --json
 
-# Start the local intake API (defaults: 127.0.0.1:5681, data/overseas-intake.sqlite)
+# Generate a local API token and start the intake API
+export OVERSEAS_INTAKE_TOKEN="$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")"
 node intake/server.mjs
 
 # Optional file-based CLI operations
@@ -147,8 +148,27 @@ Environment variables for `intake/server.mjs`:
 | `OVERSEAS_INTAKE_HOST` | `127.0.0.1` | Keep localhost unless n8n in Docker must reach it on a trusted private network. |
 | `OVERSEAS_INTAKE_PORT` | `5681` | HTTP port. |
 | `OVERSEAS_INTAKE_URL` | workflow fallback `http://host.docker.internal:5681` | Set in the n8n environment to point the workflow at the intake service. |
+| `OVERSEAS_INTAKE_TOKEN` | none — **required** | API token (never commit it). Server refuses to start without it; non-loopback bind also requires at least 16 characters. Clients send `Authorization: Bearer <token>` or `X-Intake-Token: <token>`; only `GET /health` is unauthenticated. |
+
+### API authentication
+
+All routes except `GET /health` return `401 UNAUTHORIZED` when the bearer token / `X-Intake-Token` header is missing or wrong. The server fails closed at startup when `OVERSEAS_INTAKE_TOKEN` is absent, and rejects a non-loopback `listen()` when the token is shorter than 16 characters. Keep tokens in the shell/n8n environment or a secret manager; never commit them to the workflow JSON or repository.
+
+```bash
+curl -s http://127.0.0.1:5681/health
+curl -s -H "X-Intake-Token: $OVERSEAS_INTAKE_TOKEN" http://127.0.0.1:5681/stats
+```
 
 The synthetic demo uses `intake/fixtures/valid-mixed-email.json` (1 customer, 1 supplier, 1 procurement signal, 1 data source), re-delivers it as a duplicate, ingests an invalid anonymous-customer email into quarantine, retries it, replays a corrected signal, and prints status/category counts and sanitized synthetic records.
+
+### Issue #59 public research sample fixture
+
+`intake/fixtures/real-public-sample-2026-12-21.json` maps the 2026-12-21 public research sample from Issue #59 (27 records) conservatively under the PR #58/#60 contract:
+
+- 12 Chinese manufacturers/factories → `supplier` / `china_supply` (`已核实` against their public official websites; independent identity/capacity/certification due diligence remains a separate step), with only explicitly published emails and websites.
+- 13 overseas channel/project organizations and 2 macro market signals → `procurement_signal` / `market_signal` / `待核实`, because the sample does not establish confirmed purchases from Chinese suppliers; none is misclassified as `customer` or marked `outreach_eligible`.
+- Provenance fields `source_url`, `record_date`, `observed_at`/`collected_at`, `country`, `product_line` and `evidence` are preserved for every record.
+- The contract has no phone field; phone numbers in the source sample are intentionally not forced into another field and are noted in the fixture's demand text where relevant. No contacts or dates were invented.
 
 ## 6. n8n workflow setup
 
@@ -156,7 +176,7 @@ Workflow file: `intake/n8n/overseas-opportunity-intake.n8n.json`.
 
 1. Import the JSON in n8n (keep it inactive until checked).
 2. On `监听海外商机邮件` (`Email Trigger (IMAP)`) select your n8n Email (IMAP) credential. **No credential, password or token is stored in the workflow JSON.**
-3. Start `node intake/server.mjs`. For n8n in Docker on the same workstation, set `OVERSEAS_INTAKE_URL` (or edit the two HTTP node URL expressions) and bind the intake service so the container can reach it on a private network. Do not expose it publicly; it has no authentication and is intended for localhost/private use only.
+3. Start `node intake/server.mjs` with `OVERSEAS_INTAKE_TOKEN` set. Set the same `OVERSEAS_INTAKE_TOKEN` and `OVERSEAS_INTAKE_URL` in the n8n environment; both HTTP nodes send `X-Intake-Token: {{ $env.OVERSEAS_INTAKE_TOKEN }}`. For n8n in Docker on the same workstation, bind the intake service to a private/trusted interface (at least 16-character token required) or use an equivalent private network; do not expose it publicly. The API has no user login beyond the shared API token and is intended for localhost/private use only.
 4. The workflow nodes provide:
    - email trigger plus a disabled synthetic webhook test entry (`POST /webhook/overseas-opportunity-intake-synthetic`);
    - envelope normalization and strict subject filter;
@@ -166,10 +186,25 @@ Workflow file: `intake/n8n/overseas-opportunity-intake.n8n.json`.
    - no outbound email/outreach node.
 5. Synthetic workflow test without a mailbox: temporarily enable `合成邮件测试入口` and POST a fixture from `intake/fixtures/` to its webhook path while the local server is running. Live mailbox ingestion was **not** tested and must not be enabled without owner approval.
 
+### Synthetic n8n execution verification (isolated n8n 3.6.8)
+
+The workflow was executed in a throwaway n8n 3.6.8 container against the local intake server with `OVERSEAS_INTAKE_URL` and `OVERSEAS_INTAKE_TOKEN` supplied as environment variables. The throwaway copy enabled only the synthetic Webhook node and disabled the IMAP trigger; no mailbox credential was used. The HTTP Request node's JSON body (`={{ JSON.stringify($json) }}` with `specifyBody: "json"`) arrived at `/ingest` as a parsed JSON object and authenticated with `X-Intake-Token`:
+
+```text
+valid fixture    -> HTTP 200, status=accepted,    records accepted=4, duplicate=0, rejected=0
+same fixture     -> HTTP 200, status=duplicate,   records accepted=0, duplicate=4, rejected=0
+invalid fixture  -> HTTP 200, status=quarantined, records accepted=0, duplicate=0, rejected=1
+server /stats    -> messages accepted=1 quarantined=1; records total=4 (one per category); quarantine open=1
+replay corrected -> HTTP 200, status=accepted, quarantine_status=resolved
+server /stats    -> messages accepted=2 quarantined=0; records total=5; quarantine open=0 resolved=1
+```
+
+The isolated workflow copy was discarded after the test; the committed workflow remains inactive with the IMAP trigger unconfigured and the synthetic webhook disabled by default.
+
 ## 7. Operational controls
 
-- **Private by default:** server binds `127.0.0.1`; SQLite file under `data/` is git-ignored. Do not commit database files or raw email fixtures containing real personal data.
-- **Monitoring:** `GET /health`, `GET /stats` (message status, record totals by category/type, quarantine open/resolved, pipeline error count), `GET /records` filters, `GET /quarantine?status=open`, `GET /errors`.
+- **Private by default:** server binds `127.0.0.1`, requires `OVERSEAS_INTAKE_TOKEN` on all non-health routes, and stores its SQLite file under `data/` (git-ignored). Do not commit database files, tokens or raw email fixtures containing real personal data.
+- **Monitoring:** `GET /health` (unauthenticated liveness), `GET /stats` (message status, record totals by category/type, quarantine open/resolved, pipeline error count), `GET /records` filters, `GET /quarantine?status=open`, `GET /errors` (all non-health endpoints require the token).
 - **Retention/deletion:** use `purgeBefore(cutoffIso)` / `node intake/cli.mjs purge --before ...` to delete messages, records, quarantine rows and pipeline errors older than a cutoff. Choose a retention period with the owner before production use.
 - **Production database boundary:** `SqliteIntakeStore` in `intake/store.mjs` is the local adapter. A production adapter must implement the same methods (`getMessage`, `transaction`, `insertRecordIfAbsent`, `saveAcceptedMessage`, `upsertQuarantinedMessage`, `queryRecords`, `getSummary`, `purgeBefore`, quarantine/error methods) and be injected into `intake/service.mjs`; no production adapter or migration is included or claimed.
 
@@ -179,4 +214,4 @@ Workflow file: `intake/n8n/overseas-opportunity-intake.n8n.json`.
 - No production database, Notion workspace, DNS record or deployment touched.
 - No automatic outreach or cold-email sending in this phase.
 - No credentials or secrets committed; no credentials were requested in GitHub comments.
-- Live n8n runtime/IMAP integration was not exercised in CI; tests cover the contract, local SQLite core, HTTP server end-to-end flow, CLI demo and workflow JSON structure.
+- Live n8n runtime with a real IMAP mailbox was not exercised; the workflow was executed with the synthetic Webhook entry against the local service (see above). Tests cover contract validation, local SQLite core, authenticated HTTP server end-to-end flow, CLI demo, Issue #59 public sample mapping, and workflow JSON structure.

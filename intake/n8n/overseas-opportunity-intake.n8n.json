@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## 08 海外商机邮件入库（本地 intake 核心）\n**流程**：IMAP 触发/合成测试 Webhook → 整理邮件 → 主题过滤 → HTTP 调用本地 intake 核心（解析、严格校验、分类、幂等去重、SQLite 入库/隔离）→ 状态路由 → 成功/重复/隔离或错误日志。\n\n**使用前**：\n1. 在「监听海外商机邮件」节点选择 Email (IMAP) 凭据；本 JSON 不包含任何凭据或密码。\n2. 启动本地服务：`node intake/server.mjs`（默认 127.0.0.1:5681；如 n8n 在 Docker 中需按 docs 配置 `OVERSEAS_INTAKE_URL` 与绑定地址）。\n3. 本工作流不会发送任何外发开发信；未连接真实邮箱。\n4. 合成测试：启用「合成邮件测试入口」Webhook，向 `/webhook/overseas-opportunity-intake-synthetic` POST intake/fixtures 中的合成邮件信封。\n5. 隔离邮件可通过 POST `/replay` 重放；成功状态为 accepted / duplicate / quarantined。",
+        "content": "## 08 海外商机邮件入库（本地 intake 核心）\n**流程**：IMAP 触发/合成测试 Webhook → 整理邮件 → 主题过滤 → HTTP 调用本地 intake 核心（解析、严格校验、分类、幂等去重、SQLite 入库/隔离）→ 状态路由 → 成功/重复/隔离或错误日志。\n\n**使用前**：\n1. 在「监听海外商机邮件」节点选择 Email (IMAP) 凭据；本 JSON 不包含任何凭据或密码。\n2. 启动本地服务前设置 `OVERSEAS_INTAKE_TOKEN`；`node intake/server.mjs`（默认 127.0.0.1:5681；如 n8n 在 Docker 中需按 docs 配置 `OVERSEAS_INTAKE_URL`、同一 `OVERSEAS_INTAKE_TOKEN` 与绑定地址；非回环绑定无强 token 会拒绝启动）。\n3. 本工作流不会发送任何外发开发信；未连接真实邮箱。\n4. 合成测试：启用「合成邮件测试入口」Webhook，向 `/webhook/overseas-opportunity-intake-synthetic` POST intake/fixtures 中的合成邮件信封。\n5. 所有非 `/health` 路由都需要 `Authorization: Bearer <token>` 或 `X-Intake-Token`；n8n 节点通过环境变量 `OVERSEAS_INTAKE_TOKEN` 传 Header。\n6. 隔离邮件可通过 POST `/replay` 重放；成功状态为 accepted / duplicate / quarantined。",
         "height": 360,
         "width": 520,
         "color": 4
@@ -119,6 +119,15 @@
         "jsonBody": "={{ JSON.stringify($json) }}",
         "options": {
           "timeout": 20000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Intake-Token",
+              "value": "={{ $env.OVERSEAS_INTAKE_TOKEN }}"
+            }
+          ]
         }
       },
       "id": "b1000000-0000-4000-8000-000000000007",
@@ -156,6 +165,15 @@
         "jsonBody": "={{ JSON.stringify($json) }}",
         "options": {
           "timeout": 10000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Intake-Token",
+              "value": "={{ $env.OVERSEAS_INTAKE_TOKEN }}"
+            }
+          ]
         }
       },
       "id": "b1000000-0000-4000-8000-000000000009",

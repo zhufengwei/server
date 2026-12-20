@@ -9,7 +9,7 @@ import test from "node:test";
 import { PRODUCT_LINES, validateSubject } from "../intake/contract.mjs";
 import { extractJsonBlock, normalizeEmailEnvelope, parseInboundEmail } from "../intake/parser.mjs";
 import { ingestEmail, queryRecords, replayQuarantine } from "../intake/service.mjs";
-import { createIntakeServer } from "../intake/server.mjs";
+import { createIntakeServer, assertServerAuthConfig, isLoopbackHost } from "../intake/server.mjs";
 import { createSqliteStore } from "../intake/store.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -529,6 +529,68 @@ test("query filters isolate category, country and product line", () => {
   }
 });
 
+test("Issue 59 real public sample fixture maps conservatively with provenance and category isolation", () => {
+  const store = createSqliteStore(":memory:");
+  try {
+    const fixture = loadFixture("real-public-sample-2026-12-21.json");
+    const result = ingestEmail(fixture, { store, now: "2026-12-21T08:00:00.000Z" });
+    assert.equal(result.status, "accepted");
+    assert.equal(result.counts.records.accepted, 27);
+    assert.equal(store.getSummary().records.total, 27);
+    assert.deepEqual(store.countRecordsByCategory(), {
+      china_supply: 12,
+      market_signal: 15,
+    });
+    assert.deepEqual(store.countRecordsByType(), {
+      procurement_signal: 15,
+      supplier: 12,
+    });
+
+    const all = queryRecords(store, { limit: 1000 });
+    assert.equal(all.length, 27);
+    for (const record of all) {
+      assert.equal(record.outreach_eligible, false);
+      assert.ok(record.source_url.startsWith("https://"));
+      assert.ok(record.evidence.length > 0);
+      assert.equal(record.observed_at, "2026-12-21T00:00:00.000Z");
+      assert.equal(record.collected_at, "2026-12-21T08:00:00.000Z");
+      assert.ok(PRODUCT_LINES.includes(record.product_line));
+      if (record.record_type === "supplier") {
+        assert.equal(record.category, "china_supply");
+        assert.equal(record.country, "中国");
+        assert.equal(record.verification_status, "已核实");
+        assert.ok(record.email.length > 0);
+      }
+      if (record.record_type === "procurement_signal") {
+        assert.equal(record.category, "market_signal");
+        assert.equal(record.verification_status, "待核实");
+      }
+    }
+
+    assert.equal(queryRecords(store, { category: "overseas_demand" }).length, 0);
+    assert.equal(queryRecords(store, { product_line: "电力配件" }).length, 8);
+    assert.equal(queryRecords(store, { product_line: "光伏配件" }).length, 4);
+    assert.equal(queryRecords(store, { product_line: "热泵及配件" }).length, 5);
+    assert.equal(queryRecords(store, { product_line: "储能配套配件" }).length, 6);
+    assert.equal(queryRecords(store, { product_line: "定制机床加工" }).length, 4);
+
+    const solarJuice = all.find((record) => record.company === "Solar Juice");
+    assert.equal(solarJuice.record_type, "procurement_signal");
+    assert.equal(solarJuice.category, "market_signal");
+    const thermalEarth = all.find((record) => record.company === "Thermal Earth");
+    assert.equal(thermalEarth.email, "trade@thermalearth.co.uk");
+    assert.equal(thermalEarth.verification_status, "待核实");
+    const gmcc = all.find((record) => record.company === "GMCC");
+    assert.equal(gmcc.category, "china_supply");
+    assert.equal(gmcc.email, "gmccwelling@chinagmcc.com");
+    const taihan = all.find((record) => record.company === "Taihan Cable");
+    assert.equal(taihan.record_type, "procurement_signal");
+    assert.equal(taihan.category, "market_signal");
+  } finally {
+    store.close();
+  }
+});
+
 test("SQLite persistence survives reopen and retention purge removes old rows", () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "nomi-intake-"));
   const dbPath = path.join(dir, "intake.sqlite");
@@ -593,6 +655,14 @@ test("n8n workflow JSON contains required routes, retry boundaries and no secret
   assert.ok(errorLog.parameters.url.includes("/errors"));
   assert.equal(errorLog.retryOnFail, true);
 
+  for (const nodeName of ["调用 intake 核心", "写入错误日志"]) {
+    const httpNode = byName[nodeName];
+    assert.equal(httpNode.parameters.sendHeaders, true);
+    const header = httpNode.parameters.headerParameters?.parameters?.[0];
+    assert.equal(header?.name, "X-Intake-Token");
+    assert.ok(header?.value.includes("OVERSEAS_INTAKE_TOKEN"));
+  }
+
   assert.ok(names.has("成功路由：已入库"));
   assert.ok(names.has("重复投递：幂等跳过"));
   assert.ok(names.has("隔离失败邮件"));
@@ -621,9 +691,82 @@ test("n8n workflow JSON contains required routes, retry boundaries and no secret
   assert.ok(filterTargets[1].some((connection) => connection.node === "忽略非商机邮件"));
 });
 
+test("HTTP API requires a token on all non-health routes and fails closed without strong non-loopback auth", async () => {
+  const store = createSqliteStore(":memory:");
+  assert.throws(
+    () => createIntakeServer({ store }),
+    (error) => error.code === "INTAKE_TOKEN_REQUIRED",
+  );
+  assert.throws(
+    () => assertServerAuthConfig({ host: "0.0.0.0", token: "" }),
+    (error) => error.code === "INTAKE_TOKEN_REQUIRED",
+  );
+  assert.throws(
+    () => assertServerAuthConfig({ host: "192.168.1.20", token: "short-token" }),
+    (error) => error.code === "INTAKE_TOKEN_WEAK",
+  );
+  assert.equal(assertServerAuthConfig({ host: "0.0.0.0", token: "a".repeat(32) }), "a".repeat(32));
+  assert.equal(isLoopbackHost("127.0.0.1"), true);
+  assert.equal(isLoopbackHost("localhost"), true);
+  assert.equal(isLoopbackHost("0.0.0.0"), false);
+
+  const token = "short-token";
+  const app = createIntakeServer({ store, token });
+  let info;
+  try {
+    await assert.rejects(
+      app.listen({ host: "0.0.0.0", port: 0 }),
+      (error) => error.code === "INTAKE_TOKEN_WEAK",
+    );
+    info = await app.listen({ host: "127.0.0.1", port: 0 });
+    const health = await fetch(`${info.url}/health`);
+    assert.equal(health.status, 200);
+
+    for (const [method, route] of [
+      ["GET", "/stats"],
+      ["GET", "/records"],
+      ["GET", "/quarantine"],
+      ["GET", "/errors"],
+      ["POST", "/ingest"],
+      ["POST", "/replay"],
+      ["POST", "/errors"],
+    ]) {
+      const noToken = await fetch(`${info.url}${route}`, {
+        method,
+        headers: { "content-type": "application/json" },
+        body: method === "POST" ? "{}" : undefined,
+      });
+      assert.equal(noToken.status, 401, `missing token ${method} ${route}`);
+      const noTokenJson = await noToken.json();
+      assert.equal(noTokenJson.error.code, "UNAUTHORIZED");
+
+      const wrongToken = await fetch(`${info.url}${route}`, {
+        method,
+        headers: { "content-type": "application/json", authorization: "Bearer wrong-token" },
+        body: method === "POST" ? "{}" : undefined,
+      });
+      assert.equal(wrongToken.status, 401, `wrong token ${method} ${route}`);
+    }
+
+    const bearer = await fetch(`${info.url}/stats`, {
+      headers: { authorization: `Bearer ${token}` },
+    });
+    assert.equal(bearer.status, 200);
+    const xHeader = await fetch(`${info.url}/stats`, {
+      headers: { "x-intake-token": token },
+    });
+    assert.equal(xHeader.status, 200);
+  } finally {
+    if (info) await app.close();
+    store.close();
+  }
+});
+
 test("HTTP server synthetic end-to-end flow supports ingest, duplicate, quarantine and replay", async () => {
   const store = createSqliteStore(":memory:");
-  const app = createIntakeServer({ store });
+  const token = "test-intake-token-http-flow";
+  const auth = { "content-type": "application/json", "x-intake-token": token };
+  const app = createIntakeServer({ store, token });
   let info;
   try {
     info = await app.listen({ host: "127.0.0.1", port: 0 });
@@ -636,7 +779,7 @@ test("HTTP server synthetic end-to-end flow supports ingest, duplicate, quaranti
 
     const accepted = await fetch(`${info.url}/ingest`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: auth,
       body: JSON.stringify(valid),
     }).then((response) => response.json());
     assert.equal(accepted.status, "accepted");
@@ -644,38 +787,38 @@ test("HTTP server synthetic end-to-end flow supports ingest, duplicate, quaranti
 
     const duplicate = await fetch(`${info.url}/ingest`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: auth,
       body: JSON.stringify(valid),
     }).then((response) => response.json());
     assert.equal(duplicate.status, "duplicate");
 
-    const records = await fetch(`${info.url}/records?category=china_supply`).then((response) => response.json());
+    const records = await fetch(`${info.url}/records?category=china_supply`, { headers: auth }).then((response) => response.json());
     assert.equal(records.count, 1);
     assert.equal(records.records[0].category, "china_supply");
 
     const quarantined = await fetch(`${info.url}/ingest`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: auth,
       body: JSON.stringify(invalid),
     }).then((response) => response.json());
     assert.equal(quarantined.status, "quarantined");
     assert.ok(quarantined.quarantine_id > 0);
 
-    const quarantineList = await fetch(`${info.url}/quarantine?status=open`).then((response) => response.json());
+    const quarantineList = await fetch(`${info.url}/quarantine?status=open`, { headers: auth }).then((response) => response.json());
     assert.equal(quarantineList.count, 1);
 
     const replayed = await fetch(`${info.url}/replay`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: auth,
       body: JSON.stringify({ quarantine_id: quarantined.quarantine_id, raw_email: corrected }),
     }).then((response) => response.json());
     assert.equal(replayed.status, "accepted");
     assert.equal(replayed.quarantine_status, "resolved");
 
-    const openQuarantine = await fetch(`${info.url}/quarantine?status=open`).then((response) => response.json());
+    const openQuarantine = await fetch(`${info.url}/quarantine?status=open`, { headers: auth }).then((response) => response.json());
     assert.equal(openQuarantine.count, 0);
 
-    const stats = await fetch(`${info.url}/stats`).then((response) => response.json());
+    const stats = await fetch(`${info.url}/stats`, { headers: auth }).then((response) => response.json());
     assert.equal(stats.records.total, 5);
     assert.deepEqual(stats.records.by_category, {
       china_supply: 1,
@@ -686,23 +829,23 @@ test("HTTP server synthetic end-to-end flow supports ingest, duplicate, quaranti
 
     const errorResponse = await fetch(`${info.url}/errors`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: auth,
       body: JSON.stringify({ source: "synthetic-test", message: "Synthetic transport error", detail: "demo" }),
     });
     assert.equal(errorResponse.status, 200);
-    const errors = await fetch(`${info.url}/errors`).then((response) => response.json());
+    const errors = await fetch(`${info.url}/errors`, { headers: auth }).then((response) => response.json());
     assert.equal(errors.count, 1);
 
     const missingQuarantine = await fetch(`${info.url}/replay`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: auth,
       body: JSON.stringify({}),
     });
     assert.equal(missingQuarantine.status, 400);
 
     const badJson = await fetch(`${info.url}/ingest`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: auth,
       body: "{bad json",
     });
     assert.equal(badJson.status, 400);

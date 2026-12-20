@@ -1,17 +1,60 @@
+import { timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { getIntakeSummary, ingestEmail, queryRecords, replayQuarantine } from "./service.mjs";
 import { createSqliteStore } from "./store.mjs";
 
-function sendJson(res, statusCode, payload) {
+function sendJson(res, statusCode, payload, extraHeaders = {}) {
   const body = JSON.stringify(payload);
   res.writeHead(statusCode, {
     "content-type": "application/json; charset=utf-8",
     "content-length": Buffer.byteLength(body),
     "cache-control": "no-store",
+    ...extraHeaders,
   });
   res.end(body);
+}
+
+export function isLoopbackHost(host) {
+  return ["127.0.0.1", "localhost", "::1"].includes(String(host ?? "").trim().toLowerCase());
+}
+
+export function assertServerAuthConfig({ host = "127.0.0.1", token = "" } = {}) {
+  const value = typeof token === "string" ? token.trim() : "";
+  if (!value) {
+    const error = new Error(
+      "OVERSEAS_INTAKE_TOKEN is required; refusing to start the intake API without authentication",
+    );
+    error.code = "INTAKE_TOKEN_REQUIRED";
+    throw error;
+  }
+  if (!isLoopbackHost(host) && value.length < 16) {
+    const error = new Error(
+      "Non-loopback intake API bind requires a strong OVERSEAS_INTAKE_TOKEN (at least 16 characters)",
+    );
+    error.code = "INTAKE_TOKEN_WEAK";
+    throw error;
+  }
+  return value;
+}
+
+function extractProvidedToken(req) {
+  const authorization = req.headers.authorization;
+  if (typeof authorization === "string") {
+    const match = authorization.match(/^Bearer\s+(.+)$/i);
+    if (match) return match[1].trim();
+  }
+  const headerToken = req.headers["x-intake-token"];
+  if (typeof headerToken === "string") return headerToken.trim();
+  return "";
+}
+
+function tokensMatch(expected, provided) {
+  const expectedBuffer = Buffer.from(expected, "utf8");
+  const providedBuffer = Buffer.from(provided, "utf8");
+  if (expectedBuffer.length !== providedBuffer.length) return false;
+  return timingSafeEqual(expectedBuffer, providedBuffer);
 }
 
 async function readJsonBody(req, maxBodyBytes) {
@@ -38,8 +81,9 @@ async function readJsonBody(req, maxBodyBytes) {
   }
 }
 
-export function createIntakeServer({ store, maxBodyBytes = 2 * 1024 * 1024 } = {}) {
+export function createIntakeServer({ store, token, maxBodyBytes = 2 * 1024 * 1024 } = {}) {
   if (!store) throw new Error("createIntakeServer requires a store");
+  const apiToken = assertServerAuthConfig({ host: "127.0.0.1", token });
   let activeStore = store;
 
   const server = createServer(async (req, res) => {
@@ -53,6 +97,21 @@ export function createIntakeServer({ store, maxBodyBytes = 2 * 1024 * 1024 } = {
           service: "overseas-opportunity-intake",
           time: new Date().toISOString(),
         });
+        return;
+      }
+
+      if (!tokensMatch(apiToken, extractProvidedToken(req))) {
+        sendJson(
+          res,
+          401,
+          {
+            error: {
+              code: "UNAUTHORIZED",
+              message: "A valid Bearer token or X-Intake-Token header is required",
+            },
+          },
+          { "www-authenticate": "Bearer" },
+        );
         return;
       }
 
@@ -179,6 +238,13 @@ export function createIntakeServer({ store, maxBodyBytes = 2 * 1024 * 1024 } = {
     server,
     store: activeStore,
     listen({ host = "127.0.0.1", port = 5681 } = {}) {
+      let validatedToken;
+      try {
+        validatedToken = assertServerAuthConfig({ host, token: apiToken });
+      } catch (error) {
+        return Promise.reject(error);
+      }
+      void validatedToken;
       return new Promise((resolve, reject) => {
         server.once("error", reject);
         server.listen(port, host, () => {
@@ -204,12 +270,14 @@ export function startIntakeServerFromEnv() {
   const dbPath = path.resolve(process.cwd(), process.env.OVERSEAS_INTAKE_DB || "data/overseas-intake.sqlite");
   const host = process.env.OVERSEAS_INTAKE_HOST || "127.0.0.1";
   const port = Number(process.env.OVERSEAS_INTAKE_PORT || 5681);
+  const token = process.env.OVERSEAS_INTAKE_TOKEN || "";
+  assertServerAuthConfig({ host, token });
   const store = createSqliteStore(dbPath);
-  const app = createIntakeServer({ store });
+  const app = createIntakeServer({ store, token });
   return app
     .listen({ host, port })
     .then((info) => {
-      console.log(`[overseas-intake] listening on ${info.url} (db: ${dbPath})`);
+      console.log(`[overseas-intake] listening on ${info.url} (db: ${dbPath}; token auth required)`);
       if (host === "0.0.0.0") {
         console.warn("[overseas-intake] WARNING: bound to 0.0.0.0; keep this service on a private trusted network only.");
       }
