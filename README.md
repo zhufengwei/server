@@ -98,6 +98,10 @@ Design tokens (deep navy, warm off-white, lime accent, radii, shadows, max width
 }
 ```
 
+## Industry-specific buyer mapping
+
+The homepage now explains buyer-role research for six industrial groups: power and grid components; solar and storage; heat pump and HVAC components; machining and hardware; industrial equipment and engineered parts; and OEM / ODM programs. Each group shows example buyer channels and the product / procurement evidence used to qualify candidates. These are research hypotheses and buyer categories, not claims of confirmed purchasing intent.
+
 ## Export readiness assessment
 
 The homepage now explains the export-readiness review as seven practical dimensions:

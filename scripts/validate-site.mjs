@@ -189,5 +189,23 @@ if (!launchChecklist.includes("Desktop and mobile") ||
   fail("Website launch QA checklist is missing critical manual acceptance gates");
 } else pass("Website launch QA checklist covers responsive, language, privacy and release gates");
 
+
+const buyerSectionStart = html.indexOf('id="buyer-mapping"');
+const buyerSectionEnd = html.indexOf("</section>", buyerSectionStart);
+const buyerSection = buyerSectionStart >= 0 && buyerSectionEnd > buyerSectionStart
+  ? html.slice(buyerSectionStart, buyerSectionEnd)
+  : "";
+const buyerTerms = [
+  "buyers.power.types", "buyers.energy.types", "buyers.hvac.types",
+  "buyers.machine.types", "buyers.industrial.types", "buyers.oem.types",
+  "buyers.note", "buyers.cta"
+];
+if (!buyerSection || !buyerTerms.every((term) => buyerSection.includes('data-i18n="' + term + '"')) ||
+    !buyerSection.includes("electrical wholesalers") ||
+    !buyerSection.includes("heat-pump and HVAC OEMs") ||
+    !buyerSection.includes("current purchasing intent")) {
+  fail("Industry-specific buyer mapping must cover all six sectors, buyer roles, fit evidence and intent boundary");
+} else pass("Industry-specific buyer mapping covers six industrial groups and avoids implying confirmed buyer intent");
+
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
