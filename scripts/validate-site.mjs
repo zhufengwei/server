@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -95,6 +95,14 @@ if (!playbook.includes("does not guarantee certification") ||
     !playbook.includes("not a formal audit")) {
   fail("Assessment playbook disclaimer is incomplete");
 } else pass("Assessment playbook states its service boundaries");
+
+const reportTemplate = readFileSync("docs/export-readiness-report-template.md", "utf8");
+if (!reportTemplate.includes("Seven-dimension summary") ||
+    !reportTemplate.includes("Priority gap register") ||
+    !reportTemplate.includes("Evidence register") ||
+    !reportTemplate.includes("Client factual review")) {
+  fail("Client report template is missing required report sections");
+} else pass("Client report template contains assessment, gap, evidence and review sections");
 
 const favicon = readFileSync("favicon.svg", "utf8");
 if (!/<svg[\s>]/i.test(favicon)) fail("favicon.svg is not an SVG document");
