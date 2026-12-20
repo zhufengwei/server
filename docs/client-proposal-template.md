@@ -95,9 +95,12 @@
 - [ ] [产品系列数] 个产品系列 / [Number] of product families
 - [ ] 响应式布局与基础无障碍检查 / Responsive layout and basic accessibility checks
 - [ ] 技术 SEO 与结构化数据 / Technical SEO and structured data
+- [ ] SEO 与 AI 搜索可发现性工作方法（仅在本项目选定时） / SEO and AI search discoverability method (only when selected for this project)
+- [ ] [市场数] 个市场、[语言数] 种语言、[查询主题/样本数]、[平台数] 个平台、[页面数] 个 URL 的基线与复核范围 / Baseline and review scope for [markets], [languages], [query themes/sample count], [platforms] and [URLs]
+- [ ] 搜索意图地图、AI 答案观察记录（如包含）及优先级内容/技术清单 / Search-intent map, AI-answer observation log (if included), and prioritized content/technical backlog
 - [ ] 表单与数据流审查 / Form and data-flow review
 - [ ] 源码与约定账户交接 / Source and agreed account handover
-- **交付 / Deliverables:** [明确列出页面、语言、源代码、测试记录和交接项目]。
+- **交付 / Deliverables:** [明确列出页面、语言、源代码、测试记录和交接项目；如包含 SEO/AI 可发现性工作，列出市场、语言、查询样本、平台、URL、基线日志和行动清单]。
 - **边界 / Boundary:** 域名、主机、付费工具、广告、持续维护、外部集成和正式部署除非明确列入，否则不包含。客户数据收集和正式上线须另行审批。
 
 ## 4. 交付计划与里程碑 / Delivery plan and milestones
