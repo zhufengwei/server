@@ -129,8 +129,6 @@ if (!/^User-agent:\s*\*/m.test(robots) || !/^Allow:\s*\//m.test(robots)) {
   fail("robots.txt does not contain the expected public crawl policy");
 } else pass("robots.txt contains the public crawl policy");
 
-if (process.exitCode) process.exit(1);
-console.log("All site checks passed.");
 
 const onboarding = readFileSync("docs/client-onboarding-pack.md", "utf8");
 if (!onboarding.includes("Intake completeness gate") ||
@@ -155,3 +153,6 @@ if (!scopeMatrix.includes("Service packaging matrix") ||
     !scopeMatrix.includes("Commercial safeguards")) {
   fail("Service scope matrix is missing quoting or acceptance sections");
 } else pass("Service scope matrix includes measurable packages, proposal and acceptance controls");
+
+if (process.exitCode) process.exit(1);
+console.log("All site checks passed.");
