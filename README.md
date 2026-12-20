@@ -33,6 +33,8 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/export-readiness-report-template.md` | Reusable client report structure for scope, evidence, findings, risk, priorities and action plan. |
 | `docs/market-and-buyer-research-playbook.md` | Research method for market selection, buyer mapping, public evidence, qualification, freshness and source controls. |
 | `docs/market-buyer-research-report-template.md` | Reusable market and buyer research report with prospect register, source log, exclusions and next steps. |
+| `docs/search-and-ai-visibility-methodology.md` | Evidence-led method for technical discoverability, entity consistency, product content, search/AI observations, prioritization and retesting. |
+| `docs/search-and-ai-visibility-report-template.md` | Bilingual report template for technical baseline, query observations, source quality, content gaps, action plan and retesting. |
 | `docs/illustrative-buyer-research-deliverable.md` | Clearly hypothetical buyer-research example showing fit levels, evidence and non-guarantee boundaries. |
 | `docs/private-lead-intake-plan.md` | Private lead-intake architecture proposal; not enabled and subject to security, privacy and owner approval. |
 | `docs/client-onboarding-pack.md` | Client and product intake fields, evidence register and permission gates. |
@@ -237,3 +239,8 @@ No paid services, paid subscriptions, external tracking scripts, or customer-dat
 [docs/client-proposal-template.md](docs/client-proposal-template.md) is a reusable Chinese-English proposal template. It keeps prices, tax treatment, payment terms, cancellation rules and legal clauses as explicit approval fields rather than inventing commercial terms.
 
 After the proposal is accepted, use [docs/project-kickoff-and-handover-pack.md](docs/project-kickoff-and-handover-pack.md) to baseline the approved scope, assign decision rights, collect client materials, agree communication and review cadence, track milestones and changes, record access approvals, and complete handover and closeout.
+
+
+## Search and AI visibility review
+
+Use [docs/search-and-ai-visibility-methodology.md](docs/search-and-ai-visibility-methodology.md) to define the technical, entity, product-content and dated query-observation method. Record project findings with [docs/search-and-ai-visibility-report-template.md](docs/search-and-ai-visibility-report-template.md). The service measures scoped observations and evidence; it does not promise rankings, traffic, AI citations or commercial results.
