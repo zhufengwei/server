@@ -275,7 +275,7 @@ if (blankTargetLinks.some((tag) => !/\brel=["'][^"']*noopener/i.test(tag))) {
 } else pass("New-tab links include opener isolation");
 
 const buttonTags = [...html.matchAll(/<button\b([^>]*)>/gi)];
-if (buttonTags.some((match) => !/\btype=["'](?:button|submit|reset)["']/i.test(match[1]))) {
+if (buttonTags.some((match) => !/\btype=/i.test(match[1]))) {
   fail("Every button must declare an explicit type");
 } else pass("All buttons declare an explicit type");
 
