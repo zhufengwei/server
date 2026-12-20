@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/bilingual-client-input-checklist.md", "docs/project-change-request-and-acceptance-forms.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/search-and-ai-visibility-methodology.md", "docs/search-and-ai-visibility-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/bilingual-client-input-checklist.md", "docs/project-change-request-and-acceptance-forms.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 const readme = readFileSync("README.md", "utf8");
@@ -308,6 +308,28 @@ if (!sampleLinks.every((url) => html.includes(url)) ||
     !html.includes('"del.samples.title"')) {
   fail("Public deliverable examples must be linked from the bilingual website");
 } else pass("Website links to the buyer, readiness and certification deliverable examples");
+
+const visibilityMethod = readFileSync("docs/search-and-ai-visibility-methodology.md", "utf8");
+const visibilityReport = readFileSync("docs/search-and-ai-visibility-report-template.md", "utf8");
+if (!visibilityMethod.includes("Technical discoverability") ||
+    !visibilityMethod.includes("Search and AI answer observation") ||
+    !visibilityMethod.includes("does not guarantee indexing") ||
+    !visibilityMethod.includes("Do not bypass logins")) {
+  fail("Search and AI visibility methodology must cover technical discovery, dated observations and platform/privacy boundaries");
+} else pass("Search and AI visibility methodology includes evidence, platform limits and privacy controls");
+if (!visibilityReport.includes("Search and AI query observation log") ||
+    !visibilityReport.includes("Citation and source review") ||
+    !visibilityReport.includes("Prioritized action plan") ||
+    !visibilityReport.includes("Retest record") ||
+    !visibilityReport.includes("does not guarantee indexing")) {
+  fail("Search and AI visibility report template must include query evidence, source review, actions and retesting");
+} else pass("Search and AI visibility report template records query evidence, actions and limits");
+const visibilityLinks = html.slice(html.indexOf('id="deliverables"'), html.indexOf('id="certification"'));
+if (!visibilityLinks.includes("docs/search-and-ai-visibility-methodology.md") ||
+    !visibilityLinks.includes("docs/search-and-ai-visibility-report-template.md") ||
+    !visibilityLinks.includes('"del.ai.method"') || !visibilityLinks.includes('"del.ai.report"')) {
+  fail("Homepage must link the search and AI visibility methodology and report template in both languages");
+} else pass("Homepage links search and AI visibility methodology and report template in both languages");
 
 const engagementCatalog = readFileSync("docs/service-engagement-options.md", "utf8");
 if (!engagementCatalog.includes("Typical starting scope") ||
