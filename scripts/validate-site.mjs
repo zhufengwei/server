@@ -519,16 +519,16 @@ if (!proposalSections.every((section) => proposalTemplate.includes(section))) {
   fail("Bilingual proposal template is missing scope, acceptance, commercial or approval safeguards");
 } else pass("Bilingual proposal template includes scope, acceptance, fees, exclusions and approval gates");
 
+
 const descriptionMatch = html.match(/<meta name="description" content="([^"]+)"/i);
 const ogDescriptionMatch = html.match(/<meta property="og:description" content="([^"]+)"/i);
 const twitterDescriptionMatch = html.match(/<meta name="twitter:description" content="([^"]+)"/i);
-if (!descriptionMatch || !ogDescriptionMatch || !twitterDescriptionMatch ||
-    !descriptionMatch[1].includes("AI search visibility") ||
-    !ogDescriptionMatch[1].includes("AI search visibility") ||
-    !twitterDescriptionMatch[1].includes("AI search visibility") ||
-    !descriptionMatch[1].includes("not a supplier database") ||
-    !ogDescriptionMatch[1].includes("overseas market and buyer research") ||
-    !twitterDescriptionMatch[1].includes("overseas market and buyer research")) {
+const descriptions = [descriptionMatch?.[1], ogDescriptionMatch?.[1], twitterDescriptionMatch?.[1]].filter(Boolean).map((value) => value.toLowerCase());
+if (descriptions.length !== 3 ||
+    descriptions.some((value) => !value.includes("ai search visibility")) ||
+    !descriptions[0].includes("not a supplier database") ||
+    !descriptions[1].includes("overseas market and buyer research") ||
+    !descriptions[2].includes("overseas market and buyer research")) {
   fail("Search and social descriptions must consistently describe the approved services, including AI search visibility");
 } else pass("Search, Open Graph and social descriptions consistently describe the approved services");
 
