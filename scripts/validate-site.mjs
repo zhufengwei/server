@@ -69,6 +69,12 @@ if (!html.includes('data-i18n-aria="nav.aria"') || !html.includes('"nav.aria":"�
   fail('Primary navigation accessible name must follow the selected language');
 } else pass('Primary navigation accessible name follows the selected language');
 
+const languageToggleMarkup = html.slice(html.indexOf('id="langToggle"'), html.indexOf(">", html.indexOf('id="langToggle"')));
+if (!languageToggleMarkup.includes('aria-label="Switch language to Chinese"') ||
+    !html.includes('(lang === "zh") ? "切换语言为英文" : "Switch language to Chinese"')) {
+  fail("Language toggle accessible name must describe the destination language in the current page language");
+} else pass("Language toggle accessible name matches the current page language");
+
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 if (duplicateIds.length) fail("Duplicate HTML IDs: " + [...new Set(duplicateIds)].join(", "));
