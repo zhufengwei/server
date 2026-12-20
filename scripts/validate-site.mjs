@@ -23,6 +23,24 @@ if (!fileTable || unindexedDocs.length) {
   fail("README file index is missing documentation entries: " + unindexedDocs.join(", "));
 } else pass("README file index lists all " + readdirSync("docs").filter((name) => name.endsWith(".md")).length + " documentation files");
 
+
+const changeAcceptance = readFileSync("docs/project-change-request-and-acceptance-forms.md", "utf8");
+const changeAcceptanceRequirements = [
+  "Project change request", "Impact assessment before approval",
+  "Written decision", "Deliverable review and acceptance record",
+  "Objective review", "Review outcome", "deemed acceptance",
+  "No work on the requested change starts before written approval"
+];
+if (!changeAcceptanceRequirements.every((term) => changeAcceptance.toLowerCase().includes(term.toLowerCase())) ||
+    !changeAcceptance.includes("双方授权代表书面批准前") ||
+    !changeAcceptance.includes("silence, missed review date or lack of response is deemed acceptance")) {
+  fail("Change and acceptance forms must require written change approval, objective review and explicit non-deemed-acceptance safeguards");
+} else pass("Bilingual change and acceptance forms include approval, impact, evidence and acceptance safeguards");
+
+if (!readFileSync("README.md", "utf8").includes("docs/project-change-request-and-acceptance-forms.md")) {
+  fail("README must index the project change and acceptance forms");
+} else pass("README indexes the project change and acceptance forms");
+
 if (process.exitCode) process.exit(1);
 
 const html = readFileSync("index.html", "utf8");
