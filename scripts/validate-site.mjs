@@ -631,5 +631,75 @@ if (!bilingualLaunchChecklist.includes('lang="zh-CN"') ||
   fail("Launch QA checklist must test both language routes and domain-dependent hreflang setup");
 } else pass("Launch QA checklist covers both language routes and domain-dependent SEO links");
 
+
+
+// Run structural checks against both published routes. The generated Chinese page
+// is independently crawlable HTML and must not inherit untested markup regressions.
+function validateRoute(routeHtml, routeName, expectedLang) {
+  const routeFail = (message) => fail(routeName + ": " + message);
+  const routePass = (message) => pass(routeName + ": " + message);
+  const ids = [...routeHtml.matchAll(/\bid=["']([^"']+)["']/gi)].map((m) => m[1]);
+  const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  if (duplicates.length) routeFail("duplicate IDs: " + duplicates.join(", "));
+  else routePass("IDs are unique (" + ids.length + ")");
+  const idSet = new Set(ids);
+  const anchors = [...routeHtml.matchAll(/\bhref=["']#([^"']+)["']/gi)].map((m) => m[1]);
+  const brokenAnchors = [...new Set(anchors.filter((id) => !idSet.has(id)))];
+  if (brokenAnchors.length) routeFail("broken in-page links: " + brokenAnchors.join(", "));
+  else routePass("in-page links resolve (" + anchors.length + ")");
+  const ariaRefs = [...routeHtml.matchAll(/\baria-(?:controls|describedby|labelledby)=["']([^"']+)["']/gi)]
+    .flatMap((m) => m[1].trim().split(/\s+/));
+  const brokenAria = [...new Set(ariaRefs.filter((id) => !idSet.has(id)))];
+  if (brokenAria.length) routeFail("unresolved ARIA references: " + brokenAria.join(", "));
+  else routePass("ARIA references resolve");
+  const missingAlt = [...routeHtml.matchAll(/<img\b([^>]*)>/gi)].filter((m) => !/\balt\s*=/.test(m[1]));
+  if (missingAlt.length) routeFail("images missing alt attributes (" + missingAlt.length + ")");
+  else routePass("all images have alt attributes");
+  const buttons = [...routeHtml.matchAll(/<button\b([^>]*)>/gi)];
+  if (buttons.some((m) => !/\btype\s*=/.test(m[1]))) routeFail("button missing explicit type");
+  else routePass("all buttons declare explicit type");
+  const blankLinks = [...routeHtml.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)].map((m) => m[0]);
+  if (blankLinks.some((tag) => !/\brel=["'][^"']*noopener/i.test(tag))) routeFail("new-tab link missing rel=noopener");
+  else routePass("new-tab links isolate the opener");
+  const links = [...routeHtml.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+  const unnamed = links.filter((m) => !m[2].replace(/<[^>]*>/g, "").replace(/&nbsp;|&#160;/g, " ").trim() &&
+    !/\baria-label=/i.test(m[1]) && !/\baria-labelledby=/i.test(m[1]));
+  if (unnamed.length) routeFail("links lack visible or accessible names (" + unnamed.length + ")");
+  else routePass("all links have accessible names");
+  const mainCount = [...routeHtml.matchAll(/<main\b/gi)].length;
+  const h1Count = [...routeHtml.matchAll(/<h1\b/gi)].length;
+  const skip = /<a\b[^>]*class=["'][^"']*\bskip\b[^"']*["'][^>]*href=["']#main["']/i.test(routeHtml) ||
+    /<a\b[^>]*href=["']#main["'][^>]*class=["'][^"']*\bskip\b[^"']*["']/i.test(routeHtml);
+  if (mainCount !== 1 || h1Count !== 1 || !skip) routeFail("requires one main, one h1 and a skip link");
+  else routePass("main landmark, primary heading and skip link are present");
+  const lang = routeHtml.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1];
+  if (lang !== expectedLang) routeFail("expected lang=" + expectedLang + ", found " + (lang || "missing"));
+  else routePass("document language is " + expectedLang);
+  const formStart = routeHtml.indexOf('id="inquiryForm"');
+  const formEnd = routeHtml.indexOf("</form>", formStart);
+  const form = formStart >= 0 && formEnd > formStart ? routeHtml.slice(formStart, formEnd) : "";
+  const labelFor = new Set([...form.matchAll(/<label\b[^>]*for=["']([^"']+)["']/gi)].map((m) => m[1]));
+  const controls = [...form.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)];
+  const unlabelled = controls.filter((m) => {
+    const attrs = m[2];
+    if (/\btype=["']hidden["']/i.test(attrs) || /\baria-label(?:ledby)?=["']/i.test(attrs)) return false;
+    const id = (attrs.match(/\bid=["']([^"']+)["']/i) || [])[1];
+    if (!id || labelFor.has(id)) return false;
+    const before = form.slice(0, m.index);
+    return !(before.lastIndexOf("<label") > before.lastIndexOf("</label>"));
+  });
+  if (!form || unlabelled.length) routeFail("form controls lack associated labels (" + unlabelled.length + ")");
+  else routePass("form controls have associated labels");
+  const insecure = [...routeHtml.matchAll(/(?:href|src)=["'](http:\/\/[^"']+)["']/gi)].map((m) => m[1]);
+  if (insecure.length) routeFail("insecure external URLs: " + insecure.join(", "));
+  else routePass("external URLs use HTTPS");
+  if (/<script\b[^>]*\bsrc=["']https?:\/\//i.test(routeHtml) ||
+      /<link\b[^>]*\brel=["'][^"']*stylesheet[^>]*\bhref=["']https?:\/\//i.test(routeHtml)) {
+    routeFail("unexpected third-party script or stylesheet");
+  } else routePass("no third-party script or stylesheet");
+}
+validateRoute(html, "English route", "en");
+validateRoute(localizedRouteHtml, "Chinese route", "zh-CN");
+
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
