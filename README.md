@@ -19,8 +19,10 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The entire website. Semantic HTML, all CSS in an inline `<style>` block and all JavaScript in an inline `<script>` block. No build step, no bundler, no external JS or CSS dependencies, no web fonts, no favicon file. |
-| `README.md` | This document. |
+| `index.html` | The bilingual website, including semantic HTML, inline CSS/JavaScript, SEO metadata and Schema.org organization/service information. |
+| `favicon.svg` | Lightweight NOMI GLOBAL browser icon. |
+| `robots.txt` | Basic public crawler policy. |
+| `README.md` | Setup, maintenance and release notes. |
 
 ## Requirements
 
@@ -52,7 +54,7 @@ To check the mobile layout, open the browser dev tools, enable a narrow viewport
 
 Any static host works. Copy `index.html` (and optionally `README.md`) to your web root, or publish the repository contents as a static site.
 
-- **GitHub Pages:** the file is already at the repository root as `index.html`, so enabling Pages on the `main` branch serves it at `https://<owner>.github.io/<repo>/`.
+- **GitHub Pages:** the file is already at the repository root as `index.html`, so enabling Pages on the `main` branch serves it at `https://&lt;owner&gt;.github.io/&lt;repo&gt;/`.
 - **Netlify / Vercel / Cloudflare Pages:** set the build command to none and the publish/output directory to the repository root. No framework preset is needed.
 - **Any nginx/Apache/object-storage host:** upload `index.html` and serve it as `text/html`.
 
@@ -73,9 +75,9 @@ var SITE_CONFIG = {
 - **To publish a contact email address:** replace the empty string with the real address, for example `contactEmail: "hello@example.com"`. Save and redeploy.
 - **To leave it unpublished:** keep the value as an empty string. The page then never claims an address exists, and the footer states that no office address, phone number or email address is published on this site yet.
 
-Other text you may want to change is stored in the same inline script, in the `ZH` translation object. Each entry is keyed (for example `"hero.title"`, `"form.submit"`) and pairs an English string that is written directly in the HTML with its Chinese equivalent. To edit the English copy, change the text inside the element that carries the matching `data-i18n` attribute; to edit the Chinese copy, change the matching key in `ZH`. Both languages are updated live by the language toggle, which also sets the `lang` attribute on the `<html>` element.
+Other text you may want to change is stored in the same inline script, in the `ZH` translation object. Each entry is keyed (for example `"hero.title"`, `"form.submit"`) and pairs an English string that is written directly in the HTML with its Chinese equivalent. To edit the English copy, change the text inside the element that carries the matching `data-i18n` attribute; to edit the Chinese copy, change the matching key in `ZH`. Both languages are updated live by the language toggle, which also sets the `lang` attribute on the `&lt;html&gt;` element.
 
-Design tokens (deep navy, warm off-white, lime accent, radii, shadows, max width) are CSS custom properties at the top of the `<style>` block:
+Design tokens (deep navy, warm off-white, lime accent, radii, shadows, max width) are CSS custom properties at the top of the `&lt;style&gt;` block:
 
 ```css
 :root{
