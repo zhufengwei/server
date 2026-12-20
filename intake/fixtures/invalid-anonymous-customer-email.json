@@ -1,0 +1,8 @@
+{
+  "subject": "NOMI Daily Leads 2026-12-21",
+  "from": "NOMI Synthetic Research <synthetic-research@example.test>",
+  "to": "intake@example.test",
+  "date": "2026-12-21T02:00:00.000Z",
+  "messageId": "<fixture-invalid-anonymous-customer@example.test>",
+  "textPlain": "合成无效测试邮件（非真实商机）：匿名、低可信度线索被错误标记为客户，应被隔离。\n\n```json\n{\n  \"schema_version\": \"1.0\",\n  \"data_date\": \"2026-12-21\",\n  \"email_summary\": \"合成无效测试：匿名低可信度线索被错误标记为海外客户。\",\n  \"records\": [\n    {\n      \"record_type\": \"customer\",\n      \"company\": \"\",\n      \"country\": \"法国\",\n      \"contact_name\": \"\",\n      \"email\": \"\",\n      \"phone\": \"\",\n      \"website\": \"\",\n      \"demand\": \"Synthetic anonymous demand that must not enter the customer category\",\n      \"product_line\": \"光伏配件\",\n      \"source_url\": \"https://example-leads.example/signals/4001\",\n      \"record_date\": \"2026-12-21\",\n      \"confidence\": 0.35,\n      \"verification_status\": \"待核实\",\n      \"outreach_eligible\": true,\n      \"evidence\": \"Synthetic invalid fixture: anonymous low-confidence lead\"\n    }\n  ]\n}\n```\n"
+}

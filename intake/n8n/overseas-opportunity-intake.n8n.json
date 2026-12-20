@@ -1,0 +1,441 @@
+{
+  "name": "08 海外商机邮件入库（Overseas Opportunity Intake）",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 08 海外商机邮件入库（本地 intake 核心）\n**流程**：IMAP 触发/合成测试 Webhook → 整理邮件 → 主题过滤 → HTTP 调用本地 intake 核心（解析、严格校验、分类、幂等去重、SQLite 入库/隔离）→ 状态路由 → 成功/重复/隔离或错误日志。\n\n**使用前**：\n1. 在「监听海外商机邮件」节点选择 Email (IMAP) 凭据；本 JSON 不包含任何凭据或密码。\n2. 启动本地服务前设置 `OVERSEAS_INTAKE_TOKEN`；`node intake/server.mjs`（默认 127.0.0.1:5681；如 n8n 在 Docker 中需按 docs 配置 `OVERSEAS_INTAKE_URL`、同一 `OVERSEAS_INTAKE_TOKEN` 与绑定地址；非回环绑定无强 token 会拒绝启动）。\n3. 本工作流不会发送任何外发开发信；未连接真实邮箱。\n4. 合成测试：启用「合成邮件测试入口」Webhook，向 `/webhook/overseas-opportunity-intake-synthetic` POST intake/fixtures 中的合成邮件信封。\n5. 所有非 `/health` 路由都需要 `Authorization: Bearer <token>` 或 `X-Intake-Token`；n8n 节点通过环境变量 `OVERSEAS_INTAKE_TOKEN` 传 Header。\n6. 隔离邮件可通过 POST `/replay` 重放；成功状态为 accepted / duplicate / quarantined。",
+        "height": 360,
+        "width": 520,
+        "color": 4
+      },
+      "id": "b1000000-0000-4000-8000-000000000001",
+      "name": "使用说明",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1180,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "mailbox": "INBOX",
+        "postProcessAction": "read",
+        "options": {
+          "customEmailConfig": "={{ JSON.stringify(['UNSEEN']) }}",
+          "trackLastMessageId": true
+        }
+      },
+      "id": "b1000000-0000-4000-8000-000000000002",
+      "name": "监听海外商机邮件",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.2,
+      "position": [
+        -840,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "overseas-opportunity-intake-synthetic",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "b1000000-0000-4000-8000-000000000003",
+      "name": "合成邮件测试入口",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -840,
+        260
+      ],
+      "webhookId": "b1000000-0000-4000-9000-000000000002",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json ?? {};\nconst raw = (input.body && typeof input.body === 'object') ? input.body : input;\nconst mail = (raw.email && typeof raw.email === 'object') ? raw.email : raw;\n\nfunction addr(v) {\n  if (typeof v === 'string') return v.trim();\n  if (Array.isArray(v)) return v.map(addr).filter(Boolean).join(', ');\n  if (v && typeof v === 'object') {\n    if (Array.isArray(v.value) && v.value[0]?.address) return String(v.value[0].address).trim();\n    if (v.value?.address) return String(v.value.address).trim();\n    if (typeof v.text === 'string') return v.text.trim();\n  }\n  return '';\n}\n\nconst envelope = {\n  subject: String(mail.subject ?? '').trim(),\n  from: addr(mail.from),\n  to: addr(mail.to),\n  date: String(mail.date ?? mail.receivedAt ?? '').trim(),\n  messageId: String(mail.messageId ?? mail.message_id ?? '').trim(),\n  uid: mail.uid ?? null,\n  textPlain: String(mail.textPlain ?? mail.text ?? (typeof mail.body === 'string' ? mail.body : '') ?? '').trim(),\n  textHtml: typeof mail.textHtml === 'string' ? mail.textHtml : '',\n};\n\nreturn [{ json: envelope }];\n"
+      },
+      "id": "b1000000-0000-4000-8000-000000000004",
+      "name": "整理邮件内容",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -520,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-b1000000-0000-4000-8000-000000000005",
+              "leftValue": "={{ $json.subject }}",
+              "rightValue": "^(五类产品海外商机数据｜\\d{4}-\\d{2}-\\d{2}|NOMI Daily Leads \\d{4}-\\d{2}-\\d{2})$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1000000-0000-4000-8000-000000000005",
+      "name": "按主题过滤",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -260,
+        80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b1000000-0000-4000-8000-000000000006",
+      "name": "忽略非商机邮件",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        20,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.OVERSEAS_INTAKE_URL || 'http://host.docker.internal:5681') + '/ingest' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 20000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Intake-Token",
+              "value": "={{ $env.OVERSEAS_INTAKE_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "id": "b1000000-0000-4000-8000-000000000007",
+      "name": "调用 intake 核心",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        80,
+        80
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first().json ?? {};\nlet prep = {};\ntry { prep = $('整理邮件内容').first().json ?? {}; } catch (e) {}\nconst detail = {\n  subject: prep.subject ?? '',\n  messageId: prep.messageId ?? '',\n  httpStatus: err.httpCode ?? err.statusCode ?? null,\n  message: err.error?.message ?? err.message ?? 'Intake HTTP request failed',\n  response: err.error ?? err,\n};\nreturn [{\n  json: {\n    source: 'n8n',\n    message: 'Overseas opportunity intake HTTP request failed',\n    detail: JSON.stringify(detail).slice(0, 1800),\n  },\n}];\n"
+      },
+      "id": "b1000000-0000-4000-8000-000000000008",
+      "name": "记录传输错误",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        380,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.OVERSEAS_INTAKE_URL || 'http://host.docker.internal:5681') + '/errors' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 10000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Intake-Token",
+              "value": "={{ $env.OVERSEAS_INTAKE_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "id": "b1000000-0000-4000-8000-000000000009",
+      "name": "写入错误日志",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        340
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "id": "b1000000-0000-4000-8000-000000000010",
+      "name": "错误终止",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        900,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-b1000000-0000-4000-8000-000000000011",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "accepted",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1000000-0000-4000-8000-000000000011",
+      "name": "判断是否已入库",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        380,
+        80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b1000000-0000-4000-8000-000000000012",
+      "name": "成功路由：已入库",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-b1000000-0000-4000-8000-000000000013",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "duplicate",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1000000-0000-4000-8000-000000000013",
+      "name": "判断是否重复投递",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b1000000-0000-4000-8000-000000000014",
+      "name": "重复投递：幂等跳过",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        920,
+        80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b1000000-0000-4000-8000-000000000015",
+      "name": "隔离失败邮件",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        920,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "监听海外商机邮件": {
+      "main": [
+        [
+          {
+            "node": "整理邮件内容",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "合成邮件测试入口": {
+      "main": [
+        [
+          {
+            "node": "整理邮件内容",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "整理邮件内容": {
+      "main": [
+        [
+          {
+            "node": "按主题过滤",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "按主题过滤": {
+      "main": [
+        [
+          {
+            "node": "调用 intake 核心",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "忽略非商机邮件",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "调用 intake 核心": {
+      "main": [
+        [
+          {
+            "node": "判断是否已入库",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "记录传输错误",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "记录传输错误": {
+      "main": [
+        [
+          {
+            "node": "写入错误日志",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "写入错误日志": {
+      "main": [
+        [
+          {
+            "node": "错误终止",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "判断是否已入库": {
+      "main": [
+        [
+          {
+            "node": "成功路由：已入库",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "判断是否重复投递",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "判断是否重复投递": {
+      "main": [
+        [
+          {
+            "node": "重复投递：幂等跳过",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "隔离失败邮件",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
