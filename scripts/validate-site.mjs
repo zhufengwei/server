@@ -77,7 +77,7 @@ if (!html.includes("does not send or store your details") ||
   fail("Inquiry form delivery limitation must remain explicit");
 } else pass("Inquiry form limitation is explicit");
 
-if (!html.includes('id="downloadBtn"') || !html.includes("function downloadText") ||
+if (!html.includes('id=\\\"downloadBtn\\\"') || !html.includes("function downloadText") ||
     !html.includes("URL.createObjectURL") || !html.includes("URL.revokeObjectURL")) {
   fail("Local inquiry download action is incomplete");
 } else pass("Local inquiry download action and object-URL cleanup are present");
