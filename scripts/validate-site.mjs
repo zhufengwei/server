@@ -13,6 +13,13 @@ for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-read
 if (process.exitCode) process.exit(1);
 
 const html = readFileSync("index.html", "utf8");
+if (html.includes('data-i18n="form.optional"')) {
+  fail("Optional form labels must not use nested translation targets that are detached when their parent label is translated");
+} else if (!html.includes('"form.website.label":"公司网站（选填）"') ||
+           !html.includes('"form.market.label":"目标市场或国家（选填）"') ||
+           !html.includes('"form.services.legend":"您感兴趣的服务（选填）"')) {
+  fail("Chinese translations must retain optional markers for website, target market and service interests");
+} else pass("Chinese optional form labels remain visible after language switching");
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 if (duplicateIds.length) fail("Duplicate HTML IDs: " + [...new Set(duplicateIds)].join(", "));
