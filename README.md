@@ -19,8 +19,10 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The entire website. Semantic HTML, all CSS in an inline `&lt;style&gt;` block and all JavaScript in an inline `&lt;script&gt;` block. No build step, no bundler, no external JS or CSS dependencies, no web fonts, no favicon file. |
-| `README.md` | This document. |
+| `index.html` | The bilingual website, including semantic HTML, inline CSS/JavaScript, SEO metadata and Schema.org organization/service information. |
+| `favicon.svg` | Lightweight NOMI GLOBAL browser icon. |
+| `robots.txt` | Basic public crawler policy. |
+| `README.md` | Setup, maintenance and release notes. |
 
 ## Requirements
 
@@ -117,3 +119,23 @@ The certification section states explicitly that NOMI GLOBAL provides **readines
 ## Browser support
 
 Targeted at current evergreen desktop and mobile browsers (Chrome, Edge, Firefox, Safari). The layout uses CSS Grid and Flexbox, honours `prefers-reduced-motion`, and the page remains readable with JavaScript disabled — the English content is present in the HTML, while the language toggle and the inquiry form require JavaScript.
+
+## Search and brand foundations
+
+- `favicon.svg` provides a lightweight NOMI GLOBAL browser icon.
+- `robots.txt` permits standard public crawling.
+- `index.html` includes a Schema.org Organization description and a service catalog for machine-readable discovery.
+- The canonical URL, sitemap, absolute Open Graph image, and production social preview are intentionally not set until the production domain and share image are confirmed. Do not invent a domain or publish placeholder URLs.
+
+## Production release gates
+
+Do not treat this repository as production-ready until all of the following are complete:
+
+1. Confirm the public domain and the legal/business identity that should appear in the footer and structured data.
+2. Configure a real monitored contact address or an approved private form endpoint. The current form is a local browser-side draft/copy helper; it does not deliver or store leads.
+3. Publish and review a privacy notice that matches the actual hosting, analytics, and lead-handling setup.
+4. Add the production canonical URL, sitemap, absolute social preview image, and final metadata.
+5. Test the English and Chinese layouts, mobile navigation, keyboard access, validation, copy fallback, and mail-client fallback in current desktop and mobile browsers.
+6. Enable static hosting only after the owner approves the public release.
+
+No paid services, paid subscriptions, external tracking scripts, or customer-data processors are added by these changes.
