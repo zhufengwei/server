@@ -25,7 +25,9 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The bilingual website, including semantic HTML, inline CSS/JavaScript, SEO metadata and Schema.org organization/service information. |
+| `index.html` | English-default homepage with an in-page Chinese language toggle. |
+| `zh.html` | Independently crawlable Chinese-language homepage generated from `index.html`. |
+| `scripts/build-zh-page.mjs` | Deterministic Chinese-page generator and synchronization check. |
 | `favicon.svg` | Lightweight NOMI GLOBAL browser icon. |
 | `robots.txt` | Basic public crawler policy. |
 | `README.md` | Setup, maintenance and release notes. |
