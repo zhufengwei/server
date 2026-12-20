@@ -32,6 +32,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/client-onboarding-pack.md` | Client and product intake fields, evidence register and permission gates. |
 | `docs/project-delivery-sop.md` | Project stages, ownership, QA, change control and closeout. |
 | `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
+| `docs/service-engagement-options.md` | Client-facing starting scopes, required inputs, acceptance criteria, exclusions and project-start rules for four paid service lines. |
 | `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
 | `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |
 | `docs/illustrative-certification-readiness-pack.md` | Client-readable certification document inventory, independent-provider questions, status controls and acceptance checklist. |

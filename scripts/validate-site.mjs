@@ -237,6 +237,20 @@ if (!sampleLinks.every((url) => html.includes(url)) ||
   fail("Public deliverable examples must be linked from the bilingual website");
 } else pass("Website links to the buyer, readiness and certification deliverable examples");
 
+const engagementCatalog = readFileSync("docs/service-engagement-options.md", "utf8");
+if (!engagementCatalog.includes("Typical starting scope") ||
+    !engagementCatalog.includes("Acceptance") ||
+    !engagementCatalog.includes("No project work or third-party spending begins") ||
+    !engagementCatalog.includes("NOMI does not issue or guarantee certificates")) {
+  fail("Service engagement catalogue must define scope, acceptance and commercial / certification boundaries");
+} else pass("Service engagement catalogue defines measurable scopes, inputs, acceptance and exclusions");
+
+const engagementSection = html.slice(html.indexOf('id="engagements"'), html.indexOf('id="deliverables"'));
+if (!engagementSection ||
+    !["eng.assess.title", "eng.buyers.title", "eng.cert.title", "eng.web.title", "eng.commercial.title"].every((key) => engagementSection.includes('data-i18n="' + key + '"'))) {
+  fail("Homepage must present all four scoped engagement options and the project-start rule");
+} else pass("Homepage presents four scoped engagement options and a written-proposal start rule");
+
 const sampleBuyerReport = readFileSync("docs/illustrative-buyer-research-deliverable.md", "utf8");
 if (!sampleBuyerReport.includes("Illustrative example only") ||
     !sampleBuyerReport.includes("Q1 — strong fit") ||
