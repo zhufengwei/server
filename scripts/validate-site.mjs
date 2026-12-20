@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/client-proposal-and-quotation-template.md", "docs/project-kickoff-and-handover-pack.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -317,6 +317,28 @@ if (!html.includes('id="formStatus" role="status" aria-live="polite"') ||
     !html.includes('t("Inquiry summary", "咨询摘要")')) {
   fail("Live feedback, mobile navigation or generated inquiry-summary accessibility labels are missing");
 } else pass("Live feedback, mobile navigation and generated summary have accessible names");
+
+const clientProposal = readFileSync("docs/client-proposal-and-quotation-template.md", "utf8");
+const proposalRequirements = [
+  "Agreed scope", "Work packages and deliverables", "Fees and quotation",
+  "Payment milestones", "Exclusions, change control and boundaries",
+  "Data, confidentiality and permissions", "Acceptance and handover",
+  "Client legal name", "币种", "不得虚构"
+];
+if (!proposalRequirements.every((term) => clientProposal.includes(term))) {
+  fail("Client proposal template must include measurable scope, quote, payment, exclusions, permissions and acceptance controls");
+} else pass("Bilingual client proposal template includes scope, commercial fields, permissions and acceptance safeguards");
+
+const kickoffPack = readFileSync("docs/project-kickoff-and-handover-pack.md", "utf8");
+const kickoffRequirements = [
+  "Scope baseline", "Roles and decision rights", "Client material collection register",
+  "Communication and review cadence", "Milestone and deliverable tracker",
+  "Decision, issue and change log", "Data access and authorization register",
+  "Final handover and acceptance", "Closeout checklist"
+];
+if (!kickoffRequirements.every((term) => kickoffPack.includes(term))) {
+  fail("Project kickoff pack must cover roles, inputs, cadence, milestones, changes, access and closeout");
+} else pass("Bilingual kickoff pack covers project control, material intake, authorization and handover");
 
 const discoveryGuide = readFileSync("docs/client-discovery-and-proposal-worksheet.md", "utf8");
 const requiredDiscoverySections = [
