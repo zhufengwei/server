@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/bilingual-client-input-checklist.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 const readme = readFileSync("README.md", "utf8");
@@ -415,6 +415,23 @@ if (!websiteEngagementSection.includes("docs/client-website-delivery-and-accepta
     !websiteEngagementSection.includes('"eng.docs.website"')) {
   fail("Homepage engagement section must link the website delivery and acceptance checklist in both languages");
 } else pass("Homepage links the website delivery and acceptance checklist in both languages");
+
+const clientInputChecklist = readFileSync("docs/bilingual-client-input-checklist.md", "utf8");
+const clientInputRequirements = [
+  "Start with four basic facts", "Export-readiness diagnostic", "Overseas market and buyer research",
+  "Certification-readiness coordination", "Bilingual export website", "File and evidence preparation",
+  "Information you should not send through an ordinary inquiry form", "What happens next"
+];
+if (!clientInputRequirements.every((term) => clientInputChecklist.includes(term)) ||
+    !clientInputChecklist.includes("does not transmit files or inquiry details to NOMI GLOBAL") ||
+    !clientInputChecklist.includes("does not guarantee commercial results")) {
+  fail("Bilingual client input checklist must cover service-specific minimums, data minimization and outcome boundaries");
+} else pass("Bilingual client input checklist covers four service lines and safe intake boundaries");
+const clientInputLinks = html.slice(html.indexOf('id="engagements"'), html.indexOf('id="deliverables"'));
+if (!clientInputLinks.includes("docs/bilingual-client-input-checklist.md") ||
+    !clientInputLinks.includes('"eng.docs.inputs"')) {
+  fail("Homepage engagement section must link the bilingual client input checklist");
+} else pass("Homepage links the bilingual client input checklist in both languages");
 
 const discoveryGuide = readFileSync("docs/client-discovery-and-proposal-worksheet.md", "utf8");
 const requiredDiscoverySections = [
