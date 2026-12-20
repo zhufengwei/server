@@ -548,31 +548,31 @@
     <div class="form-card">
       <form id="inquiryForm" novalidate>
         <div class="field" id="f-name">
-          <label for="name" data-i18n="form.name.label">Your name <span aria-hidden="true">*</span></label>
-          <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-err">
+          <label for="name" data-i18n="form.name.label">Your name <span class="hint" data-i18n="form.optional">(optional)</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="120" aria-describedby="name-err">
           <p class="error" id="name-err"></p>
         </div>
         <div class="field" id="f-company">
           <label for="company" data-i18n="form.company.label">Company name <span aria-hidden="true">*</span></label>
-          <input id="company" name="company" type="text" autocomplete="organization" required aria-required="true" aria-describedby="company-err">
+          <input id="company" name="company" type="text" autocomplete="organization" maxlength="200" required aria-required="true" aria-describedby="company-err">
           <p class="error" id="company-err"></p>
         </div>
         <div class="grid grid-2">
           <div class="field" id="f-email">
-            <label for="email" data-i18n="form.email.label">Your email <span aria-hidden="true">*</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="email-err">
+            <label for="email" data-i18n="form.email.label">Your email <span class="hint" data-i18n="form.optional">(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-err">
             <p class="error" id="email-err"></p>
           </div>
           <div class="field" id="f-website">
             <label for="website" data-i18n="form.website.label">Website <span class="hint" data-i18n="form.optional">(optional)</span></label>
-            <input id="website" name="website" type="text" inputmode="url" aria-describedby="website-err">
+            <input id="website" name="website" type="text" inputmode="url" maxlength="240" aria-describedby="website-err">
             <p class="error" id="website-err"></p>
           </div>
         </div>
         <div class="grid grid-2">
           <div class="field" id="f-market">
             <label for="market" data-i18n="form.market.label">Target market or country <span class="hint" data-i18n="form.optional">(optional)</span></label>
-            <input id="market" name="market" type="text" aria-describedby="market-err">
+            <input id="market" name="market" type="text" maxlength="160" aria-describedby="market-err">
             <p class="error" id="market-err"></p>
           </div>
           <div class="field" id="f-sector">
@@ -603,7 +603,7 @@
         </fieldset>
         <div class="field" id="f-message">
           <label for="message" data-i18n="form.message.label">What do you make, and what do you need? <span aria-hidden="true">*</span></label>
-          <textarea id="message" name="message" required aria-required="true" aria-describedby="message-err" data-i18n-ph="form.message.ph" placeholder="For example: we manufacture aluminium heat sink profiles for LED drivers, no export experience, looking at Germany and Poland."></textarea>
+          <textarea id="message" name="message" required aria-required="true" maxlength="3000" aria-describedby="message-err" data-i18n-ph="form.message.ph" placeholder="For example: we manufacture aluminium heat sink profiles for LED drivers, no export experience, looking at Germany and Poland."></textarea>
           <p class="error" id="message-err"></p>
         </div>
         <div class="form-actions">
@@ -612,6 +612,7 @@
         </div>
         <div class="form-status" id="formStatus" role="status" aria-live="polite" tabindex="-1"></div>
         <p class="fineprint" data-i18n="form.privacy">This is a static website with no server-side form handler. Nothing you type is uploaded or stored by this page. After validation, you can copy or download the inquiry summary yourself.</p>
+        <p class="fineprint" data-i18n="form.sensitive">Do not enter trade secrets, unpublished drawings, passwords, identity numbers, bank details or personal data about your customers. This form is not a secure document-transfer channel.</p>
       </form>
     </div>
   </div>
@@ -811,9 +812,9 @@
     "form.kicker":"联系与咨询",
     "form.title":"告诉我们您的产品与目标市场",
     "form.lead":"此表单仅在您的浏览器中生成咨询摘要，不会向 NOMI GLOBAL 发送资料，也不会由本页面保存。您可以复制或下载摘要，自行保存或通过其他渠道发送。",
-    "form.name.label":"您的姓名 *",
+    "form.name.label":"您的姓名（选填）",
     "form.company.label":"公司名称 *",
-    "form.email.label":"您的邮箱 *",
+    "form.email.label":"您的邮箱（选填）",
     "form.website.label":"公司网站 ",
     "form.optional":"（选填）",
     "form.market.label":"目标市场或国家 ",
@@ -838,6 +839,7 @@
     "form.submit":"生成我的咨询内容",
     "form.reset":"清空表单",
     "form.privacy":"这是一个静态网站，没有服务端表单处理程序。您输入的内容不会被本页面上传或保存；通过校验后，您可以自行复制或下载咨询摘要。",
+    "form.sensitive":"请勿填写商业秘密、未公开图纸、密码、身份证件号码、银行信息或客户个人资料。本表单不是安全的文件传输渠道。",
     "footer.about":"面向中国制造商的出口增长服务：市场研究、买家与渠道梳理、认证准备、出口型线上形象与就绪评估。我们是服务机构，不是供应商数据库。",
     "footer.nav":"本页导航",
     "footer.contact":"联系方式",
@@ -922,10 +924,9 @@
       var valid = setError(fieldId, cond ? "" : t(enMsg, zhMsg));
       if (!valid){ ok = false; if (!firstBad){ firstBad = document.getElementById(fieldId).querySelector("input,select,textarea"); } }
     }
-    check(document.getElementById("name").value.trim().length >= 2, "f-name", "Please enter your name.", "请填写您的姓名。");
     check(document.getElementById("company").value.trim().length >= 2, "f-company", "Please enter your company name.", "请填写公司名称。");
     var email = document.getElementById("email").value.trim();
-    check(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email), "f-email", "Please enter a valid email address.", "请输入有效的邮箱地址。");
+    check(email === "" || /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email), "f-email", "Please enter a valid email address, or leave it empty.", "请输入有效的邮箱地址，或留空。");
     var site = document.getElementById("website").value.trim();
     check(site === "" || /^(\s|https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(site), "f-website", "Please enter a valid website, or leave it empty.", "请输入有效的网址，或留空。");
     check(document.getElementById("sector").value !== "", "f-sector", "Please choose a product sector.", "请选择产品所属行业。");
@@ -997,7 +998,7 @@
         "<p>" + t("Thank you. This is a static website with no backend, so nothing has been sent and nothing has been stored. No contact email address has been configured for this site yet, so we cannot open an email draft for you. Please copy or download the text below, then send it through your own email or messaging tool.", "谢谢。本网站为静态网站，没有后端服务，因此没有发送或存储任何信息。本站尚未配置联系邮箱，所以无法为您生成邮件草稿。请复制或下载下面的内容，再通过您自己的邮箱或即时通讯工具发送。") + "</p>" +
         "<textarea class=\"copy-box\" id=\"copyBox\" readonly>" + escapeHtml(text) + "</textarea>" +
         "<p class=\"form-actions\"><button class=\"btn btn-dark\" type=\"button\" id=\"copyBtn\">" + t("Copy inquiry text", "复制咨询内容") + "</button> <button class=\"btn btn-ghost\" type=\"button\" id=\"downloadBtn\">" + t("Download inquiry (.txt)", "下载咨询摘要（.txt）") + "</button> <span id=\"copyNote\" role=\"status\"></span></p>" +
-        "<p class=\"fineprint\">" + t("Site owner: to enable the automatic email draft, set contactEmail in the SITE_CONFIG constant inside this page.", "网站维护者提示：如需启用自动生成邮件草稿，请在本页的 SITE_CONFIG 常量中填写 contactEmail。") + "</p>");
+        "<p class=\"fineprint\">" + t("Please copy or download this summary and send it through your own email or messaging channel.", "请复制或下载这份摘要，再通过您自己的邮箱或即时通讯工具发送。") + "</p>");
     }
     var copyBtn = document.getElementById("copyBtn");
     if (copyBtn){ copyBtn.addEventListener("click", function(){ copyText(text); }); }

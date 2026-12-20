@@ -168,5 +168,26 @@ if (!claims.every((claim) => html.includes(claim)) ||
   fail("Website outcome or project-file rights wording is missing or contains an outdated absolute claim");
 } else pass("Website avoids implied sales guarantees and defines project-file handover by written agreement");
 
+
+const formMarkup = html.slice(html.indexOf('id="inquiryForm"'), html.indexOf("</form>", html.indexOf('id="inquiryForm"')));
+const hasRequired = (id) => new RegExp('id="' + id + '"[^>]*required').test(formMarkup);
+if (hasRequired("name") ||
+    hasRequired("email") ||
+    !hasRequired("company") ||
+    !hasRequired("sector") ||
+    !hasRequired("message") ||
+    !formMarkup.includes('data-i18n="form.sensitive"') ||
+    !html.includes('maxlength="3000"')) {
+  fail("Inquiry form must keep only company, sector and message required, bound input, and show sensitive-data warning");
+} else pass("Inquiry form uses minimal required fields, bounded input and sensitive-data warning");
+
+const launchChecklist = readFileSync("docs/website-launch-qa-checklist.md", "utf8");
+if (!launchChecklist.includes("Desktop and mobile") ||
+    !launchChecklist.includes("Language and accessibility") ||
+    !launchChecklist.includes("Inquiry form and privacy") ||
+    !launchChecklist.includes("release authorization")) {
+  fail("Website launch QA checklist is missing critical manual acceptance gates");
+} else pass("Website launch QA checklist covers responsive, language, privacy and release gates");
+
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
