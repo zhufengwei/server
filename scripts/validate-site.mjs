@@ -108,6 +108,18 @@ if (!html.includes('id="inquiryForm"') || !html.includes('id="formStatus"')) {
   fail("Inquiry form or live status region is missing");
 } else pass("Inquiry form and live status region are present");
 
+const serviceSummarySection = html.slice(html.indexOf("function collect()"), html.indexOf("function buildText"));
+if (!serviceSummarySection.includes('boxes[i].parentNode.querySelector("span")') ||
+    serviceSummarySection.includes("services.push(boxes[i].value)")) {
+  fail("Inquiry summary must use the visitor-visible translated service labels, not internal option values");
+} else pass("Inquiry summary uses the selected service labels shown in the active language");
+
+const serviceCheckboxes = [...formMarkup.matchAll(/name="services" value="([^"]+)"/g)].map((match) => match[1]);
+if (serviceCheckboxes.length !== 6 ||
+    !["market-research", "buyer-research", "certification", "web-seo", "readiness", "unsure"].every((value) => serviceCheckboxes.includes(value))) {
+  fail("Inquiry form must preserve the six documented service-interest choices");
+} else pass("Inquiry form preserves all six service-interest choices");
+
 if (!html.includes("Nothing is sent to NOMI GLOBAL or stored by this page.") ||
     !html.includes("Nothing you type is uploaded or stored by this page.")) {
   fail("Inquiry form delivery limitation must remain explicit");
