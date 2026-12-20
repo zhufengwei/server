@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/bilingual-client-input-checklist.md", "docs/project-change-request-and-acceptance-forms.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/bilingual-client-input-checklist.md", "docs/project-change-request-and-acceptance-forms.md", "docs/seo-and-ai-search-discoverability-method.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 const readme = readFileSync("README.md", "utf8");
@@ -35,6 +35,33 @@ if (!changeAcceptanceRequirements.every((term) => changeAcceptance.toLowerCase()
     !changeAcceptance.includes("silence, missed review date or lack of response is deemed acceptance")) {
   fail("Change and acceptance forms must require written change approval, objective review and explicit non-deemed-acceptance safeguards");
 } else pass("Bilingual change and acceptance forms include approval, impact, evidence and acceptance safeguards");
+
+
+const aiDiscoverability = readFileSync("docs/seo-and-ai-search-discoverability-method.md", "utf8");
+const aiDiscoverabilityRequirements = [
+  "Define the engagement before research", "verified company and product fact base",
+  "search-intent and query map", "Audit technical discoverability",
+  "Observe AI answer systems responsibly", "Prioritize a content and technical action backlog",
+  "Deliverables and objective acceptance", "cannot guarantee indexing, rankings, traffic, leads, AI answers or citations"
+];
+if (!aiDiscoverabilityRequirements.every((term) => aiDiscoverability.toLowerCase().includes(term.toLowerCase())) ||
+    !aiDiscoverability.includes("not a ranking service") ||
+    !aiDiscoverability.includes("not tested")) {
+  fail("SEO and AI discoverability method must define scoped evidence, repeatable observations, deliverables and non-guarantee boundaries");
+} else pass("SEO and AI discoverability method defines scoped evidence, query mapping, observation and acceptance boundaries");
+
+if (!engagementCatalog.includes("dated search-intent / query map") ||
+    !engagementCatalog.includes("AI-discoverability baseline") ||
+    !scopeMatrix.includes("query themes/sample count") ||
+    !scopeMatrix.includes("AI-answer observation records") ||
+    !proposalTemplate.includes("SEO and AI search discoverability method") ||
+    !deliverySop.includes("freeze the markets, languages, query sample")) {
+  fail("Website SEO / AI-discoverability work must map consistently across catalogue, scope, proposal and delivery SOP");
+} else pass("SEO / AI-discoverability scope is aligned across catalogue, matrix, proposal and delivery SOP");
+
+if (!readme.includes("docs/seo-and-ai-search-discoverability-method.md")) {
+  fail("README must index the SEO and AI search discoverability method");
+} else pass("README indexes the SEO and AI search discoverability method");
 
 if (process.exitCode) process.exit(1);
 
