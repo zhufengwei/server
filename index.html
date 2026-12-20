@@ -225,7 +225,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>NOMI GLOBAL</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" data-i18n="menu">Menu</button>
-    <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary" data-i18n-aria="nav.aria">
       <ul>
         <li><a href="#services" data-i18n="nav.services">Services</a></li>
         <li><a href="#sectors" data-i18n="nav.sectors">Sectors</a></li>
@@ -787,6 +787,7 @@
     "skip":"跳到主要内容",
     "menu":"菜单",
     "nav.services":"服务",
+    "nav.aria":"主要导航",
     "nav.sectors":"行业",
     "nav.process":"工作方式",
     "nav.engagements":"合作方式",
@@ -1038,6 +1039,13 @@
       var key = el.getAttribute("data-i18n");
       if (!originals.hasOwnProperty("t:" + key)){ originals["t:" + key] = el.innerHTML; }
       el.innerHTML = (lang === "zh" && ZH[key]) ? ZH[key] : originals["t:" + key];
+    }
+    var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ariaNodes.length; a++){
+      var ariaEl = ariaNodes[a];
+      var ariaKey = ariaEl.getAttribute("data-i18n-aria");
+      if (!originals.hasOwnProperty("a:" + ariaKey)){ originals["a:" + ariaKey] = ariaEl.getAttribute("aria-label"); }
+      ariaEl.setAttribute("aria-label", (lang === "zh" && ZH[ariaKey]) ? ZH[ariaKey] : originals["a:" + ariaKey]);
     }
     var phs = document.querySelectorAll("[data-i18n-ph]");
     for (var j = 0; j < phs.length; j++){
