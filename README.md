@@ -32,7 +32,10 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/client-onboarding-pack.md` | Client and product intake fields, evidence register and permission gates. |
 | `docs/project-delivery-sop.md` | Project stages, ownership, QA, change control and closeout. |
 | `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
-| `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |\n| `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |\n| `docs/illustrative-certification-readiness-pack.md` | Client-readable certification document inventory, independent-provider questions, status controls and acceptance checklist. |
+| `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
+| `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |
+| `docs/illustrative-certification-readiness-pack.md` | Client-readable certification document inventory, independent-provider questions, status controls and acceptance checklist. |
+| `docs/lead-intake-security-and-privacy-checklist.md` | Pre-implementation security, data-minimization, retention, deletion, incident and release controls. |
 
 ## Requirements
 
@@ -128,7 +131,15 @@ The internal research procedure defines product-to-buyer mapping, source hierarc
 
 [docs/illustrative-buyer-research-deliverable.md](docs/illustrative-buyer-research-deliverable.md) shows the structure and evidence discipline of a buyer-research handover using a clearly hypothetical product scenario. It contains no fabricated prospect identities, market statistics or purchasing-intent claims; replace placeholders only with source-backed research in a commissioned project.
 
-## Certification readiness and coordination\n\n[docs/illustrative-certification-readiness-pack.md](docs/illustrative-certification-readiness-pack.md) demonstrates document inventory, questions for qualified independent providers, third-party cost separation, controlled status vocabulary and client acceptance. NOMI GLOBAL coordinates agreed work; it does not test, audit or issue certificates.\n\n## Illustrative export-readiness assessment\n\n[docs/illustrative-export-readiness-assessment.md](docs/illustrative-export-readiness-assessment.md) demonstrates a client-readable seven-dimension review, evidence register, priority gaps and action plan. It is explicitly hypothetical and does not claim a real audit, test, certification decision or compliance result.\n\n## Client onboarding pack
+## Certification readiness and coordination
+
+[docs/illustrative-certification-readiness-pack.md](docs/illustrative-certification-readiness-pack.md) demonstrates document inventory, questions for qualified independent providers, third-party cost separation, controlled status vocabulary and client acceptance. NOMI GLOBAL coordinates agreed work; it does not test, audit or issue certificates.
+
+## Illustrative export-readiness assessment
+
+[docs/illustrative-export-readiness-assessment.md](docs/illustrative-export-readiness-assessment.md) demonstrates a client-readable seven-dimension review, evidence register, priority gaps and action plan. It is explicitly hypothetical and does not claim a real audit, test, certification decision or compliance result.
+
+## Client onboarding pack
 
 Use [docs/client-onboarding-pack.md](docs/client-onboarding-pack.md) to collect only the company, product, factory, market and evidence details required by the agreed service. It includes a minimum-start gate, evidence naming rules and client confirmation / publication permissions. Client-supplied information must not be represented as independently verified.
 
@@ -196,3 +207,8 @@ Do not treat this repository as production-ready until all of the following are 
 6. Enable static hosting only after the owner approves the public release.
 
 No paid services, paid subscriptions, external tracking scripts, or customer-data processors are added by these changes.
+
+
+## Lead-intake security and privacy controls
+
+[docs/lead-intake-security-and-privacy-checklist.md](docs/lead-intake-security-and-privacy-checklist.md) defines pre-implementation controls for data minimization, server-side validation, administrator access, retention, deletion, incidents and release approval. It is not a privacy notice and does not authorize collection. The current inquiry form remains local-only.
