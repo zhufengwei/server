@@ -42,6 +42,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/client-proposal-template.md` | Bilingual client proposal template with scope, deliverables, milestones, acceptance, fees, exclusions, change control and approvals. |
 | `docs/project-kickoff-and-handover-pack.md` | Bilingual kickoff, material collection, roles, cadence, milestone, change, access, acceptance and closeout pack. |
 | `docs/client-website-delivery-and-acceptance-checklist.md` | Bilingual website project inputs, scope control, responsive/accessibility, localization, SEO, privacy, security, testing and acceptance checklist. |
+| `docs/project-change-request-and-acceptance-forms.md` | Bilingual reusable forms for scoped change requests, written approvals, objective deliverable review, corrections and acceptance records. |
 | `docs/bilingual-client-input-checklist.md` | Client-ready bilingual minimum inputs by service line, evidence preparation, data minimization and project next steps. |
 | `docs/service-engagement-options.md` | Client-facing starting scopes, required inputs, acceptance criteria, exclusions and project-start rules for four paid service lines. |
 | `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
