@@ -33,6 +33,28 @@ if (html.includes('data-i18n="form.optional"')) {
            !html.includes('"form.services.legend":"您感兴趣的服务（选填）"')) {
   fail("Chinese translations must retain optional markers for website, target market and service interests");
 } else pass("Chinese optional form labels remain visible after language switching");
+if (!html.includes('<html lang="en">')) fail('Document must declare English as the initial language');
+else pass('Document declares its initial language');
+const h1Count = [...html.matchAll(/<h1\\b/gi)].length;
+if (h1Count !== 1) fail('Page must contain exactly one primary h1 heading');
+else pass('Page contains exactly one primary h1 heading');
+if (!/<title>[^<]+<\\/title>/i.test(html) || !html.includes('<meta name="description"')) fail('Page title and meta description are required');
+else pass('Page title and meta description are present');
+const imageTags = [...html.matchAll(/<img\\b[^>]*>/gi)];
+const imagesWithoutAlt = imageTags.filter((match) => !/\\balt=/i.test(match[0]));
+if (imagesWithoutAlt.length) fail('Every image must declare an alt attribute');
+else pass('All images declare alternative text or an explicit decorative alt');
+const linkTags = [...html.matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi)];
+const unnamedLinks = linkTags.filter((match) => !match[2].replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;/g, ' ').trim() && !/\\baria-label=/i.test(match[1]) && !/\\baria-labelledby=/i.test(match[1]));
+if (unnamedLinks.length) fail('Links must have visible text or an accessible name');
+else pass('All links have visible text or an accessible name');
+const headingLevels = [...html.matchAll(/<h([1-6])\\b/gi)].map((match) => Number(match[1]));
+const skippedHeading = headingLevels.some((level, index) => index > 0 && level > headingLevels[index - 1] + 1);
+if (skippedHeading) fail('Heading levels must not skip hierarchy levels');
+else pass('Heading levels do not skip hierarchy levels');
+if (!html.includes('data-i18n-aria="nav.aria"') || !html.includes('"nav.aria":"主要导航"') || !html.includes('querySelectorAll("[data-i18n-aria]")') || !html.includes('ariaEl.setAttribute("aria-label"')) fail('Primary navigation accessible name must follow the selected language');
+else pass('Primary navigation accessible name follows the selected language');
+
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 if (duplicateIds.length) fail("Duplicate HTML IDs: " + [...new Set(duplicateIds)].join(", "));
@@ -57,7 +79,8 @@ if (!zhMatch) {
   const keys = new Set([...zhMatch[1].matchAll(/["']([^"']+)["']\s*:/g)].map((match) => match[1]));
   const referenced = [
     ...[...html.matchAll(/data-i18n=["']([^"']+)["']/g)].map((match) => match[1]),
-    ...[...html.matchAll(/data-i18n-ph=["']([^"']+)["']/g)].map((match) => match[1])
+    ...[...html.matchAll(/data-i18n-ph=["']([^"']+)["']/g)].map((match) => match[1]),
+    ...[...html.matchAll(/data-i18n-aria=["']([^"']+)["']/g)].map((match) => match[1])
   ];
   const missing = [...new Set(referenced.filter((key) => !keys.has(key)))];
   if (missing.length) fail("Missing Chinese translation keys: " + missing.join(", "));
