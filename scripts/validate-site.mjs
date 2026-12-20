@@ -72,8 +72,8 @@ if (!html.includes('id="inquiryForm"') || !html.includes('id="formStatus"')) {
   fail("Inquiry form or live status region is missing");
 } else pass("Inquiry form and live status region are present");
 
-if (!html.includes("does not send or store your details") ||
-    !html.includes("no inquiry is delivered to NOMI GLOBAL through this page")) {
+if (!html.includes("Nothing is sent to NOMI GLOBAL or stored by this page.") ||
+    !html.includes("Nothing you type is uploaded or stored by this page.")) {
   fail("Inquiry form delivery limitation must remain explicit");
 } else pass("Inquiry form limitation is explicit");
 
