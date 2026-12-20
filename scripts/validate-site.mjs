@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/illustrative-export-readiness-assessment.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -189,6 +189,24 @@ if (!launchChecklist.includes("Desktop and mobile") ||
   fail("Website launch QA checklist is missing critical manual acceptance gates");
 } else pass("Website launch QA checklist covers responsive, language, privacy and release gates");
 
+
+const assessmentSample = readFileSync("docs/illustrative-export-readiness-assessment.md", "utf8");
+if (!assessmentSample.includes("Hypothetical demonstration only") ||
+    !assessmentSample.includes("Seven-dimension assessment snapshot") ||
+    !assessmentSample.includes("Evidence register") ||
+    !assessmentSample.includes("Priority gap register") ||
+    !assessmentSample.includes("Standards and certification coordination boundary") ||
+    !assessmentSample.includes("does not guarantee certification")) {
+  fail("Illustrative export-readiness assessment is missing hypothetical labeling, evidence, gap or certification boundaries");
+} else pass("Illustrative export-readiness assessment is hypothetical and includes evidence, gaps, action and certification boundaries");
+
+const intakePlan = readFileSync("docs/private-lead-intake-plan.md", "utf8");
+if (!intakePlan.includes("Security review: threat model and data lifecycle") ||
+    !intakePlan.includes("Retention") ||
+    !intakePlan.includes("Release gates and rollback") ||
+    !intakePlan.includes("local-only form remains the correct production behaviour")) {
+  fail("Private lead-intake plan is missing security, lifecycle or activation gates");
+} else pass("Private lead-intake plan documents threat model, data lifecycle and activation gates");
 
 const sampleBuyerReport = readFileSync("docs/illustrative-buyer-research-deliverable.md", "utf8");
 if (!sampleBuyerReport.includes("Illustrative example only") ||
