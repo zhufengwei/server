@@ -36,48 +36,6 @@ if (!changeAcceptanceRequirements.every((term) => changeAcceptance.toLowerCase()
   fail("Change and acceptance forms must require written change approval, objective review and explicit non-deemed-acceptance safeguards");
 } else pass("Bilingual change and acceptance forms include approval, impact, evidence and acceptance safeguards");
 
-const releaseGuardExternalHrefs = [...html.matchAll(/(?:href|src)=["'](https?:\/\/[^"']+)["']/gi)].map((match) => match[1]);
-const releaseGuardInsecureExternalHrefs = releaseGuardExternalHrefs.filter((url) => url.startsWith("http://"));
-if (releaseGuardInsecureExternalHrefs.length) {
-  fail("External resources and links must use HTTPS: " + releaseGuardInsecureExternalHrefs.join(", "));
-} else pass("External links and resources use HTTPS");
-
-const releaseGuardRemoteScripts = [...html.matchAll(/<script\b([^>]*)>/gi)]
-  .filter((match) => /\bsrc=["']https?:\/\//i.test(match[1]));
-const releaseGuardRemoteStylesheets = [...html.matchAll(/<link\b([^>]*)>/gi)]
-  .filter((match) => /\brel=["'][^"']*stylesheet/i.test(match[1]) && /\bhref=["']https?:\/\//i.test(match[1]));
-if (releaseGuardRemoteScripts.length || releaseGuardRemoteStylesheets.length) {
-  fail("The public landing page must not silently load third-party scripts or stylesheets");
-} else pass("No third-party scripts or stylesheets are loaded");
-
-const releaseGuardMainLandmarks = [...html.matchAll(/<main\b/gi)].length;
-const releaseGuardH1Count = [...html.matchAll(/<h1\b/gi)].length;
-const releaseGuardSkipLink = /<a\b[^>]*class=["'][^"']*\bskip\b[^"']*["'][^>]*href=["']#main["']/i.test(html) ||
-  /<a\b[^>]*href=["']#main["'][^>]*class=["'][^"']*\bskip\b[^"']*["']/i.test(html);
-if (releaseGuardMainLandmarks !== 1 || releaseGuardH1Count !== 1 || !releaseGuardSkipLink) {
-  fail("Page must have one main landmark, one primary heading and a skip link to main content");
-} else pass("Primary landmark, heading and skip navigation are present");
-
-const releaseGuardControlledIds = [...html.matchAll(/aria-controls=["']([^"']+)["']/gi)].map((match) => match[1]);
-const releaseGuardMissingControlledTargets = [...new Set(releaseGuardControlledIds.filter((id) => !idSet.has(id)))];
-if (releaseGuardMissingControlledTargets.length) {
-  fail("aria-controls references missing elements: " + releaseGuardMissingControlledTargets.join(", "));
-} else pass("aria-controls references resolve");
-
-const releaseGuardViewportMeta = /<meta\s+name=["']viewport["']\s+content=["'][^"']*width=device-width/i.test(html);
-const releaseGuardReducedMotion = /@media\s*\(prefers-reduced-motion:\s*reduce\)/i.test(html);
-const releaseGuardResponsiveBreakpoints = [...html.matchAll(/@media\s*\(max-width:\s*(\d+)px\)/gi)].map((match) => Number(match[1]));
-if (!releaseGuardViewportMeta || !releaseGuardReducedMotion || !releaseGuardResponsiveBreakpoints.some((width) => width <= 600)) {
-  fail("Responsive viewport, mobile breakpoint and reduced-motion support are required");
-} else pass("Viewport, mobile breakpoint and reduced-motion support are present");
-
-const releaseGuardInquiryFormTag = html.match(/<form\b([^>]*)id=["']inquiryForm["']([^>]*)>/i);
-const releaseGuardInquiryFormHasAction = releaseGuardInquiryFormTag && /\baction\s*=/i.test(releaseGuardInquiryFormTag[0]);
-const releaseGuardInquiryFormPreventsSubmission = /form\.addEventListener\(["']submit["'],\s*function\(e\)\s*\{\s*e\.preventDefault\(\)/.test(html);
-if (!releaseGuardInquiryFormTag || releaseGuardInquiryFormHasAction || !releaseGuardInquiryFormPreventsSubmission) {
-  fail("Inquiry form must remain local-only until an approved secure intake endpoint and privacy design exist");
-} else pass("Inquiry form remains local-only and does not post visitor data");
-
 if (process.exitCode) process.exit(1);
 
 const html = readFileSync("index.html", "utf8");
@@ -595,6 +553,48 @@ if (!homepageClaimChecks.every(([phrase]) => html.includes(phrase)) ||
     html.includes("We support live inquiries")) {
   fail("Homepage claims must reflect scoped delivery, independent certification decisions and non-guaranteed discoverability");
 } else pass("Homepage claims align with scoped delivery and independent third-party boundaries");
+
+const releaseGuardExternalHrefs = [...html.matchAll(/(?:href|src)=["'](https?:\/\/[^"']+)["']/gi)].map((match) => match[1]);
+const releaseGuardInsecureExternalHrefs = releaseGuardExternalHrefs.filter((url) => url.startsWith("http://"));
+if (releaseGuardInsecureExternalHrefs.length) {
+  fail("External resources and links must use HTTPS: " + releaseGuardInsecureExternalHrefs.join(", "));
+} else pass("External links and resources use HTTPS");
+
+const releaseGuardRemoteScripts = [...html.matchAll(/<script\b([^>]*)>/gi)]
+  .filter((match) => /\bsrc=["']https?:\/\//i.test(match[1]));
+const releaseGuardRemoteStylesheets = [...html.matchAll(/<link\b([^>]*)>/gi)]
+  .filter((match) => /\brel=["'][^"']*stylesheet/i.test(match[1]) && /\bhref=["']https?:\/\//i.test(match[1]));
+if (releaseGuardRemoteScripts.length || releaseGuardRemoteStylesheets.length) {
+  fail("The public landing page must not silently load third-party scripts or stylesheets");
+} else pass("No third-party scripts or stylesheets are loaded");
+
+const releaseGuardMainLandmarks = [...html.matchAll(/<main\b/gi)].length;
+const releaseGuardH1Count = [...html.matchAll(/<h1\b/gi)].length;
+const releaseGuardSkipLink = /<a\b[^>]*class=["'][^"']*\bskip\b[^"']*["'][^>]*href=["']#main["']/i.test(html) ||
+  /<a\b[^>]*href=["']#main["'][^>]*class=["'][^"']*\bskip\b[^"']*["']/i.test(html);
+if (releaseGuardMainLandmarks !== 1 || releaseGuardH1Count !== 1 || !releaseGuardSkipLink) {
+  fail("Page must have one main landmark, one primary heading and a skip link to main content");
+} else pass("Primary landmark, heading and skip navigation are present");
+
+const releaseGuardControlledIds = [...html.matchAll(/aria-controls=["']([^"']+)["']/gi)].map((match) => match[1]);
+const releaseGuardMissingControlledTargets = [...new Set(releaseGuardControlledIds.filter((id) => !idSet.has(id)))];
+if (releaseGuardMissingControlledTargets.length) {
+  fail("aria-controls references missing elements: " + releaseGuardMissingControlledTargets.join(", "));
+} else pass("aria-controls references resolve");
+
+const releaseGuardViewportMeta = /<meta\s+name=["']viewport["']\s+content=["'][^"']*width=device-width/i.test(html);
+const releaseGuardReducedMotion = /@media\s*\(prefers-reduced-motion:\s*reduce\)/i.test(html);
+const releaseGuardResponsiveBreakpoints = [...html.matchAll(/@media\s*\(max-width:\s*(\d+)px\)/gi)].map((match) => Number(match[1]));
+if (!releaseGuardViewportMeta || !releaseGuardReducedMotion || !releaseGuardResponsiveBreakpoints.some((width) => width <= 600)) {
+  fail("Responsive viewport, mobile breakpoint and reduced-motion support are required");
+} else pass("Viewport, mobile breakpoint and reduced-motion support are present");
+
+const releaseGuardInquiryFormTag = html.match(/<form\b([^>]*)id=["']inquiryForm["']([^>]*)>/i);
+const releaseGuardInquiryFormHasAction = releaseGuardInquiryFormTag && /\baction\s*=/i.test(releaseGuardInquiryFormTag[0]);
+const releaseGuardInquiryFormPreventsSubmission = /form\.addEventListener\(["']submit["'],\s*function\(e\)\s*\{\s*e\.preventDefault\(\)/.test(html);
+if (!releaseGuardInquiryFormTag || releaseGuardInquiryFormHasAction || !releaseGuardInquiryFormPreventsSubmission) {
+  fail("Inquiry form must remain local-only until an approved secure intake endpoint and privacy design exist");
+} else pass("Inquiry form remains local-only and does not post visitor data");
 
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
