@@ -237,7 +237,7 @@ if (!sampleLinks.every((url) => html.includes(url)) ||
   fail("Public deliverable examples must be linked from the bilingual website");
 } else pass("Website links to the buyer, readiness and certification deliverable examples");
 
-const engagementCatalog = readFileSync("docs/service-engagement-options.md", "utf8");
+const engagementCatalog = readFileSync("docs/service-engagement-options.md", "docs/client-discovery-and-proposal-worksheet.md", "utf8");
 if (!engagementCatalog.includes("Typical starting scope") ||
     !engagementCatalog.includes("Acceptance") ||
     !engagementCatalog.includes("No project work or third-party spending begins") ||
@@ -317,6 +317,20 @@ if (!html.includes('id="formStatus" role="status" aria-live="polite"') ||
     !html.includes('t("Inquiry summary", "咨询摘要")')) {
   fail("Live feedback, mobile navigation or generated inquiry-summary accessibility labels are missing");
 } else pass("Live feedback, mobile navigation and generated summary have accessible names");
+
+const discoveryGuide = readFileSync("docs/client-discovery-and-proposal-worksheet.md", "utf8");
+const requiredDiscoverySections = [
+  "20–30 分钟需求访谈流程",
+  "四类服务的关键追问",
+  "客户适配度与承接判断",
+  "报价拆分方法（不填虚构单价）",
+  "项目范围确认单（复制填写）",
+  "开始条件",
+  "未经客户书面许可"
+];
+if (!requiredDiscoverySections.every((section) => discoveryGuide.includes(section))) {
+  fail("Client discovery guide must include qualification, measurable scoping, commercial safeguards and approval gates");
+} else pass("Client discovery guide includes qualification, proposal and project-start safeguards");
 
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
