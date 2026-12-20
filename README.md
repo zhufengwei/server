@@ -40,6 +40,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
 | `docs/client-discovery-and-proposal-worksheet.md` | Internal discovery-call guide, four service-specific qualification questions, scope units, quote structure and project-start checklist. |
 | `docs/client-proposal-template.md` | Bilingual client proposal template with scope, deliverables, milestones, acceptance, fees, exclusions, change control and approvals. |
+| `docs/project-kickoff-and-handover-pack.md` | Bilingual kickoff, material collection, roles, cadence, milestone, change, access, acceptance and closeout pack. |
 | `docs/service-engagement-options.md` | Client-facing starting scopes, required inputs, acceptance criteria, exclusions and project-start rules for four paid service lines. |
 | `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
 | `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |
@@ -231,3 +232,5 @@ No paid services, paid subscriptions, external tracking scripts, or customer-dat
 ## Bilingual client proposal template
 
 [docs/client-proposal-template.md](docs/client-proposal-template.md) is a reusable Chinese-English proposal template. It keeps prices, tax treatment, payment terms, cancellation rules and legal clauses as explicit approval fields rather than inventing commercial terms.
+
+After the proposal is accepted, use [docs/project-kickoff-and-handover-pack.md](docs/project-kickoff-and-handover-pack.md) to baseline the approved scope, assign decision rights, collect client materials, agree communication and review cadence, track milestones and changes, record access approvals, and complete handover and closeout.
