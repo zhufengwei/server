@@ -58,12 +58,13 @@ This catalogue describes common ways to start a paid project. It is a scoping gu
 - Information architecture and responsive page implementation.
 - Bilingual content integration based on client-approved facts.
 - Technical SEO foundations and appropriate structured data.
+- Where selected in the proposal: a dated search-intent / query map, scoped AI-answer observation, and prioritized content/technical recommendations using the agreed markets, languages, pages and sample size.
 - Form/data-flow review within the approved privacy design.
 - Source handover and agreed account/deployment handover plan.
 
 **Client inputs:** approved legal/public identity, product data, images and usage permissions, language review contact, domain/hosting ownership and contact-channel decisions.
 
-**Acceptance:** agreed pages and languages are delivered; responsive layouts and navigation pass agreed checks; links, metadata and structured data are checked; handover items match the written scope.
+**Acceptance:** agreed pages and languages are delivered; responsive layouts and navigation pass agreed checks; links, metadata and structured data are checked; any selected SEO / AI-discoverability baseline, query map and recommendation backlog meet the proposal's stated URLs, languages, sample counts and evidence fields; handover items match the written scope.
 
 **Excludes:** domain, hosting, paid tools, paid advertising, ongoing content, third-party integrations and production deployment unless expressly included and authorized.
 
