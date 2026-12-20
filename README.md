@@ -19,7 +19,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The entire website. Semantic HTML, all CSS in an inline `&lt;style&gt;` block and all JavaScript in an inline `&lt;script&gt;` block. No build step, no bundler, no external JS or CSS dependencies, no web fonts, no favicon file. |
+| `index.html` | The entire website. Semantic HTML, all CSS in an inline `<style>` block and all JavaScript in an inline `<script>` block. No build step, no bundler, no external JS or CSS dependencies, no web fonts, no favicon file. |
 | `README.md` | This document. |
 
 ## Requirements
@@ -52,7 +52,7 @@ To check the mobile layout, open the browser dev tools, enable a narrow viewport
 
 Any static host works. Copy `index.html` (and optionally `README.md`) to your web root, or publish the repository contents as a static site.
 
-- **GitHub Pages:** the file is already at the repository root as `index.html`, so enabling Pages on the `main` branch serves it at `https://&lt;owner&gt;.github.io/&lt;repo&gt;/`.
+- **GitHub Pages:** the file is already at the repository root as `index.html`, so enabling Pages on the `main` branch serves it at `https://<owner>.github.io/<repo>/`.
 - **Netlify / Vercel / Cloudflare Pages:** set the build command to none and the publish/output directory to the repository root. No framework preset is needed.
 - **Any nginx/Apache/object-storage host:** upload `index.html` and serve it as `text/html`.
 
@@ -73,9 +73,9 @@ var SITE_CONFIG = {
 - **To publish a contact email address:** replace the empty string with the real address, for example `contactEmail: "hello@example.com"`. Save and redeploy.
 - **To leave it unpublished:** keep the value as an empty string. The page then never claims an address exists, and the footer states that no office address, phone number or email address is published on this site yet.
 
-Other text you may want to change is stored in the same inline script, in the `ZH` translation object. Each entry is keyed (for example `"hero.title"`, `"form.submit"`) and pairs an English string that is written directly in the HTML with its Chinese equivalent. To edit the English copy, change the text inside the element that carries the matching `data-i18n` attribute; to edit the Chinese copy, change the matching key in `ZH`. Both languages are updated live by the language toggle, which also sets the `lang` attribute on the `&lt;html&gt;` element.
+Other text you may want to change is stored in the same inline script, in the `ZH` translation object. Each entry is keyed (for example `"hero.title"`, `"form.submit"`) and pairs an English string that is written directly in the HTML with its Chinese equivalent. To edit the English copy, change the text inside the element that carries the matching `data-i18n` attribute; to edit the Chinese copy, change the matching key in `ZH`. Both languages are updated live by the language toggle, which also sets the `lang` attribute on the `<html>` element.
 
-Design tokens (deep navy, warm off-white, lime accent, radii, shadows, max width) are CSS custom properties at the top of the `&lt;style&gt;` block:
+Design tokens (deep navy, warm off-white, lime accent, radii, shadows, max width) are CSS custom properties at the top of the `<style>` block:
 
 ```css
 :root{
@@ -117,3 +117,23 @@ The certification section states explicitly that NOMI GLOBAL provides **readines
 ## Browser support
 
 Targeted at current evergreen desktop and mobile browsers (Chrome, Edge, Firefox, Safari). The layout uses CSS Grid and Flexbox, honours `prefers-reduced-motion`, and the page remains readable with JavaScript disabled — the English content is present in the HTML, while the language toggle and the inquiry form require JavaScript.
+
+## Search and brand foundations
+
+- `favicon.svg` provides a lightweight NOMI GLOBAL browser icon.
+- `robots.txt` permits standard public crawling.
+- `index.html` includes a Schema.org Organization description and a service catalog for machine-readable discovery.
+- The canonical URL, sitemap, absolute Open Graph image, and production social preview are intentionally not set until the production domain and share image are confirmed. Do not invent a domain or publish placeholder URLs.
+
+## Production release gates
+
+Do not treat this repository as production-ready until all of the following are complete:
+
+1. Confirm the public domain and the legal/business identity that should appear in the footer and structured data.
+2. Configure a real monitored contact address or an approved private form endpoint. The current form is a local browser-side draft/copy helper; it does not deliver or store leads.
+3. Publish and review a privacy notice that matches the actual hosting, analytics, and lead-handling setup.
+4. Add the production canonical URL, sitemap, absolute social preview image, and final metadata.
+5. Test the English and Chinese layouts, mobile navigation, keyboard access, validation, copy fallback, and mail-client fallback in current desktop and mobile browsers.
+6. Enable static hosting only after the owner approves the public release.
+
+No paid services, paid subscriptions, external tracking scripts, or customer-data processors are added by these changes.
