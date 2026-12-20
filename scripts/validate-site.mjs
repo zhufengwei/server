@@ -193,7 +193,7 @@ if (!launchChecklist.includes("Desktop and mobile") ||
 const sampleBuyerReport = readFileSync("docs/illustrative-buyer-research-deliverable.md", "utf8");
 if (!sampleBuyerReport.includes("Illustrative example only") ||
     !sampleBuyerReport.includes("Q1 — strong fit") ||
-    !sampleBuyerReport.includes("not confirmed demand") ||
+    !sampleBuyerReport.includes("confirmed demand, budget") ||
     !sampleBuyerReport.includes("Source ID") ||
     !sampleBuyerReport.includes("Client review and acceptance") ||
     !sampleBuyerReport.includes("Do not guess email addresses")) {
