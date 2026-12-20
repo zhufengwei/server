@@ -1020,7 +1020,7 @@
       if (note){ note.textContent = t("Download is not supported here. Please copy the text above.", "当前环境不支持下载，请复制上方内容。"); }
       return;
     }
-    var blob = new Blob(["\\uFEFF", text], {type:"text/plain;charset=utf-8"});
+    var blob = new Blob(["\uFEFF", text], {type:"text/plain;charset=utf-8"});
     var url = URL.createObjectURL(blob);
     var link = document.createElement("a");
     link.href = url;
