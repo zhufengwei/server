@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/bilingual-client-input-checklist.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/bilingual-client-input-checklist.md", "docs/project-change-request-and-acceptance-forms.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 const readme = readFileSync("README.md", "utf8");
@@ -22,6 +22,19 @@ const unindexedDocs = readdirSync("docs")
 if (!fileTable || unindexedDocs.length) {
   fail("README file index is missing documentation entries: " + unindexedDocs.join(", "));
 } else pass("README file index lists all " + readdirSync("docs").filter((name) => name.endsWith(".md")).length + " documentation files");
+
+const changeAcceptance = readFileSync("docs/project-change-request-and-acceptance-forms.md", "utf8");
+const changeAcceptanceRequirements = [
+  "Project change request", "Impact assessment before approval",
+  "Written decision", "Deliverable review and acceptance record",
+  "Objective review", "Review outcome", "deemed acceptance",
+  "No work on the requested change starts before written approval"
+];
+if (!changeAcceptanceRequirements.every((term) => changeAcceptance.toLowerCase().includes(term.toLowerCase())) ||
+    !changeAcceptance.includes("双方授权代表书面批准前") ||
+    !changeAcceptance.includes("silence, missed review date or lack of response is deemed acceptance")) {
+  fail("Change and acceptance forms must require written change approval, objective review and explicit non-deemed-acceptance safeguards");
+} else pass("Bilingual change and acceptance forms include approval, impact, evidence and acceptance safeguards");
 
 if (process.exitCode) process.exit(1);
 
