@@ -1,0 +1,90 @@
+import { readFileSync, existsSync } from "node:fs";
+import vm from "node:vm";
+
+const fail = (message) => {
+  console.error(`FAIL: ${message}`);
+  process.exitCode = 1;
+};
+const pass = (message) => console.log(`PASS: ${message}`);
+
+for (const path of ["index.html", "favicon.svg", "robots.txt"]) {
+  if (!existsSync(path)) fail(`Missing required file: ${path}`);
+}
+if (process.exitCode) process.exit(1);
+
+const html = readFileSync("index.html", "utf8");
+const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
+if (duplicateIds.length) fail(`Duplicate HTML IDs: ${[...new Set(duplicateIds)].join(", ")}`);
+else pass(`HTML IDs are unique (${ids.length})`);
+
+const idSet = new Set(ids);
+const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map((match) => match[1]);
+const brokenAnchors = [...new Set(anchors.filter((id) => !idSet.has(id)))];
+if (brokenAnchors.length) fail(`Broken in-page links: ${brokenAnchors.join(", ")}`);
+else pass(`In-page links resolve (${anchors.length})`);
+
+const describedBy = [...html.matchAll(/aria-describedby=["']([^"']+)["']/g)]
+  .flatMap((match) => match[1].split(/\\s+/));
+const brokenDescriptions = [...new Set(describedBy.filter((id) => !idSet.has(id)))];
+if (brokenDescriptions.length) fail(`Broken aria-describedby targets: ${brokenDescriptions.join(", ")}`);
+else pass("aria-describedby references resolve");
+
+const zhMatch = html.match(/var ZH = \\{([\\s\\S]*?)\\n  \\};/);
+if (!zhMatch) {
+  fail("Could not locate the Chinese translation dictionary");
+} else {
+  const keys = new Set([...zhMatch[1].matchAll(/["']([^"']+)["']\\s*:/g)].map((match) => match[1]));
+  const referenced = [
+    ...[...html.matchAll(/data-i18n=["']([^"']+)["']/g)].map((match) => match[1]),
+    ...[...html.matchAll(/data-i18n-ph=["']([^"']+)["']/g)].map((match) => match[1])
+  ];
+  const missing = [...new Set(referenced.filter((key) => !keys.has(key)))];
+  if (missing.length) fail(`Missing Chinese translation keys: ${missing.join(", ")}`);
+  else pass(`Chinese translations cover all referenced keys (${referenced.length})`);
+}
+
+const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+for (const [index, match] of scripts.entries()) {
+  if (/application\\/ld\\+json/i.test(match[1])) {
+    try {
+      JSON.parse(match[2]);
+      pass("JSON-LD parses as valid JSON");
+    } catch (error) {
+      fail(`Invalid JSON-LD: ${error.message}`);
+    }
+  } else {
+    try {
+      new vm.Script(match[2], { filename: `inline-script-${index}.js` });
+      pass(`Inline JavaScript syntax valid (script ${index + 1})`);
+    } catch (error) {
+      fail(`Invalid inline JavaScript: ${error.message}`);
+    }
+  }
+}
+
+if (/<script\\b[^>]*\\bsrc=/i.test(html)) fail("Unexpected external JavaScript dependency");
+else pass("No external JavaScript dependency");
+if (/<link\\b[^>]*rel=["']stylesheet["'][^>]*href=["']https?:/i.test(html)) fail("Unexpected external stylesheet");
+else pass("No external stylesheet dependency");
+
+if (!html.includes('id="inquiryForm"') || !html.includes('id="formStatus"')) {
+  fail("Inquiry form or live status region is missing");
+} else pass("Inquiry form and live status region are present");
+
+if (!html.includes("does not send or store your details") ||
+    !html.includes("no inquiry is delivered to NOMI GLOBAL through this page")) {
+  fail("Inquiry form delivery limitation must remain explicit");
+} else pass("Inquiry form limitation is explicit");
+
+const favicon = readFileSync("favicon.svg", "utf8");
+if (!/<svg[\\s>]/i.test(favicon)) fail("favicon.svg is not an SVG document");
+else pass("Favicon SVG exists");
+
+const robots = readFileSync("robots.txt", "utf8");
+if (!/^User-agent:\\s*\\*/m.test(robots) || !/^Allow:\\s*\\//m.test(robots)) {
+  fail("robots.txt does not contain the expected public crawl policy");
+} else pass("robots.txt contains the public crawl policy");
+
+if (process.exitCode) process.exit(1);
+console.log("All site checks passed.");
