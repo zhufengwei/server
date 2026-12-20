@@ -12,7 +12,7 @@ for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-read
 }
 const readme = readFileSync("README.md", "utf8");
 const fileTableStart = readme.indexOf("| File | Purpose |");
-const fileTableEnd = readme.indexOf("\\n## ", fileTableStart);
+const fileTableEnd = readme.indexOf("\n## ", fileTableStart);
 const fileTable = fileTableStart >= 0
   ? readme.slice(fileTableStart, fileTableEnd >= 0 ? fileTableEnd : undefined)
   : "";
