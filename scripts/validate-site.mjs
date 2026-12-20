@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -237,7 +237,7 @@ if (!sampleLinks.every((url) => html.includes(url)) ||
   fail("Public deliverable examples must be linked from the bilingual website");
 } else pass("Website links to the buyer, readiness and certification deliverable examples");
 
-const engagementCatalog = readFileSync("docs/service-engagement-options.md", "docs/client-discovery-and-proposal-worksheet.md", "utf8");
+const engagementCatalog = readFileSync("docs/service-engagement-options.md", "utf8");
 if (!engagementCatalog.includes("Typical starting scope") ||
     !engagementCatalog.includes("Acceptance") ||
     !engagementCatalog.includes("No project work or third-party spending begins") ||
