@@ -72,7 +72,7 @@ output = output.slice(0, languageRuntimeStart) + '  var lang = "zh";\n\n' + outp
 output = output.replace(/\sdata-i18n(?:-aria|-ph)?=["'][^"']*["']/g, "");
 
 // Localize the JSON-LD organization data for the Chinese route.
-const schemaMatch = output.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+const schemaMatch = output.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 if (!schemaMatch) throw new Error("Missing JSON-LD organization schema");
 const schema = JSON.parse(schemaMatch[1]);
 schema.knowsAbout = ["海外工业市场研究", "国际 B2B 买家研究", "工业品经销商与渠道开发", "认证准备与合规文件", "出口网站建设", "搜索引擎优化", "AI 搜索可见度", "中国制造与 OEM/ODM"];
@@ -80,7 +80,7 @@ schema.hasOfferCatalog.name = "NOMI GLOBAL 出海增长服务";
 const localizedNames = ["海外市场研究与机会情报", "国际买家、经销商与渠道研究", "认证准备与申请协调", "出口网站建设、SEO 与 AI 搜索可见度", "出口准备度评估"];
 if (!Array.isArray(schema.hasOfferCatalog.itemListElement) || schema.hasOfferCatalog.itemListElement.length !== localizedNames.length) throw new Error("Unexpected offer catalog structure");
 schema.hasOfferCatalog.itemListElement.forEach((offer, index) => { offer.itemOffered.name = localizedNames[index]; });
-output = output.replace(schemaMatch[0], '<script type="application/ld+json">\\n' + JSON.stringify(schema, null, 2) + '\\n</script>');
+output = output.replace(schemaMatch[0], '<script type="application/ld+json">\n' + JSON.stringify(schema, null, 2) + '\n</script>');
 
 if (output.includes('id="langToggle"') || output.includes("var ZH =") || output.includes("function applyLang") || output.includes("data-i18n=")) {
   throw new Error("Chinese route must use the explicit English route link, not an inert language toggle");
