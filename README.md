@@ -33,6 +33,9 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/project-delivery-sop.md` | Project stages, ownership, QA, change control and closeout. |
 | `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
 | `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
+| `docs/illustrative-export-readiness-report.md` | Clearly hypothetical example of an evidence-led seven-dimension export-readiness report. |
+| `docs/illustrative-certification-readiness-pack.md` | Client-readable certification document inventory, independent-provider questions, status controls and acceptance checklist. |
+| `docs/lead-intake-security-and-privacy-checklist.md` | Pre-implementation threat, data-minimization, retention, deletion, incident and release controls; does not authorize collection. |
 
 ## Requirements
 
@@ -196,3 +199,16 @@ Do not treat this repository as production-ready until all of the following are 
 6. Enable static hosting only after the owner approves the public release.
 
 No paid services, paid subscriptions, external tracking scripts, or customer-data processors are added by these changes.
+
+
+## Illustrative export-readiness report
+
+[docs/illustrative-export-readiness-report.md](docs/illustrative-export-readiness-report.md) demonstrates a seven-dimension assessment, evidence-confidence labels, prioritized gaps and closure evidence using an explicitly hypothetical industrial component scenario. Its example scores and findings are not a real client result or certification statement.
+
+## Certification readiness and coordination
+
+[docs/illustrative-certification-readiness-pack.md](docs/illustrative-certification-readiness-pack.md) demonstrates how to inventory existing documents, route applicability questions to qualified independent parties, track third-party dependencies and define client acceptance. It does not name a standard or imply that NOMI GLOBAL tests, audits or issues certificates.
+
+## Lead-intake security and privacy controls
+
+[docs/lead-intake-security-and-privacy-checklist.md](docs/lead-intake-security-and-privacy-checklist.md) adds a pre-implementation control checklist for data minimization, request validation, administrator access, retention, deletion, incidents and release approval. It is not a privacy notice and does not authorize collection. The current inquiry form remains local-only.
