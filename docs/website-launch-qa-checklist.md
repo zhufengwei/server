@@ -77,8 +77,7 @@ Use dummy test data only; do not submit real personal or confidential informatio
 ## 6. SEO and technical release checks
 
 - [ ] Page title and description accurately describe the service and target audience.
-- [ ] Canonical URL is added only after the production domain is confirmed.
-- [ ] Sitemap and absolute Open Graph image URL use the confirmed production domain.
+- [ ] Canonical URLs, sitemap, absolute Open Graph image URL and reciprocal hreflang links are added only after the production domain is confirmed.
 - [ ] Favicon loads successfully.
 - [ ] robots.txt is checked against the intended public indexing policy.
 - [ ] JSON-LD parses and contains no invented address, phone, email, credentials or ratings.
