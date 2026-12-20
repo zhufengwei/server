@@ -34,7 +34,7 @@ for (const [before, after] of replacements) {
 
 const escapeAttribute = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const setAttribute = (tag, name, value) => {
-  const pattern = new RegExp("\\b" + name + "=[\\"'][^\\"']*[\\"']");
+  const pattern = new RegExp("\\b" + name + "=(\"[^\"]*\"|'[^']*')");
   if (!pattern.test(tag)) throw new Error("Missing " + name + " attribute while localizing Chinese page");
   return tag.replace(pattern, name + '="' + escapeAttribute(value) + '"');
 };
