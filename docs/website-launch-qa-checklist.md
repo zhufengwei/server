@@ -62,6 +62,7 @@ Use dummy test data only; do not submit real personal or confidential informatio
 - [ ] The page clearly states that submissions are not transmitted to NOMI GLOBAL or stored by the page.
 - [ ] The warning against entering trade secrets, unpublished drawings, credentials, financial details and customer personal data is visible in both languages.
 - [ ] No form data appears in URL query strings, browser console output, analytics or network requests initiated by the form.
+- [ ] With JavaScript disabled, the inquiry preparation control is inert, the `noscript` notice is visible in both routes, and test values are not submitted through a native GET/POST request.
 - [ ] If a real contact email is configured later, test the mailto draft on supported desktop and mobile clients; verify that no email is sent automatically.
 - [ ] Confirm hosting-provider logging and privacy terms separately; the page's local-only form behaviour does not describe the host's own request logs.
 
