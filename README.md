@@ -141,8 +141,8 @@ The inquiry form is **client-side only**. This repository contains no backend, n
 
 - Nothing typed into the form is transmitted, uploaded or stored by the page.
 - The page says this plainly, both next to the form and in the footer. The contact-section introduction also makes clear that no inquiry is delivered to NOMI GLOBAL until a monitored contact channel is configured; it does not promise a reply or a free review.
-- On submit the form validates the required fields (name, company, a valid email address, product sector, and a message of at least 20 characters), then composes a plain-text summary of the inquiry.
-- The visitor can copy the summary or download it as a UTF-8 text file. The file is generated in the browser and is not uploaded to the website.
+- On submit the form validates the required fields (company, product sector, and a message of at least 20 characters). Name and email are optional; an email address is validated only when supplied. Input lengths are bounded to keep the generated summary manageable.
+- The visitor can copy the summary or download it as a UTF-8 text file. The file is generated in the browser and is not uploaded to the website. The form warns visitors not to enter trade secrets, unpublished drawings, credentials, financial details or customer personal data; it is not a secure file-transfer channel.
 
 What happens next depends on `SITE_CONFIG.contactEmail`:
 
