@@ -596,6 +596,16 @@ if (!releaseGuardInquiryFormTag || releaseGuardInquiryFormHasAction || !releaseG
   fail("Inquiry form must remain local-only until an approved secure intake endpoint and privacy design exist");
 } else pass("Inquiry form remains local-only and does not post visitor data");
 
+const workflowConfig = readFileSync(".github/workflows/site-check.yml", "utf8");
+if (!workflowConfig.includes("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1") ||
+    !workflowConfig.includes("actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce") ||
+    !workflowConfig.includes("node-version: 24") ||
+    !workflowConfig.includes("package-manager-cache: false") ||
+    workflowConfig.includes("actions/checkout@v4") ||
+    workflowConfig.includes("actions/setup-node@v4")) {
+  fail("CI must pin Node 24-compatible official actions to verified immutable SHAs");
+} else pass("CI uses immutable Node 24-compatible official action pins");
+
 const localizedRouteHtml = readFileSync("zh.html", "utf8");
 const bilingualLaunchChecklist = readFileSync("docs/website-launch-qa-checklist.md", "utf8");
 if (!localizedRouteHtml.startsWith('<!DOCTYPE html>\n<html lang="zh-CN">') ||
