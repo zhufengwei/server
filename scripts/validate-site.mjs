@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import vm from "node:vm";
 
 const fail = (message) => {
@@ -10,6 +10,19 @@ const pass = (message) => console.log("PASS: " + message);
 for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
+const readme = readFileSync("README.md", "utf8");
+const fileTableStart = readme.indexOf("| File | Purpose |");
+const fileTableEnd = readme.indexOf("\\n## ", fileTableStart);
+const fileTable = fileTableStart >= 0
+  ? readme.slice(fileTableStart, fileTableEnd >= 0 ? fileTableEnd : undefined)
+  : "";
+const unindexedDocs = readdirSync("docs")
+  .filter((name) => name.endsWith(".md"))
+  .filter((name) => !fileTable.includes("`docs/" + name + "`"));
+if (!fileTable || unindexedDocs.length) {
+  fail("README file index is missing documentation entries: " + unindexedDocs.join(", "));
+} else pass("README file index lists all " + readdirSync("docs").filter((name) => name.endsWith(".md")).length + " documentation files");
+
 if (process.exitCode) process.exit(1);
 
 const html = readFileSync("index.html", "utf8");
