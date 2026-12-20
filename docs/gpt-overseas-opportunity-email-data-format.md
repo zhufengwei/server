@@ -9,6 +9,8 @@
 - `五类产品海外商机数据｜YYYY-MM-DD`
 - `NOMI Daily Leads YYYY-MM-DD`
 
+> 说明：`五类产品海外商机数据` 是沿用的邮件触发关键词（便于 n8n 识别）；主题里的“五类产品”不代表只能提取五类，实际允许的 `product_line` 以第 4 节的 7 项枚举为准。
+
 ## 2. 邮件正文
 
 正文先写简短的中文报告，然后附上一个合法的 JSON 代码块（以 ` ```json ` 开头）。JSON 必须只包含一个对象，结构如下：
@@ -31,7 +33,7 @@
       "source_url": "",
       "record_date": "",
       "confidence": 0.0,
-      "verification_status": "已核实 | 待核实 | 匿名线索",
+      "verification_status": "已核实 | 待核实",
       "outreach_eligible": false,
       "evidence": ""
     }
@@ -64,7 +66,7 @@
 5. 低可信度（`confidence < 0.6`）、匿名、无公司名、无联系方式或待核实的线索：
    - `record_type` 必须是 `procurement_signal`
    - `verification_status` 必须是 `待核实`
-6. `verification_status` 只能是：`已核实`、`待核实`、`匿名线索`。低可信度线索统一使用 `待核实`。
+6. `verification_status` 只能是：`已核实`、`待核实`。低可信度、匿名、无公司名或无联系方式的线索统一使用 `待核实`。
 7. `customer` 没有有效邮箱时，`outreach_eligible` 必须为 `false`。
 8. 只有 `record_type` 为 `customer`、邮箱有效、`confidence >= 0.7` 且 `verification_status` 为 `已核实` 时，`outreach_eligible` 才能为 `true`；其他情况一律为 `false`。
 9. `source_url` 和 `website` 必须是真实直达 URL，不要使用 Google 跳转链接；带跟踪参数时应去掉。
