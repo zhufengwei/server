@@ -63,7 +63,15 @@ output = output.replace(/<([a-z][\w:-]*)\b([^>]*\bdata-i18n-ph=["']([^"']+)["'][
     return "<" + tagName + setAttribute(attributes, "placeholder", translations[key]) + ">";
   });
 
-if (output.includes('id="langToggle"') || output.includes('langBtn.addEventListener("click"')) {
+const languageRuntimeStart = output.indexOf("  var ZH = {");
+const mobileNavigationStart = output.indexOf("  /* ---------------- Mobile navigation ---------------- */", languageRuntimeStart);
+if (languageRuntimeStart < 0 || mobileNavigationStart < 0) {
+  throw new Error("Could not isolate the client-side language runtime for the Chinese route");
+}
+output = output.slice(0, languageRuntimeStart) + '  var lang = "zh";\n\n' + output.slice(mobileNavigationStart);
+output = output.replace(/\sdata-i18n(?:-aria|-ph)?=["'][^"']*["']/g, "");
+
+if (output.includes('id="langToggle"') || output.includes("var ZH =") || output.includes("function applyLang") || output.includes("data-i18n=")) {
   throw new Error("Chinese route must use the explicit English route link, not an inert language toggle");
 }
 if (process.argv.includes("--write")) {
