@@ -608,7 +608,7 @@ if (!localizedRouteHtml.startsWith('<!DOCTYPE html>\n<html lang="zh-CN">') ||
 
 if (!bilingualLaunchChecklist.includes('lang="zh-CN"') ||
     !bilingualLaunchChecklist.includes("Chinese search/social descriptions") ||
-    !bilingualLaunchChecklist.includes("reciprocal hreflang links")) {
+    !bilingualLaunchChecklist.includes("reciprocal hreflang links") || bilingualLaunchChecklist.includes("reciprocal hreflang links are added")) {
   fail("Launch QA checklist must test both language routes and domain-dependent hreflang setup");
 } else pass("Launch QA checklist covers both language routes and domain-dependent SEO links");
 
