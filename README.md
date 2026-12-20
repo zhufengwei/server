@@ -1,6 +1,6 @@
 # NOMI GLOBAL — static landing website
 
-A single-file, bilingual (English default with a Chinese toggle) static landing page for **NOMI GLOBAL**, a China manufacturing export-growth services company.
+A static bilingual website for **NOMI GLOBAL**, with an English homepage (`index.html`) and a separately addressable Chinese homepage (`zh.html`). The Chinese page is generated from the English source to keep shared layout and content synchronized.
 
 > This repository hosts a marketing/landing website only. NOMI GLOBAL is an export-growth **services** provider (market research, buyer and channel mapping, certification readiness, export-ready websites/SEO, export readiness assessment). This is **not** a supplier database product.
 
