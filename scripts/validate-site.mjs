@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 const readme = readFileSync("README.md", "utf8");
@@ -331,7 +331,26 @@ if (!html.includes('id="formStatus" role="status" aria-live="polite"') ||
   fail("Live feedback, mobile navigation or generated inquiry-summary accessibility labels are missing");
 } else pass("Live feedback, mobile navigation and generated summary have accessible names");
 
-const discoveryGuide = readFileSync("docs/client-discovery-and-proposal-worksheet.md", "utf8");
+const kickoffPack = readFileSync("docs/project-kickoff-and-handover-pack.md", "utf8");
+const kickoffRequirements = [
+  "Scope baseline", "Roles and decision rights", "Client material collection register",
+  "Communication and review cadence", "Milestone and deliverable tracker",
+  "Decision, issue and change log", "Data access and authorization register",
+  "Final handover and acceptance", "Closeout checklist"
+];
+if (!kickoffRequirements.every((term) => kickoffPack.includes(term))) {
+  fail("Project kickoff pack must cover roles, inputs, cadence, milestones, changes, access and closeout");
+} else pass("Bilingual kickoff pack covers project control, material intake, authorization and handover");
+
+const kickoffHomepage = html.slice(html.indexOf('id="engagements"'), html.indexOf('id="deliverables"'));
+if (!kickoffHomepage.includes("docs/project-kickoff-and-handover-pack.md") ||
+    !kickoffHomepage.includes("docs/client-proposal-template.md") ||
+    !kickoffHomepage.includes('data-i18n="eng.docs.title"') ||
+    !kickoffHomepage.includes('"eng.docs.kickoff"')) {
+  fail("Homepage engagement section must link the client proposal and kickoff pack in both languages");
+} else pass("Homepage links the client proposal and kickoff pack in both languages");
+
+
 const requiredDiscoverySections = [
   "20–30 分钟需求访谈流程",
   "四类服务的关键追问",
