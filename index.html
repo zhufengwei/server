@@ -8,6 +8,37 @@
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0a1f33">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "NOMI GLOBAL",
+  "description": "Export growth services for China-based manufacturers, including overseas market research, buyer and distributor research, certification readiness coordination, export website development, SEO, AI search visibility and export readiness assessments.",
+  "knowsAbout": [
+    "Overseas industrial market research",
+    "International B2B buyer research",
+    "Industrial distributors and channel development",
+    "Certification readiness and compliance documentation",
+    "Export website development",
+    "Search engine optimization",
+    "AI search visibility",
+    "China manufacturing and OEM/ODM"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "NOMI GLOBAL Export Growth Services",
+    "itemListElement": [
+      {"@type":"OfferCatalog","name":"Overseas market research and opportunity intelligence"},
+      {"@type":"OfferCatalog","name":"International buyer, distributor and channel research"},
+      {"@type":"OfferCatalog","name":"Certification readiness and application coordination"},
+      {"@type":"OfferCatalog","name":"Export website development, SEO and AI search visibility"},
+      {"@type":"OfferCatalog","name":"Export readiness assessment"}
+    ]
+  }
+}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NOMI GLOBAL">
 <meta property="og:title" content="NOMI GLOBAL | Export Growth Services for China Manufacturers">
@@ -837,7 +868,7 @@
   }
 
   function escapeHtml(s){
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
   }
 
   resetBtn.addEventListener("click", function(){
