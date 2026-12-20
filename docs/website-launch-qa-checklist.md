@@ -29,7 +29,10 @@
 
 ## 3. Language and accessibility
 
-- [ ] English is the initial language and the document language is correct.
+- [ ] English route (`index.html`) loads with `lang="en"`, English title and English search/social descriptions.
+- [ ] Chinese route (`zh.html`) loads directly with `lang="zh-CN"`, Chinese title and Chinese search/social descriptions.
+- [ ] Both routes link to the other language route and the in-page language toggle still works.
+- [ ] Chinese page is regenerated from `index.html`; CI synchronization check passes.
 - [ ] Chinese toggle translates all visible page content, form labels, placeholders, status messages and privacy warnings.
 - [ ] Switching languages repeatedly does not duplicate or corrupt content.
 - [ ] Keyboard-only user can reach and operate navigation, language toggle, FAQ disclosures, form fields and buttons.
