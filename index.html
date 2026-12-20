@@ -151,6 +151,13 @@
   .notice p:last-child,.notice ul:last-child{margin-bottom:0}
   .two-col{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
 
+  /* FAQ */
+  .faq-list{display:grid;gap:12px;max-width:920px}
+  .faq-list details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+  .faq-list summary{color:var(--navy);font-weight:700;cursor:pointer;line-height:1.45}
+  .faq-list summary:focus-visible{outline-offset:5px}
+  .faq-list details p{margin:14px 0 0;color:var(--ink-soft);max-width:82ch}
+
   /* Form */
   .form-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,34px);box-shadow:var(--shadow)}
   .field{margin-bottom:18px}
@@ -211,6 +218,7 @@
         <li><a href="#process" data-i18n="nav.process">How we work</a></li>
         <li><a href="#deliverables" data-i18n="nav.deliverables">Deliverables</a></li>
         <li><a href="#certification" data-i18n="nav.certification">Certification</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </nav>
@@ -424,6 +432,42 @@
   </div>
 </section>
 
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker" data-i18n="faq.kicker">Common questions</p>
+      <h2 data-i18n="faq.title">Straight answers before we start</h2>
+      <p data-i18n="faq.lead">A practical overview of who we support, what the work includes and where our responsibilities stop.</p>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary data-i18n="faq.q1">Which companies does NOMI GLOBAL work with?</summary>
+        <p data-i18n="faq.a1">We work with China-based manufacturers, factories, OEM/ODM suppliers and export teams serving industrial and B2B markets. Typical areas include electrical and power components, solar and energy-storage parts, heat-pump and HVAC components, hardware, machining and industrial equipment.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">What does overseas buyer research include?</summary>
+        <p data-i18n="faq.a2">Research is built around the product and target market. Depending on scope, it can include buyer and distributor identification, business-fit notes, public company evidence, source links, publicly listed business contact routes and a prioritized outreach list. We distinguish verified facts from items that still need confirmation.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Can NOMI GLOBAL guarantee overseas orders or sales?</summary>
+        <p data-i18n="faq.a3">No. We provide research, preparation and execution support. Purchasing decisions, buyer responses, market conditions and sales outcomes are outside our control, so we do not promise orders, revenue or conversion rates.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">Can NOMI GLOBAL issue certificates or perform product testing?</summary>
+        <p data-i18n="faq.a4">No. We help assess readiness, organize documents and coordinate applications. Testing, audits and certification decisions are made by independent qualified laboratories and certification bodies. We do not represent ourselves as a certification authority and cannot guarantee approval.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">What should we prepare before the first discussion?</summary>
+        <p data-i18n="faq.a5">A product overview, specifications, target countries, current export experience and any existing test reports or certificates are useful. You can start with non-confidential information; we will identify what else is needed after understanding the project.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">How are project scope and fees determined?</summary>
+        <p data-i18n="faq.a6">We first clarify the product, target market, required deliverables, research depth and timeline. We then confirm the scope, responsibilities, schedule and fee before work begins. We do not quote a guaranteed outcome or hide third-party testing and certification costs inside our service fee.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="section-alt" id="contact">
   <div class="wrap">
     <div class="section-head">
@@ -520,6 +564,7 @@
           <li><a href="#process" data-i18n="nav.process">How we work</a></li>
           <li><a href="#deliverables" data-i18n="nav.deliverables">Deliverables</a></li>
           <li><a href="#certification" data-i18n="nav.certification">Certification</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
         </ul>
       </div>
       <div>
@@ -556,6 +601,22 @@
     "nav.deliverables":"交付成果",
     "nav.certification":"认证说明",
     "nav.contact":"联系我们",
+    "nav.faq":"常见问题",
+    "faq.kicker":"常见问题",
+    "faq.title":"合作前，先了解这些问题",
+    "faq.lead":"简要说明我们服务的客户、具体工作内容，以及我们的责任边界。",
+    "faq.q1":"NOMI GLOBAL 主要服务哪些企业？",
+    "faq.a1":"我们服务中国制造商、工厂、OEM/ODM 供应商和面向工业及 B2B 市场的外贸团队。常见领域包括电力及电气配件、光伏与储能配件、热泵及 HVAC 配件、五金、机械加工和工业设备。",
+    "faq.q2":"海外采购商调研具体包含什么？",
+    "faq.a2":"研究从产品和目标市场出发。根据项目范围，可包括采购商和经销商识别、业务匹配说明、公开企业证据、来源链接、公开的商务联系渠道，以及按优先级整理的开发名单。我们会区分已核实事实与仍需确认的信息。",
+    "faq.q3":"NOMI GLOBAL 能保证获得海外订单或销售额吗？",
+    "faq.a3":"不能。我们提供研究、准备和执行支持。采购决策、客户回复、市场变化和销售结果不由我们控制，因此不承诺订单、收入或转化率。",
+    "faq.q4":"NOMI GLOBAL 能发证或进行产品检测吗？",
+    "faq.a4":"不能。我们协助评估准备情况、整理文件和协调申请。检测、审核和认证决定由独立的合格实验室及认证机构作出。我们不冒充认证机构，也不保证审批通过。",
+    "faq.q5":"第一次沟通前需要准备什么？",
+    "faq.a5":"准备产品介绍、规格参数、目标国家、现有出口经验，以及已有的检测报告或证书会很有帮助。可以先提供非保密信息，我们了解项目后再明确其他所需材料。",
+    "faq.q6":"项目范围和费用如何确定？",
+    "faq.a6":"我们先确认产品、目标市场、交付成果、研究深度和时间要求，再确定工作范围、双方职责、时间安排和费用，确认后才开始工作。我们不承诺结果，也不会把第三方检测和认证费用隐含在服务费中。",
     "hero.eyebrow":"面向制造企业的出口增长服务",
     "hero.title":"帮助中国制造商赢得海外订单。",
     "hero.lead":"NOMI GLOBAL 是一家服务机构，而不是供应商数据库。我们与工厂和外贸团队协作：研究海外市场、梳理真实买家与渠道、准备认证与合规文件，并建设能够被搜索引擎和 AI 助手找到的出口型网站。",
