@@ -24,7 +24,7 @@ A proposal should show a base scope, optional add-ons, exclusions, assumptions, 
 | Market opportunity research | Agreed market shortlist, demand / application context, competitor and channel structure, entry questions | Countries, product families, source categories, report depth | Trade-data deep dive, tender / project signals, trade-show calendar | Guaranteed market size, customs ruling, investment recommendation |
 | Buyer and distributor research | Defined ICP, buyer mapping, prospect register, source evidence, qualification and next-step notes | Countries, buyer categories, number of prospects, evidence depth, update cycle | Additional prospect batch, named-account deep dive, approved outreach copy | Guaranteed purchasing intent, private contact scraping, sending campaigns without approval |
 | Certification readiness coordination | Product-market requirement questions, document inventory, gap list and coordination plan | Standards / schemes, models, destinations, providers, application work packages | Independent lab / body coordination, translation, document formatting | Testing, audit, certificate issuance, guaranteed approval, third-party fees |
-| Export website / SEO | Agreed page count, bilingual content scope, technical SEO basics and handover | Pages, languages, product models, content items, integrations | Product catalogue expansion, analytics after privacy approval, ongoing content | Domain/hosting charges unless listed, paid ads, ranking guarantees, unapproved data processors |
+| Export website / SEO / AI discoverability | Agreed page count, bilingual content scope, technical SEO basics and handover; optional, explicitly scoped search-intent and AI-answer visibility review with action backlog | Pages, languages, product models, content items, integrations, markets, query themes/sample count, platforms, observation dates and URLs | Product catalogue expansion, analytics after privacy approval, AI-answer observations, query/content plan, ongoing monitoring or content production when not in base scope | Domain/hosting charges unless listed, paid ads, ranking/citation guarantees, unapproved data processors |
 | Ongoing export support | Monthly agreed research, content or project-management capacity | Hours, research batches, review meetings, deliverables per cycle | Additional markets, product lines, campaign support | Unlimited requests, unbounded revisions, guaranteed leads or sales |
 
 ## 3. Complexity drivers
@@ -109,11 +109,14 @@ Do not quote a fixed fee until the scope units and assumptions are written down.
 - [ ] Independent provider questions and next steps documented.
 - [ ] Third-party fees and decisions clearly excluded unless separately contracted.
 
-### D. Website / SEO handover
+### D. Website / SEO / AI discoverability handover
 - [ ] Agreed pages and languages delivered.
 - [ ] Client-approved factual content and assets used.
 - [ ] Responsive layout, navigation, language toggle and links tested.
 - [ ] Metadata and structured data do not invent identity or credentials.
+- [ ] If selected: query map identifies agreed markets, languages, buyer intent, sample count and target URLs.
+- [ ] If selected: search / AI observations record platform, date, locale, exact query, citation status and limitations.
+- [ ] If selected: prioritized content/technical backlog records evidence, owner, dependency and closure criteria.
 - [ ] Forms and data handling match the approved privacy design.
 - [ ] Hosting, domain, accounts and deployment ownership documented.
 - [ ] Final source and access handover completed as agreed.
