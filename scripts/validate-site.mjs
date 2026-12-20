@@ -36,6 +36,30 @@ if (!changeAcceptanceRequirements.every((term) => changeAcceptance.toLowerCase()
   fail("Change and acceptance forms must require written change approval, objective review and explicit non-deemed-acceptance safeguards");
 } else pass("Bilingual change and acceptance forms include approval, impact, evidence and acceptance safeguards");
 
+
+const searchAiMethod = readFileSync("docs/search-and-ai-visibility-methodology.md", "utf8");
+const searchAiReport = readFileSync("docs/search-and-ai-visibility-report-template.md", "utf8");
+if (!searchAiMethod.includes("Technical discoverability") ||
+    !searchAiMethod.includes("Search and AI answer observation") ||
+    !searchAiMethod.includes("does not guarantee indexing") ||
+    !searchAiMethod.includes("Do not invent") ||
+    !searchAiReport.includes("Project and review scope") ||
+    !searchAiReport.includes("Query observation log") ||
+    !searchAiReport.includes("Prioritized action plan")) {
+  fail("Search / AI visibility method and report must preserve technical, evidence, dated observation and action-plan controls");
+} else pass("Search / AI visibility method and report provide evidence-led and repeatable review controls");
+
+if (!engagementCatalog.includes("dated search-intent / query map") ||
+    !engagementCatalog.includes("dated observation log") ||
+    !scopeMatrix.includes("query themes/sample count") ||
+    !scopeMatrix.includes("AI observations record platform") ||
+    !proposalTemplate.includes("SEO and AI discoverability review") ||
+    !deliverySop.includes("freeze the markets, languages, query sample") ||
+    !html.includes("scoped SEO / AI discoverability baseline and query map when selected") ||
+    !html.includes("搜索排名、流量和 AI 引用均不作保证")) {
+  fail("SEO / AI visibility scope must align across homepage, catalogue, matrix, proposal and delivery SOP");
+} else pass("SEO / AI visibility scope is aligned across homepage and delivery documents");
+
 if (process.exitCode) process.exit(1);
 
 const html = readFileSync("index.html", "utf8");
