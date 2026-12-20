@@ -88,12 +88,26 @@ Design tokens (deep navy, warm off-white, lime accent, radii, shadows, max width
 }
 ```
 
+## Export readiness assessment
+
+The homepage now explains the export-readiness review as seven practical dimensions:
+
+1. Product and factory evidence.
+2. Target-market fit.
+3. Standards and compliance preparation.
+4. Product information and sales materials.
+5. Website and digital visibility.
+6. Buyer and channel access.
+7. Commercial and delivery readiness.
+
+Typical outputs may include an evidence checklist, a prioritized gap register, unresolved market questions and a sequenced action plan. The exact deliverables must be agreed for each project. This is a business-readiness review, not a formal audit, laboratory test, certification decision or guarantee of market access.
+
 ## The inquiry form and its limitation
 
 The inquiry form is **client-side only**. This repository contains no backend, no form handler and no third-party form service, so:
 
 - Nothing typed into the form is transmitted, uploaded or stored by the page.
-- The page says this plainly, both next to the form and in the footer.
+- The page says this plainly, both next to the form and in the footer. The contact-section introduction also makes clear that no inquiry is delivered to NOMI GLOBAL until a monitored contact channel is configured; it does not promise a reply or a free review.
 - On submit the form validates the required fields (name, company, a valid email address, product sector, and a message of at least 20 characters), then composes a plain-text summary of the inquiry.
 
 What happens next depends on `SITE_CONFIG.contactEmail`:
