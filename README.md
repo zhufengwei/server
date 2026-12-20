@@ -106,7 +106,7 @@ Typical outputs may include an evidence checklist, a prioritized gap register, u
 
 ## Export readiness assessment playbook
 
-The internal operating procedure, client intake checklist, evidence-confidence system, seven-dimension scoring rubric, priority gap register, report structure, sector prompts and client disclaimer are documented in [docs/export-readiness-assessment-playbook.md](docs/export-readiness-assessment-playbook.md). It is a working methodology, not a certification or formal audit.
+The internal operating procedure, client intake checklist, evidence-confidence system, seven-dimension scoring rubric, priority gap register, report structure, sector prompts and client disclaimer are documented in [docs/export-readiness-assessment-playbook.md](docs/export-readiness-assessment-playbook.md). It is a working methodology, not a certification or formal audit. A reusable client-facing report structure is available in [docs/export-readiness-report-template.md](docs/export-readiness-report-template.md).
 
 ## Private lead-intake plan
 
