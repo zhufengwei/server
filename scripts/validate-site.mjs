@@ -190,6 +190,16 @@ if (!launchChecklist.includes("Desktop and mobile") ||
 } else pass("Website launch QA checklist covers responsive, language, privacy and release gates");
 
 
+const sampleBuyerReport = readFileSync("docs/illustrative-buyer-research-deliverable.md", "utf8");
+if (!sampleBuyerReport.includes("Illustrative example only") ||
+    !sampleBuyerReport.includes("Q1 — strong fit") ||
+    !sampleBuyerReport.includes("confirmed demand, budget") ||
+    !sampleBuyerReport.includes("Source ID") ||
+    !sampleBuyerReport.includes("Client review and acceptance") ||
+    !sampleBuyerReport.includes("Do not guess email addresses")) {
+  fail("Illustrative buyer-research deliverable is missing hypothetical labeling, evidence, qualification or privacy safeguards");
+} else pass("Illustrative buyer-research deliverable is clearly hypothetical and includes evidence, qualification and privacy safeguards");
+
 const buyerSectionStart = html.indexOf('id="buyer-mapping"');
 const buyerSectionEnd = html.indexOf("</section>", buyerSectionStart);
 const buyerSection = buyerSectionStart >= 0 && buyerSectionEnd > buyerSectionStart
