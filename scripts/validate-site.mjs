@@ -162,6 +162,28 @@ if (!html.includes('"form.email.label":"您的邮箱（选填；如需回复请�
   fail("Inquiry email field must explain that a reply requires a contact email");
 } else pass("Inquiry email field explains the optional follow-up contact purpose");
 
+const mailtoEncoderMatch = html.match(/function encodeMailtoAddress\(address\)\s*\{[\s\S]*?\n  \}/);
+if (!mailtoEncoderMatch || !html.includes('"mailto:" + encodeMailtoAddress(email)')) {
+  fail("Mailto recipient construction must preserve the address separator and encode only address components");
+} else {
+  try {
+    const encodeMailtoAddress = vm.runInNewContext("(" + mailtoEncoderMatch[0] + ")");
+    const cases = [
+      ["sales@example.com", "sales@example.com"],
+      ["sales+export@example.com", "sales%2Bexport@example.com"],
+      ["team.name@sub.example.co.uk", "team.name@sub.example.co.uk"]
+    ];
+    const valid = cases.every(([input, expected]) => {
+      const result = encodeMailtoAddress(input);
+      return result === expected && (result.match(/@/g) || []).length === 1 && !result.includes("%40");
+    });
+    if (valid) pass("Mailto recipient encoding preserves @ and safely encodes plus-addressing");
+    else fail("Mailto recipient encoding failed a standard or plus-address test");
+  } catch (error) {
+    fail("Mailto recipient encoding test could not run: " + error.message);
+  }
+}
+
 const serviceSummarySection = html.slice(html.indexOf("function collect()"), html.indexOf("function buildText"));
 if (!serviceSummarySection.includes('boxes[i].parentNode.querySelector("span")') ||
     serviceSummarySection.includes("services.push(boxes[i].value)")) {
