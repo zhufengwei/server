@@ -226,10 +226,11 @@ if (!readinessSample.includes("Hypothetical training example only") ||
 } else pass("Illustrative readiness report is labeled hypothetical and includes evidence, gaps and limitations");
 
 const certificationSample = readFileSync("docs/illustrative-certification-readiness-pack.md", "utf8");
+const certificationSampleLower = certificationSample.toLowerCase();
 if (!certificationSample.includes("Hypothetical process example only") ||
     !certificationSample.includes("Requirement-confirmation matrix") ||
-    !certificationSample.includes("independent qualified laboratory") ||
-    !certificationSample.includes("does not perform tests")) {
+    !certificationSampleLower.includes("independent qualified laboratory") ||
+    !certificationSampleLower.includes("does not perform tests")) {
   fail("Certification readiness sample is missing independent-provider boundaries or scope controls");
 } else pass("Certification readiness sample separates coordination from independent testing and certification");
 
