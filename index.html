@@ -1125,7 +1125,10 @@
     var data = new FormData(form);
     var services = [];
     var boxes = form.querySelectorAll('input[name="services"]:checked');
-    for (var i = 0; i < boxes.length; i++){ services.push(boxes[i].value); }
+    for (var i = 0; i < boxes.length; i++){
+      var serviceLabel = boxes[i].parentNode.querySelector("span");
+      if (serviceLabel){ services.push(serviceLabel.textContent.trim()); }
+    }
     return {
       name: data.get("name") ? String(data.get("name")).trim() : "",
       company: data.get("company") ? String(data.get("company")).trim() : "",
