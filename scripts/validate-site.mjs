@@ -114,12 +114,6 @@ if (!serviceSummarySection.includes('boxes[i].parentNode.querySelector("span")')
   fail("Inquiry summary must use the visitor-visible translated service labels, not internal option values");
 } else pass("Inquiry summary uses the selected service labels shown in the active language");
 
-const serviceCheckboxes = [...formMarkup.matchAll(/name="services" value="([^"]+)"/g)].map((match) => match[1]);
-if (serviceCheckboxes.length !== 6 ||
-    !["market-research", "buyer-research", "certification", "web-seo", "readiness", "unsure"].every((value) => serviceCheckboxes.includes(value))) {
-  fail("Inquiry form must preserve the six documented service-interest choices");
-} else pass("Inquiry form preserves all six service-interest choices");
-
 if (!html.includes("Nothing is sent to NOMI GLOBAL or stored by this page.") ||
     !html.includes("Nothing you type is uploaded or stored by this page.")) {
   fail("Inquiry form delivery limitation must remain explicit");
@@ -202,6 +196,11 @@ if (!claims.every((claim) => html.includes(claim)) ||
 
 
 const formMarkup = html.slice(html.indexOf('id="inquiryForm"'), html.indexOf("</form>", html.indexOf('id="inquiryForm"')));
+const serviceCheckboxes = [...formMarkup.matchAll(/name="services" value="([^"]+)"/g)].map((match) => match[1]);
+if (serviceCheckboxes.length !== 6 ||
+    !["market-research", "buyer-research", "certification", "web-seo", "readiness", "unsure"].every((value) => serviceCheckboxes.includes(value))) {
+  fail("Inquiry form must preserve the six documented service-interest choices");
+} else pass("Inquiry form preserves all six service-interest choices");
 const hasRequired = (id) => new RegExp('id="' + id + '"[^>]*required').test(formMarkup);
 if (hasRequired("name") ||
     hasRequired("email") ||
