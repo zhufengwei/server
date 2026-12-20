@@ -13,6 +13,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 - [Editing contact details](#editing-contact-details)
 - [The inquiry form and its limitation](#the-inquiry-form-and-its-limitation)
 - [Private lead-intake plan](#private-lead-intake-plan)
+- [Overseas market and buyer research](#overseas-market-and-buyer-research)
 - [Export readiness assessment playbook](#export-readiness-assessment-playbook)
 - [Content and compliance notes](#content-and-compliance-notes)
 - [Browser support](#browser-support)
@@ -107,6 +108,10 @@ Typical outputs may include an evidence checklist, a prioritized gap register, u
 ## Export readiness assessment playbook
 
 The internal operating procedure, client intake checklist, evidence-confidence system, seven-dimension scoring rubric, priority gap register, report structure, sector prompts and client disclaimer are documented in [docs/export-readiness-assessment-playbook.md](docs/export-readiness-assessment-playbook.md). It is a working methodology, not a certification or formal audit. A reusable client-facing report structure is available in [docs/export-readiness-report-template.md](docs/export-readiness-report-template.md).
+
+## Overseas market and buyer research
+
+The internal research procedure defines product-to-buyer mapping, source hierarchy, Q1/Q2/Q3 qualification, freshness and public-contact rules, sector-specific checks and quality gates in [docs/market-and-buyer-research-playbook.md](docs/market-and-buyer-research-playbook.md). A reusable client report structure is available in [docs/market-buyer-research-report-template.md](docs/market-buyer-research-report-template.md). Research qualification is not confirmation of purchasing intent.
 
 ## Private lead-intake plan
 

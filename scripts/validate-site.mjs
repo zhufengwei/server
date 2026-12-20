@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -62,6 +62,22 @@ for (const [index, match] of scripts.entries()) {
     }
   }
 }
+
+const researchPlaybook = readFileSync("docs/market-and-buyer-research-playbook.md", "utf8");
+if (!researchPlaybook.includes("Q1 — Strong fit") ||
+    !researchPlaybook.includes("Q3 — Possible fit") ||
+    !researchPlaybook.includes("publicly displayed business contact channels") ||
+    !researchPlaybook.includes("does not guarantee replies")) {
+  fail("Market and buyer research playbook is missing qualification or contact safeguards");
+} else pass("Market and buyer research playbook includes qualification, public-contact and outcome safeguards");
+
+const buyerTemplate = readFileSync("docs/market-buyer-research-report-template.md", "utf8");
+if (!buyerTemplate.includes("Prospect register") ||
+    !buyerTemplate.includes("Source log") ||
+    !buyerTemplate.includes("Exclusions and duplicates") ||
+    !buyerTemplate.includes("Recommended outreach sequence")) {
+  fail("Buyer research report template is missing core deliverable sections");
+} else pass("Buyer research report template contains prospect, source, exclusion and next-step sections");
 
 if (/<script\b[^>]*\bsrc=/i.test(html)) fail("Unexpected external JavaScript dependency");
 else pass("No external JavaScript dependency");
