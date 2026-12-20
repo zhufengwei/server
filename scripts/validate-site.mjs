@@ -217,5 +217,29 @@ if (!buyerSection || !buyerTerms.every((term) => buyerSection.includes('data-i18
   fail("Industry-specific buyer mapping must cover all six sectors, buyer roles, fit evidence and intent boundary");
 } else pass("Industry-specific buyer mapping covers six industrial groups and avoids implying confirmed buyer intent");
 
+const readinessSample = readFileSync("docs/illustrative-export-readiness-report.md", "utf8");
+if (!readinessSample.includes("Hypothetical training example only") ||
+    !readinessSample.includes("Seven-dimension snapshot") ||
+    !readinessSample.includes("Evidence register") ||
+    !readinessSample.includes("not a formal audit")) {
+  fail("Illustrative readiness report is missing hypothetical labeling, evidence or scope safeguards");
+} else pass("Illustrative readiness report is labeled hypothetical and includes evidence, gaps and limitations");
+
+const certificationSample = readFileSync("docs/illustrative-certification-readiness-pack.md", "utf8");
+if (!certificationSample.includes("Hypothetical process example only") ||
+    !certificationSample.includes("Requirement-confirmation matrix") ||
+    !certificationSample.includes("independent qualified laboratory") ||
+    !certificationSample.includes("does not perform tests")) {
+  fail("Certification readiness sample is missing independent-provider boundaries or scope controls");
+} else pass("Certification readiness sample separates coordination from independent testing and certification");
+
+const leadPrivacy = readFileSync("docs/lead-intake-security-and-privacy-checklist.md", "utf8");
+if (!leadPrivacy.includes("current website form remains local-only") ||
+    !leadPrivacy.includes("Retention") ||
+    !leadPrivacy.includes("Incident response minimum") ||
+    !leadPrivacy.includes("Owner explicitly approves collection and deployment")) {
+  fail("Lead-intake privacy checklist is missing current-state, retention, incident or owner-approval controls");
+} else pass("Lead-intake checklist preserves local-only state and requires privacy, incident and owner gates");
+
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
