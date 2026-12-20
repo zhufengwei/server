@@ -543,7 +543,7 @@
     <div class="section-head">
       <p class="kicker" data-i18n="form.kicker">Contact and consultation</p>
       <h2 data-i18n="form.title">Tell us about your product and target market</h2>
-      <p data-i18n="form.lead">Use this form to prepare a structured inquiry summary. This static page does not send or store your details. Until a monitored contact channel is published, copy the summary for your own records; no inquiry is delivered to NOMI GLOBAL through this page.</p>
+      <p data-i18n="form.lead">This form prepares a summary in your browser only. Nothing is sent to NOMI GLOBAL or stored by this page. You can copy or download the summary for your own records.</p>
     </div>
     <div class="form-card">
       <form id="inquiryForm" novalidate>
@@ -611,7 +611,7 @@
           <button class="btn btn-ghost" type="button" id="resetBtn" style="color:var(--navy);border-color:var(--line)" data-i18n="form.reset">Clear form</button>
         </div>
         <div class="form-status" id="formStatus" role="status" aria-live="polite" tabindex="-1"></div>
-        <p class="fineprint" data-i18n="form.privacy">This is a static website with no server side form handler. Nothing you type here is uploaded or stored anywhere by this page.</p>
+        <p class="fineprint" data-i18n="form.privacy">This is a static website with no server-side form handler. Nothing you type is uploaded or stored by this page. After validation, you can copy or download the inquiry summary yourself.</p>
       </form>
     </div>
   </div>
@@ -752,9 +752,9 @@
     "svc.5.title":"出口就绪评估",
     "svc.5.body":"对您当下出口准备的坦诚评估，并按优先级给出改进顺序。",
     "svc.5.a":"产品、能力与文件审阅",
-    "svc.5.b":"各准备维度的评分评估",
-    "svc.5.c":"标注工作量与影响的差距清单",
-    "svc.5.d":"90 天分阶段改进路线图",
+    "svc.5.b":"按统一标准梳理七个准备维度，并标注证据充分程度",
+    "svc.5.c":"按业务影响、紧迫度与实施难度排序的差距清单",
+    "svc.5.d":"经双方确认范围后的分阶段改进路线图",
     "svc.how.title":"项目如何界定范围",
     "svc.how.body":"我们先进行需求沟通，确认可交付成果与信息来源，再以书面形式确认范围、时间与价格。工作按里程碑推进，您可以在下一阶段开始前审阅成果。项目中产生的所有文件与数据均归您所有。",
     "sec.kicker":"目标行业",
@@ -810,7 +810,7 @@
     "cert.note":"所有测试、审核与证书签发均由独立合格的认证机构与实验室完成。NOMI GLOBAL 仅提供就绪评估、文件准备、申请协调与项目管理服务。",
     "form.kicker":"联系与咨询",
     "form.title":"告诉我们您的产品与目标市场",
-    "form.lead":"此表单仅在您的浏览器中整理咨询摘要，不会向 NOMI GLOBAL 发送或保存资料。当前尚未配置正式收件渠道，请生成后复制摘要自行保存；通过此页面无法将咨询发送给 NOMI GLOBAL。",
+    "form.lead":"此表单仅在您的浏览器中生成咨询摘要，不会向 NOMI GLOBAL 发送资料，也不会由本页面保存。您可以复制或下载摘要，自行保存或通过其他渠道发送。",
     "form.name.label":"您的姓名 *",
     "form.company.label":"公司名称 *",
     "form.email.label":"您的邮箱 *",
@@ -837,7 +837,7 @@
     "form.message.ph":"例如：我们生产用于 LED 驱动器的铝散热型材，目前没有出口经验，希望开拓德国和波兰市场。",
     "form.submit":"生成我的咨询内容",
     "form.reset":"清空表单",
-    "form.privacy":"这是一个静态网站，没有服务端表单处理程序。您在此输入的内容不会被本页面上传或存储。",
+    "form.privacy":"这是一个静态网站，没有服务端表单处理程序。您输入的内容不会被本页面上传或保存；通过校验后，您可以自行复制或下载咨询摘要。",
     "footer.about":"面向中国制造商的出口增长服务：市场研究、买家与渠道梳理、认证准备、出口型线上形象与就绪评估。我们是服务机构，不是供应商数据库。",
     "footer.nav":"本页导航",
     "footer.contact":"联系方式",
@@ -990,17 +990,19 @@
       showStatus("ok",
         "<p>" + t("Your inquiry is valid. Opening your email client with a prefilled draft to " + escapeHtml(email) + ". If nothing opens, use the copy button below and send it yourself.", "您的咨询信息已通过校验。正在打开您的邮件客户端，并向 " + escapeHtml(email) + " 生成预填草稿。若没有打开，请使用下方复制按钮自行发送。") + "</p>" +
         "<textarea class=\"copy-box\" id=\"copyBox\" readonly>" + escapeHtml(text) + "</textarea>" +
-        "<p><button class=\"btn btn-dark\" type=\"button\" id=\"copyBtn\">" + t("Copy inquiry text", "复制咨询内容") + "</button> <span id=\"copyNote\" role=\"status\"></span></p>");
+        "<p class=\"form-actions\"><button class=\"btn btn-dark\" type=\"button\" id=\"copyBtn\">" + t("Copy inquiry text", "复制咨询内容") + "</button> <button class=\"btn btn-ghost\" type=\"button\" id=\"downloadBtn\">" + t("Download inquiry (.txt)", "下载咨询摘要（.txt）") + "</button> <span id=\"copyNote\" role=\"status\"></span></p>");
       window.location.href = href;
     } else {
       showStatus("info",
-        "<p>" + t("Thank you. This is a static website with no backend, so nothing has been sent and nothing has been stored. No contact email address has been configured for this site yet, so we cannot open an email draft for you. Please copy the text below and send it through your own email or messaging tool.", "谢谢。本网站为静态网站，没有后端服务，因此没有发送或存储任何信息。本站尚未配置联系邮箱，所以无法为您生成邮件草稿。请复制下面的内容，通过您自己的邮箱或即时通讯工具发送。") + "</p>" +
+        "<p>" + t("Thank you. This is a static website with no backend, so nothing has been sent and nothing has been stored. No contact email address has been configured for this site yet, so we cannot open an email draft for you. Please copy or download the text below, then send it through your own email or messaging tool.", "谢谢。本网站为静态网站，没有后端服务，因此没有发送或存储任何信息。本站尚未配置联系邮箱，所以无法为您生成邮件草稿。请复制或下载下面的内容，再通过您自己的邮箱或即时通讯工具发送。") + "</p>" +
         "<textarea class=\"copy-box\" id=\"copyBox\" readonly>" + escapeHtml(text) + "</textarea>" +
-        "<p><button class=\"btn btn-dark\" type=\"button\" id=\"copyBtn\">" + t("Copy inquiry text", "复制咨询内容") + "</button> <span id=\"copyNote\" role=\"status\"></span></p>" +
+        "<p class=\"form-actions\"><button class=\"btn btn-dark\" type=\"button\" id=\"copyBtn\">" + t("Copy inquiry text", "复制咨询内容") + "</button> <button class=\"btn btn-ghost\" type=\"button\" id=\"downloadBtn\">" + t("Download inquiry (.txt)", "下载咨询摘要（.txt）") + "</button> <span id=\"copyNote\" role=\"status\"></span></p>" +
         "<p class=\"fineprint\">" + t("Site owner: to enable the automatic email draft, set contactEmail in the SITE_CONFIG constant inside this page.", "网站维护者提示：如需启用自动生成邮件草稿，请在本页的 SITE_CONFIG 常量中填写 contactEmail。") + "</p>");
     }
     var copyBtn = document.getElementById("copyBtn");
     if (copyBtn){ copyBtn.addEventListener("click", function(){ copyText(text); }); }
+    var downloadBtn = document.getElementById("downloadBtn");
+    if (downloadBtn){ downloadBtn.addEventListener("click", function(){ downloadText(text); }); }
   });
 
   function copyText(text){
@@ -1012,6 +1014,25 @@
       fallbackCopy(text, done);
     }
   }
+  function downloadText(text){
+    var note = document.getElementById("copyNote");
+    if (!window.Blob || !window.URL || !URL.createObjectURL){
+      if (note){ note.textContent = t("Download is not supported here. Please copy the text above.", "当前环境不支持下载，请复制上方内容。"); }
+      return;
+    }
+    var blob = new Blob(["\\uFEFF", text], {type:"text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "nomi-global-inquiry-" + new Date().toISOString().slice(0,10) + ".txt";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    if (note){ note.textContent = t("Inquiry summary downloaded to your device.", "咨询摘要已下载到您的设备。"); }
+  }
+
   function fallbackCopy(text, done){
     var box = document.getElementById("copyBox");
     if (!box){ return; }
