@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -331,6 +331,22 @@ const requiredDiscoverySections = [
 if (!requiredDiscoverySections.every((section) => discoveryGuide.includes(section))) {
   fail("Client discovery guide must include qualification, measurable scoping, commercial safeguards and approval gates");
 } else pass("Client discovery guide includes qualification, proposal and project-start safeguards");
+
+const proposalTemplate = readFileSync("docs/client-proposal-template.md", "utf8");
+const proposalSections = [
+  "工作范围与数量 / Scope and quantities",
+  "交付计划与里程碑 / Delivery plan and milestones",
+  "客户需提供的资料与责任 / Client inputs and responsibilities",
+  "验收标准 / Acceptance criteria",
+  "费用与商务条件 / Fees and commercial terms",
+  "明确排除项与结果边界 / Exclusions and outcome boundaries",
+  "变更控制 / Change control",
+  "项目启动确认 / Project commencement confirmation",
+  "本模板本身不替代正式合同"
+];
+if (!proposalSections.every((section) => proposalTemplate.includes(section))) {
+  fail("Bilingual proposal template is missing scope, acceptance, commercial or approval safeguards");
+} else pass("Bilingual proposal template includes scope, acceptance, fees, exclusions and approval gates");
 
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
