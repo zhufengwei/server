@@ -220,6 +220,7 @@ if (!deliverySop.includes("Standard project stages") ||
   fail("Project delivery SOP is missing stage, change, QA or acceptance controls");
 } else pass("Project delivery SOP includes lifecycle, change control, QA and acceptance");
 
+const scopeMatrix = readFileSync("docs/service-scope-and-acceptance-matrix.md", "utf8");
 if (!scopeMatrix.includes("Service packaging matrix") ||
     !scopeMatrix.includes("Proposal template") ||
     !scopeMatrix.includes("Deliverable acceptance checklists") ||
