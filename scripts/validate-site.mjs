@@ -36,6 +36,20 @@ if (!changeAcceptanceRequirements.every((term) => changeAcceptance.toLowerCase()
   fail("Change and acceptance forms must require written change approval, objective review and explicit non-deemed-acceptance safeguards");
 } else pass("Bilingual change and acceptance forms include approval, impact, evidence and acceptance safeguards");
 
+
+const descriptionMatch = html.match(/<meta name="description" content="([^"]+)"/i);
+const ogDescriptionMatch = html.match(/<meta property="og:description" content="([^"]+)"/i);
+const twitterDescriptionMatch = html.match(/<meta name="twitter:description" content="([^"]+)"/i);
+if (!descriptionMatch || !ogDescriptionMatch || !twitterDescriptionMatch ||
+    !descriptionMatch[1].includes("AI search visibility") ||
+    !ogDescriptionMatch[1].includes("AI search visibility") ||
+    !twitterDescriptionMatch[1].includes("AI search visibility") ||
+    !descriptionMatch[1].includes("not a supplier database") ||
+    !ogDescriptionMatch[1].includes("overseas market and buyer research") ||
+    !twitterDescriptionMatch[1].includes("overseas market and buyer research")) {
+  fail("Search and social descriptions must consistently describe the approved services, including AI search visibility");
+} else pass("Search, Open Graph and social descriptions consistently describe the approved services");
+
 if (process.exitCode) process.exit(1);
 
 const html = readFileSync("index.html", "utf8");
