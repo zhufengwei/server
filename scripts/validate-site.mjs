@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/illustrative-export-readiness-assessment.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -189,6 +189,17 @@ if (!launchChecklist.includes("Desktop and mobile") ||
   fail("Website launch QA checklist is missing critical manual acceptance gates");
 } else pass("Website launch QA checklist covers responsive, language, privacy and release gates");
 
+
+const certificationPack = readFileSync("docs/illustrative-certification-readiness-pack.md", "utf8");
+const certificationLower = certificationPack.toLowerCase();
+if (!certificationPack.includes("Hypothetical process example only") ||
+    !certificationPack.includes("Requirement-confirmation matrix") ||
+    !certificationLower.includes("independent qualified laboratory") ||
+    !certificationLower.includes("does not perform tests") ||
+    !certificationPack.includes("Third-party control and cost separation") ||
+    !certificationPack.includes("Client acceptance checklist")) {
+  fail("Certification readiness pack is missing hypothetical labeling, independent-provider boundaries, cost controls or acceptance");
+} else pass("Certification readiness pack separates NOMI coordination from independent decisions and third-party costs");
 
 const assessmentSample = readFileSync("docs/illustrative-export-readiness-assessment.md", "utf8");
 if (!assessmentSample.includes("Hypothetical demonstration only") ||
