@@ -238,7 +238,7 @@
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">中文</button>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language to Chinese">中文</button>
   </div>
 </header>
 
@@ -1067,7 +1067,7 @@
       p.setAttribute("placeholder", (lang === "zh" && ZH[pkey]) ? ZH[pkey] : originals["p:" + pkey]);
     }
     langBtn.textContent = (lang === "zh") ? "English" : "中文";
-    langBtn.setAttribute("aria-label", (lang === "zh") ? "Switch language to English" : "切换语言为中文");
+    langBtn.setAttribute("aria-label", (lang === "zh") ? "切换语言为英文" : "Switch language to Chinese");
   }
   langBtn.addEventListener("click", function(){ applyLang(lang === "en" ? "zh" : "en"); });
 
