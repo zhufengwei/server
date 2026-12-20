@@ -31,10 +31,10 @@
 
 - [ ] English route (`index.html`) loads with `lang="en"`, English title and English search/social descriptions.
 - [ ] Chinese route (`zh.html`) loads directly with `lang="zh-CN"`, Chinese title and Chinese search/social descriptions.
-- [ ] Both routes link to the other language route and the in-page language toggle still works.
+- [ ] Both routes link to the other language route; the in-page language toggle remains available on the English route.
 - [ ] Chinese page is regenerated from `index.html`; CI synchronization check passes.
 - [ ] With JavaScript disabled, the Chinese route still displays Chinese page content in its HTML (not English fallback text).
-- [ ] Chinese toggle translates all visible page content, form labels, placeholders, status messages and privacy warnings.
+- [ ] On the English route, the Chinese toggle translates visible content, form labels, placeholders, status messages and privacy warnings.
 - [ ] On the English route, switching languages repeatedly does not duplicate or corrupt content.
 - [ ] Keyboard-only user can reach and operate navigation, the English-route language toggle, cross-language route link, FAQ disclosures, form fields and buttons.
 - [ ] Focus indicator is visible and focus order follows the visual reading order.
