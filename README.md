@@ -13,6 +13,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 - [Editing contact details](#editing-contact-details)
 - [The inquiry form and its limitation](#the-inquiry-form-and-its-limitation)
 - [Private lead-intake plan](#private-lead-intake-plan)
+- [Export readiness assessment playbook](#export-readiness-assessment-playbook)
 - [Content and compliance notes](#content-and-compliance-notes)
 - [Browser support](#browser-support)
 
@@ -103,6 +104,10 @@ The homepage now explains the export-readiness review as seven practical dimensi
 
 Typical outputs may include an evidence checklist, a prioritized gap register, unresolved market questions and a sequenced action plan. The exact deliverables must be agreed for each project. This is a business-readiness review, not a formal audit, laboratory test, certification decision or guarantee of market access.
 
+## Export readiness assessment playbook
+
+The internal operating procedure, client intake checklist, evidence-confidence system, seven-dimension scoring rubric, priority gap register, report structure, sector prompts and client disclaimer are documented in [docs/export-readiness-assessment-playbook.md](docs/export-readiness-assessment-playbook.md). It is a working methodology, not a certification or formal audit.
+
 ## Private lead-intake plan
 
 A privacy-first Cloudflare Worker + D1 design, cost boundaries, anti-abuse controls and required owner decisions are documented in [docs/private-lead-intake-plan.md](docs/private-lead-intake-plan.md). This is a design record only; no server-side collection is deployed or enabled. In particular, the Turnstile Free plan is not available in China, so it is not treated as a mandatory gate for China-based manufacturers.
@@ -114,13 +119,14 @@ The inquiry form is **client-side only**. This repository contains no backend, n
 - Nothing typed into the form is transmitted, uploaded or stored by the page.
 - The page says this plainly, both next to the form and in the footer. The contact-section introduction also makes clear that no inquiry is delivered to NOMI GLOBAL until a monitored contact channel is configured; it does not promise a reply or a free review.
 - On submit the form validates the required fields (name, company, a valid email address, product sector, and a message of at least 20 characters), then composes a plain-text summary of the inquiry.
+- The visitor can copy the summary or download it as a UTF-8 text file. The file is generated in the browser and is not uploaded to the website.
 
 What happens next depends on `SITE_CONFIG.contactEmail`:
 
-1. **If a contact email is configured**, the page builds a `mailto:` link with a prefilled subject and body and navigates to it, so the visitor's own email client opens a draft addressed to that inbox. Nothing is sent by the website; the visitor still has to press send in their mail client. A read-only copy of the same text is shown with a "Copy inquiry text" button as a fallback. Note that `mailto:` behaviour varies by operating system and browser, some visitors have no default mail client, and very long messages can be truncated by mail clients.
-2. **If no contact email is configured (the default)**, the page does not attempt to open anything. Instead it shows an honest message explaining that this is a static site with no backend, that nothing has been sent or stored, and that no contact email has been configured yet — then displays the composed inquiry text in a read-only box with a "Copy inquiry text" button so the visitor can paste it into their own email or messaging tool.
+1. **If a contact email is configured**, the page builds a `mailto:` link with a prefilled subject and body and navigates to it, so the visitor's own email client opens a draft addressed to that inbox. Nothing is sent by the website; the visitor still has to press send in their mail client. A read-only copy of the same text is shown with "Copy inquiry text" and "Download inquiry (.txt)" actions as fallbacks. Note that `mailto:` behaviour varies by operating system and browser, some visitors have no default mail client, and very long messages can be truncated by mail clients.
+2. **If no contact email is configured (the default)**, the page does not attempt to open anything. Instead it shows an honest message explaining that this is a static site with no backend, that nothing has been sent or stored, and that no contact email has been configured yet — then displays the composed inquiry text in a read-only box with "Copy inquiry text" and "Download inquiry (.txt)" actions so the visitor can paste or attach it to their own email or messaging tool.
 
-The copy button uses the async Clipboard API when available and falls back to `document.execCommand("copy")`. Clipboard writes generally require a secure (HTTPS) context or `localhost`; if copying is blocked, the message tells the visitor to select the text manually.
+The copy button uses the async Clipboard API when available and falls back to `document.execCommand("copy")`. The download action creates a UTF-8 text file locally in the browser; it does not transmit the inquiry. Clipboard writes generally require a secure (HTTPS) context or `localhost`; if copying is blocked, the message tells the visitor to select the text manually.
 
 If you need submissions to arrive automatically, you must add a backend or a form-processing service and replace the submit handler in `index.html`. That is intentionally out of scope for this repository, and the current code does not pretend otherwise.
 
