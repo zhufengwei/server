@@ -22,3 +22,5 @@ jobs:
           node-version: 22
       - name: Run dependency-free site checks
         run: node scripts/validate-site.mjs
+      - name: Verify generated Chinese page is synchronized
+        run: node scripts/build-zh-page.mjs
