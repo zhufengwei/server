@@ -154,5 +154,19 @@ if (!scopeMatrix.includes("Service packaging matrix") ||
   fail("Service scope matrix is missing quoting or acceptance sections");
 } else pass("Service scope matrix includes measurable packages, proposal and acceptance controls");
 
+
+const claims = [
+  "Help China manufacturers build a practical path to overseas growth.",
+  "Handover, permitted use and access rights for project files are defined in the written agreement.",
+  "帮助中国制造企业建立可执行的出海增长路径。",
+  "项目文件的交付方式、允许用途和访问权限会在书面协议中明确。"
+];
+if (!claims.every((claim) => html.includes(claim)) ||
+    html.includes("Help China manufacturers win overseas orders.") ||
+    html.includes("You keep every document and dataset produced during the project.") ||
+    html.includes("项目中产生的所有文件与数据均归您所有。")) {
+  fail("Website outcome or project-file rights wording is missing or contains an outdated absolute claim");
+} else pass("Website avoids implied sales guarantees and defines project-file handover by written agreement");
+
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
