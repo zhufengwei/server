@@ -34,6 +34,8 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
 | `docs/client-discovery-and-proposal-worksheet.md` | Internal discovery-call guide, four service-specific qualification questions, scope units, quote structure and project-start checklist. |
 | `docs/service-engagement-options.md` | Client-facing starting scopes, required inputs, acceptance criteria, exclusions and project-start rules for four paid service lines. |
+| `docs/client-proposal-and-quotation-template.md` | Bilingual client-ready proposal and quotation template with scope, deliverables, fees, payment milestones, exclusions, permissions and approval gates. |
+| `docs/project-kickoff-and-handover-pack.md` | Bilingual kickoff, material collection, roles, cadence, milestone, change, access and acceptance handover pack. |
 | `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
 | `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |
 | `docs/illustrative-certification-readiness-pack.md` | Client-readable certification document inventory, independent-provider questions, status controls and acceptance checklist. |
@@ -219,3 +221,8 @@ No paid services, paid subscriptions, external tracking scripts, or customer-dat
 ## Client discovery and proposal workflow
 
 [docs/client-discovery-and-proposal-worksheet.md](docs/client-discovery-and-proposal-worksheet.md) is an internal working sheet for qualifying inquiries and turning them into measurable project scopes, proposals and acceptance criteria. It contains no public prices or unapproved payment/legal terms.
+
+
+## Client proposal and project kickoff
+
+Use [docs/client-proposal-and-quotation-template.md](docs/client-proposal-and-quotation-template.md) to prepare a bilingual, project-specific proposal and quotation. It includes scope units, deliverables, acceptance, client inputs, fee and payment fields, exclusions, third-party cost separation, permissions and signature gates; blank commercial fields must be completed by the parties, not guessed. After acceptance, use [docs/project-kickoff-and-handover-pack.md](docs/project-kickoff-and-handover-pack.md) to record the scope baseline, decision rights, material collection, communication cadence, milestones, changes, access approvals, handover and closeout.
