@@ -42,6 +42,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/client-proposal-template.md` | Bilingual client proposal template with scope, deliverables, milestones, acceptance, fees, exclusions, change control and approvals. |
 | `docs/project-kickoff-and-handover-pack.md` | Bilingual kickoff, material collection, roles, cadence, milestone, change, access, acceptance and closeout pack. |
 | `docs/client-website-delivery-and-acceptance-checklist.md` | Bilingual website project inputs, scope control, responsive/accessibility, localization, SEO, privacy, security, testing and acceptance checklist. |
+| `docs/project-change-request-and-acceptance-forms.md` | Bilingual reusable forms for scoped change requests, written approvals, objective deliverable review, corrections and acceptance records. |
 | `docs/bilingual-client-input-checklist.md` | Client-ready bilingual minimum inputs by service line, evidence preparation, data minimization and project next steps. |
 | `docs/service-engagement-options.md` | Client-facing starting scopes, required inputs, acceptance criteria, exclusions and project-start rules for four paid service lines. |
 | `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
@@ -184,6 +185,10 @@ What happens next depends on `SITE_CONFIG.contactEmail`:
 The copy button uses the async Clipboard API when available and falls back to `document.execCommand("copy")`. The download action creates a UTF-8 text file locally in the browser; it does not transmit the inquiry. Clipboard writes generally require a secure (HTTPS) context or `localhost`; if copying is blocked, the message tells the visitor to select the text manually.
 
 If you need submissions to arrive automatically, you must add a backend or a form-processing service and replace the submit handler in `index.html`. That is intentionally out of scope for this repository, and the current code does not pretend otherwise.
+
+## Project change and acceptance records
+
+Use [docs/project-change-request-and-acceptance-forms.md](docs/project-change-request-and-acceptance-forms.md) alongside the approved proposal and kickoff pack. It provides a bilingual change-request record with scope, schedule, fee, risk and authorization impacts, plus an objective deliverable review and acceptance record. It does not create payment terms, expand scope, authorize external actions or deem silence to be acceptance.
 
 ## Content and compliance notes
 
