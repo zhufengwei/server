@@ -12,6 +12,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 - [Static deployment](#static-deployment)
 - [Editing contact details](#editing-contact-details)
 - [The inquiry form and its limitation](#the-inquiry-form-and-its-limitation)
+- [Private lead-intake plan](#private-lead-intake-plan)
 - [Content and compliance notes](#content-and-compliance-notes)
 - [Browser support](#browser-support)
 
@@ -101,6 +102,10 @@ The homepage now explains the export-readiness review as seven practical dimensi
 7. Commercial and delivery readiness.
 
 Typical outputs may include an evidence checklist, a prioritized gap register, unresolved market questions and a sequenced action plan. The exact deliverables must be agreed for each project. This is a business-readiness review, not a formal audit, laboratory test, certification decision or guarantee of market access.
+
+## Private lead-intake plan
+
+A privacy-first Cloudflare Worker + D1 design, cost boundaries, anti-abuse controls and required owner decisions are documented in [docs/private-lead-intake-plan.md](docs/private-lead-intake-plan.md). This is a design record only; no server-side collection is deployed or enabled. In particular, the Turnstile Free plan is not available in China, so it is not treated as a mandatory gate for China-based manufacturers.
 
 ## The inquiry form and its limitation
 
