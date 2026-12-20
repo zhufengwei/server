@@ -151,6 +151,20 @@
   .notice p:last-child,.notice ul:last-child{margin-bottom:0}
   .two-col{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
 
+  /* Export readiness assessment */
+  .assessment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+  .assessment-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
+  .assessment-number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--cream);color:var(--navy);font-weight:800;font-size:.8rem;margin-bottom:14px}
+  .assessment-card h3{font-size:1.06rem;color:var(--navy);margin:0 0 8px}
+  .assessment-card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+  .assessment-output{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:22px;padding:24px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+  .assessment-output h3{margin:0 0 6px;color:var(--navy)}
+  .assessment-output p{margin:0;color:var(--ink-soft);max-width:72ch}
+  .assessment-output .btn{flex-shrink:0}
+  .assessment-note{font-size:.88rem;color:var(--ink-soft);margin:14px 0 0}
+  @media(max-width:900px){.assessment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.assessment-grid{grid-template-columns:1fr}.assessment-output{align-items:flex-start;flex-direction:column}}
+
   /* FAQ */
   .faq-list{display:grid;gap:12px;max-width:920px}
   .faq-list details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
@@ -215,6 +229,7 @@
       <ul>
         <li><a href="#services" data-i18n="nav.services">Services</a></li>
         <li><a href="#sectors" data-i18n="nav.sectors">Sectors</a></li>
+        <li><a href="#assessment" data-i18n="nav.assessment">Readiness check</a></li>
         <li><a href="#process" data-i18n="nav.process">How we work</a></li>
         <li><a href="#deliverables" data-i18n="nav.deliverables">Deliverables</a></li>
         <li><a href="#certification" data-i18n="nav.certification">Certification</a></li>
@@ -340,6 +355,61 @@
       <li><span class="tag" data-i18n="sec.5">Industrial equipment and engineered metal parts</span></li>
       <li><span class="tag" data-i18n="sec.6">OEM and ODM programs</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="section-alt" id="assessment">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker" data-i18n="assess.kicker">Export readiness check</p>
+      <h2 data-i18n="assess.title">Know what is ready — and what needs work.</h2>
+      <p data-i18n="assess.lead">A structured review of the practical building blocks behind overseas growth. We identify evidence, gaps and the next actions rather than offering a vague pass/fail label.</p>
+    </div>
+    <ul class="assessment-grid">
+      <li class="assessment-card">
+        <span class="assessment-number">01</span>
+        <h3 data-i18n="assess.1.title">Product and factory evidence</h3>
+        <p data-i18n="assess.1.body">Product range, specifications, real production capability, quality controls, lead times, MOQ and supporting photos or documents.</p>
+      </li>
+      <li class="assessment-card">
+        <span class="assessment-number">02</span>
+        <h3 data-i18n="assess.2.title">Target-market fit</h3>
+        <p data-i18n="assess.2.body">Priority countries, customer use cases, demand signals, competitor context, pricing factors and practical market-entry constraints.</p>
+      </li>
+      <li class="assessment-card">
+        <span class="assessment-number">03</span>
+        <h3 data-i18n="assess.3.title">Standards and compliance</h3>
+        <p data-i18n="assess.3.body">Potentially applicable standards, product testing needs, existing certificates, technical files and questions for qualified specialists.</p>
+      </li>
+      <li class="assessment-card">
+        <span class="assessment-number">04</span>
+        <h3 data-i18n="assess.4.title">Product information and sales materials</h3>
+        <p data-i18n="assess.4.body">English product descriptions, datasheets, drawings, catalogues, application cases and consistency of technical claims.</p>
+      </li>
+      <li class="assessment-card">
+        <span class="assessment-number">05</span>
+        <h3 data-i18n="assess.5.title">Website and digital visibility</h3>
+        <p data-i18n="assess.5.body">Website usability, language coverage, search indexing basics, technical content, contact paths and discoverability in AI-assisted search.</p>
+      </li>
+      <li class="assessment-card">
+        <span class="assessment-number">06</span>
+        <h3 data-i18n="assess.6.title">Buyer and channel access</h3>
+        <p data-i18n="assess.6.body">Ideal buyer profiles, distributors, engineering contractors, procurement routes, public evidence and a realistic prospecting approach.</p>
+      </li>
+      <li class="assessment-card">
+        <span class="assessment-number">07</span>
+        <h3 data-i18n="assess.7.title">Commercial and delivery readiness</h3>
+        <p data-i18n="assess.7.body">Quotation response, sample process, packaging, shipping coordination, payment terms, after-sales responsibilities and internal ownership.</p>
+      </li>
+    </ul>
+    <div class="assessment-output">
+      <div>
+        <h3 data-i18n="assess.output.title">A practical action plan, not just a score</h3>
+        <p data-i18n="assess.output.body">Depending on the agreed scope, the review can produce an evidence checklist, priority gap register, market questions to resolve and a sequenced action plan for your team.</p>
+      </div>
+      <a class="btn btn-dark" href="#contact" data-i18n="assess.cta">Discuss an export readiness check</a>
+    </div>
+    <p class="assessment-note" data-i18n="assess.note">This is a business-readiness review, not a formal audit, laboratory test, certification decision or guarantee of market access.</p>
   </div>
 </section>
 
@@ -561,6 +631,7 @@
         <ul>
           <li><a href="#services" data-i18n="nav.services">Services</a></li>
           <li><a href="#sectors" data-i18n="nav.sectors">Sectors</a></li>
+          <li><a href="#assessment" data-i18n="nav.assessment">Readiness check</a></li>
           <li><a href="#process" data-i18n="nav.process">How we work</a></li>
           <li><a href="#deliverables" data-i18n="nav.deliverables">Deliverables</a></li>
           <li><a href="#certification" data-i18n="nav.certification">Certification</a></li>
@@ -602,6 +673,28 @@
     "nav.certification":"认证说明",
     "nav.contact":"联系我们",
     "nav.faq":"常见问题",
+    "nav.assessment":"出海体检",
+    "assess.kicker":"出海基础体检",
+    "assess.title":"看清哪些已经准备好，哪些还需要补齐。",
+    "assess.lead":"围绕企业海外业务的关键环节进行结构化梳理，识别已有证据、能力缺口和下一步行动，而不是给出含糊的通过或不通过标签。",
+    "assess.1.title":"产品与工厂证据",
+    "assess.1.body":"产品系列、规格参数、真实生产能力、质量控制、交期、起订量，以及配套照片和文件。",
+    "assess.2.title":"目标市场匹配",
+    "assess.2.body":"优先国家、客户应用场景、需求信号、竞争情况、价格影响因素和实际市场进入限制。",
+    "assess.3.title":"标准与合规准备",
+    "assess.3.body":"可能适用的标准、产品检测需求、现有证书、技术文件，以及需要向专业机构确认的问题。",
+    "assess.4.title":"产品信息与销售资料",
+    "assess.4.body":"英文产品介绍、数据表、图纸、目录、应用案例，以及技术表述是否一致。",
+    "assess.5.title":"官网与数字可见度",
+    "assess.5.body":"网站易用性、语言覆盖、搜索收录基础、技术内容、联系路径，以及 AI 搜索中的可发现性。",
+    "assess.6.title":"采购商与渠道触达",
+    "assess.6.body":"目标采购商画像、经销商、工程承包商、采购路径、公开企业证据和现实可执行的客户开发方式。",
+    "assess.7.title":"商务与交付准备",
+    "assess.7.body":"报价响应、样品流程、包装、物流协调、付款条件、售后责任和企业内部执行分工。",
+    "assess.output.title":"交付的是行动计划，而不只是一个分数",
+    "assess.output.body":"根据双方确认的服务范围，可形成证据材料清单、优先级问题清单、待确认的市场问题，以及企业团队可执行的分阶段行动计划。",
+    "assess.cta":"沟通出海基础体检",
+    "assess.note":"这是企业出海准备度评估，不属于正式审核、实验室检测或认证决定，也不保证市场准入。",
     "faq.kicker":"常见问题",
     "faq.title":"合作前，先了解这些问题",
     "faq.lead":"简要说明我们服务的客户、具体工作内容，以及我们的责任边界。",
