@@ -219,6 +219,17 @@ if (!intakePlan.includes("Security review: threat model and data lifecycle") ||
   fail("Private lead-intake plan is missing security, lifecycle or activation gates");
 } else pass("Private lead-intake plan documents threat model, data lifecycle and activation gates");
 
+const sampleLinks = [
+  "https://github.com/zhufengwei/server/blob/main/docs/illustrative-buyer-research-deliverable.md",
+  "https://github.com/zhufengwei/server/blob/main/docs/illustrative-export-readiness-assessment.md",
+  "https://github.com/zhufengwei/server/blob/main/docs/illustrative-certification-readiness-pack.md"
+];
+if (!sampleLinks.every((url) => html.includes(url)) ||
+    !html.includes('data-i18n="del.samples.title"') ||
+    !html.includes('"del.samples.title"')) {
+  fail("Public deliverable examples must be linked from the bilingual website");
+} else pass("Website links to the buyer, readiness and certification deliverable examples");
+
 const sampleBuyerReport = readFileSync("docs/illustrative-buyer-research-deliverable.md", "utf8");
 if (!sampleBuyerReport.includes("Illustrative example only") ||
     !sampleBuyerReport.includes("Q1 — strong fit") ||
