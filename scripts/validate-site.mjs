@@ -292,9 +292,11 @@ const launchChecklist = readFileSync("docs/website-launch-qa-checklist.md", "utf
 if (!launchChecklist.includes("Desktop and mobile") ||
     !launchChecklist.includes("Language and accessibility") ||
     !launchChecklist.includes("Inquiry form and privacy") ||
-    !launchChecklist.includes("release authorization")) {
-  fail("Website launch QA checklist is missing critical manual acceptance gates");
-} else pass("Website launch QA checklist covers responsive, language, privacy and release gates");
+    !launchChecklist.includes("release authorization") ||
+    !launchChecklist.includes("at least 4.5:1") ||
+    !launchChecklist.includes("3:1 threshold")) {
+  fail("Website launch QA checklist is missing responsive, privacy or measurable WCAG contrast acceptance gates");
+} else pass("Website launch QA checklist covers responsive, language, privacy and measurable WCAG contrast gates");
 
 
 const certificationPack = readFileSync("docs/illustrative-certification-readiness-pack.md", "utf8");
@@ -724,6 +726,56 @@ function validateRoute(routeHtml, routeName, expectedLang) {
 }
 validateRoute(html, "English route", "en");
 validateRoute(localizedRouteHtml, "Chinese route", "zh-CN");
+
+
+function validateTextContrast(routeHtml, routeName) {
+  const getColor = (name) => {
+    const match = routeHtml.match(new RegExp("--" + name + "\\s*:\\s*(#[0-9a-f]{6})", "i"));
+    return match ? match[1] : null;
+  };
+  const luminance = (hex) => {
+    const rgb = hex.slice(1).match(/.{2}/g).map((part) => parseInt(part, 16) / 255);
+    const linear = rgb.map((channel) => channel <= 0.04045
+      ? channel / 12.92
+      : Math.pow((channel + 0.055) / 1.055, 2.4));
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  };
+  const ratio = (foreground, background) => {
+    const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+    return (values[0] + 0.05) / (values[1] + 0.05);
+  };
+  const pairs = [
+    ["ink", "cream", 4.5, "body text on page background"],
+    ["ink-soft", "cream", 4.5, "muted text on page background"],
+    ["ink-soft", "cream-2", 4.5, "muted text on alternate section background"],
+    ["lime-deep", "cream", 4.5, "section kicker text on page background"],
+    ["lime-deep", "cream-2", 4.5, "section kicker text on alternate section background"],
+    ["navy", "white", 4.5, "headings on white cards"],
+    ["navy-700", "cream", 4.5, "links on page background"],
+    ["navy-700", "cream-2", 4.5, "links on alternate section background"],
+    ["lime", "navy", 4.5, "lime text on navy surfaces"]
+  ];
+  const failures = [];
+  for (const [foregroundName, backgroundName, minimum, label] of pairs) {
+    const foreground = getColor(foregroundName);
+    const background = getColor(backgroundName);
+    if (!foreground || !background || ratio(foreground, background) < minimum) {
+      failures.push(label + " (minimum " + minimum + ":1)");
+    }
+  }
+  for (const backgroundName of ["cream", "cream-2"]) {
+    const foreground = getColor("lime-deep");
+    const background = getColor(backgroundName);
+    if (!foreground || !background || ratio(foreground, background) < 3) {
+      failures.push("visible focus outline against " + backgroundName + " (minimum 3:1)");
+    }
+  }
+  if (failures.length) fail(routeName + ": WCAG contrast failures: " + failures.join("; "));
+  else pass(routeName + ": primary text and focus colors meet WCAG AA contrast thresholds");
+}
+validateTextContrast(html, "English route");
+validateTextContrast(localizedRouteHtml, "Chinese route");
+
 
 
 function validateNoScriptFormSafety(routeHtml, routeName, expectedNotice) {

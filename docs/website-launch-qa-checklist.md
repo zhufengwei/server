@@ -40,7 +40,8 @@
 - [ ] Focus indicator is visible and focus order follows the visual reading order.
 - [ ] Form errors are associated with their fields and the first invalid field receives focus.
 - [ ] Status and copy/download feedback are announced by assistive technology.
-- [ ] Contrast is sufficient for text, links, controls and focus indicators.
+- [ ] Normal text meets WCAG AA contrast (at least 4.5:1); large text and non-text controls / focus indicators meet the applicable 3:1 threshold.
+- [ ] Review actual rendered text/background combinations, including hover, focus, error, status and footer states; static token checks do not replace visual review.
 
 ## 4. Inquiry form and privacy
 
