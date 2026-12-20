@@ -170,11 +170,12 @@ if (!claims.every((claim) => html.includes(claim)) ||
 
 
 const formMarkup = html.slice(html.indexOf('id="inquiryForm"'), html.indexOf("</form>", html.indexOf('id="inquiryForm"')));
-if (/id="name"[^>]*\\brequired/.test(formMarkup) ||
-    /id="email"[^>]*\\brequired/.test(formMarkup) ||
-    !/id="company"[^>]*\\brequired/.test(formMarkup) ||
-    !/id="sector"[^>]*\\brequired/.test(formMarkup) ||
-    !/id="message"[^>]*\\brequired/.test(formMarkup) ||
+const hasRequired = (id) => new RegExp('id="' + id + '"[^>]*required').test(formMarkup);
+if (hasRequired("name") ||
+    hasRequired("email") ||
+    !hasRequired("company") ||
+    !hasRequired("sector") ||
+    !hasRequired("message") ||
     !formMarkup.includes('data-i18n="form.sensitive"') ||
     !html.includes('maxlength="3000"')) {
   fail("Inquiry form must keep only company, sector and message required, bound input, and show sensitive-data warning");
