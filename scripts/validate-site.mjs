@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/search-and-ai-visibility-methodology.md", "docs/search-and-ai-visibility-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/bilingual-client-input-checklist.md", "docs/project-change-request-and-acceptance-forms.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "zh.html", "scripts/build-zh-page.mjs", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/search-and-ai-visibility-methodology.md", "docs/search-and-ai-visibility-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/bilingual-client-input-checklist.md", "docs/project-change-request-and-acceptance-forms.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 const readme = readFileSync("README.md", "utf8");
@@ -595,6 +595,22 @@ const releaseGuardInquiryFormPreventsSubmission = /form\.addEventListener\(["']s
 if (!releaseGuardInquiryFormTag || releaseGuardInquiryFormHasAction || !releaseGuardInquiryFormPreventsSubmission) {
   fail("Inquiry form must remain local-only until an approved secure intake endpoint and privacy design exist");
 } else pass("Inquiry form remains local-only and does not post visitor data");
+
+const localizedRouteHtml = readFileSync("zh.html", "utf8");
+const bilingualLaunchChecklist = readFileSync("docs/website-launch-qa-checklist.md", "utf8");
+if (!localizedRouteHtml.startsWith('<!DOCTYPE html>\n<html lang="zh-CN">') ||
+    !localizedRouteHtml.includes('<title>NOMI GLOBAL｜中国制造企业出海增长服务</title>') ||
+    !localizedRouteHtml.includes('name="description" content="NOMI GLOBAL 为中国制造企业') ||
+    !localizedRouteHtml.includes('property="og:locale" content="zh_CN"') ||
+    !localizedRouteHtml.includes('href="./index.html" lang="en">English page</a>')) {
+  fail("Standalone Chinese route must expose Chinese language metadata and a route back to English");
+} else pass("Standalone Chinese route has localized metadata and cross-language navigation");
+
+if (!bilingualLaunchChecklist.includes('lang="zh-CN"') ||
+    !bilingualLaunchChecklist.includes("Chinese search/social descriptions") ||
+    !bilingualLaunchChecklist.includes("reciprocal hreflang links are added")) {
+  fail("Launch QA checklist must test both language routes and domain-dependent hreflang setup");
+} else pass("Launch QA checklist covers both language routes and domain-dependent SEO links");
 
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");

@@ -29,7 +29,10 @@
 
 ## 3. Language and accessibility
 
-- [ ] English is the initial language and the document language is correct.
+- [ ] English route (`index.html`) loads with `lang="en"`, English title and English search/social descriptions.
+- [ ] Chinese route (`zh.html`) loads directly with `lang="zh-CN"`, Chinese title and Chinese search/social descriptions.
+- [ ] Both routes link to the other language route and the in-page language toggle still works.
+- [ ] Chinese page is regenerated from `index.html`; CI synchronization check passes.
 - [ ] Chinese toggle translates all visible page content, form labels, placeholders, status messages and privacy warnings.
 - [ ] Switching languages repeatedly does not duplicate or corrupt content.
 - [ ] Keyboard-only user can reach and operate navigation, language toggle, FAQ disclosures, form fields and buttons.
@@ -74,8 +77,7 @@ Use dummy test data only; do not submit real personal or confidential informatio
 ## 6. SEO and technical release checks
 
 - [ ] Page title and description accurately describe the service and target audience.
-- [ ] Canonical URL is added only after the production domain is confirmed.
-- [ ] Sitemap and absolute Open Graph image URL use the confirmed production domain.
+- [ ] Canonical URLs, sitemap, absolute Open Graph image URL and reciprocal hreflang links are added only after the production domain is confirmed.
 - [ ] Favicon loads successfully.
 - [ ] robots.txt is checked against the intended public indexing policy.
 - [ ] JSON-LD parses and contains no invented address, phone, email, credentials or ratings.
