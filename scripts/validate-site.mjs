@@ -36,23 +36,6 @@ if (!changeAcceptanceRequirements.every((term) => changeAcceptance.toLowerCase()
   fail("Change and acceptance forms must require written change approval, objective review and explicit non-deemed-acceptance safeguards");
 } else pass("Bilingual change and acceptance forms include approval, impact, evidence and acceptance safeguards");
 
-const homepageClaimChecks = [
-  ["structured for search-engine and AI-assisted discoverability", "NOMI GLOBAL"],
-  ["Review timelines and decisions are controlled by that body", "certification"],
-  ["Where ongoing support is included", "ongoing support"],
-  ["where included in the agreed scope", "scope"],
-  ["有利于搜索引擎与 AI 搜索发现", "Chinese hero"],
-  ["审查时间和最终决定由该机构控制", "Chinese certification"],
-  ["仅在项目包含持续支持时", "Chinese ongoing support"]
-];
-if (!homepageClaimChecks.every(([phrase]) => html.includes(phrase)) ||
-    html.includes("findable by search engines and AI assistants") ||
-    html.includes("complete and on schedule") ||
-    html.includes("We close the gaps that block inquiries") ||
-    html.includes("We support live inquiries")) {
-  fail("Homepage claims must reflect scoped delivery, independent certification decisions and non-guaranteed discoverability");
-} else pass("Homepage claims align with scoped delivery and independent third-party boundaries");
-
 if (process.exitCode) process.exit(1);
 
 const html = readFileSync("index.html", "utf8");
@@ -553,6 +536,23 @@ if (descriptions.length !== 3 ||
     !descriptions[2].includes("overseas market and buyer research")) {
   fail("Search and social descriptions must consistently describe the approved services, including AI search visibility");
 } else pass("Search, Open Graph and social descriptions consistently describe the approved services");
+
+const homepageClaimChecks = [
+  ["structured for search-engine and AI-assisted discoverability", "NOMI GLOBAL"],
+  ["Review timelines and decisions are controlled by that body", "certification"],
+  ["Where ongoing support is included", "ongoing support"],
+  ["where included in the agreed scope", "scope"],
+  ["有利于搜索引擎与 AI 搜索发现", "Chinese hero"],
+  ["审查时间和最终决定由该机构控制", "Chinese certification"],
+  ["仅在项目包含持续支持时", "Chinese ongoing support"]
+];
+if (!homepageClaimChecks.every(([phrase]) => html.includes(phrase)) ||
+    html.includes("findable by search engines and AI assistants") ||
+    html.includes("complete and on schedule") ||
+    html.includes("We close the gaps that block inquiries") ||
+    html.includes("We support live inquiries")) {
+  fail("Homepage claims must reflect scoped delivery, independent certification decisions and non-guaranteed discoverability");
+} else pass("Homepage claims align with scoped delivery and independent third-party boundaries");
 
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
