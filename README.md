@@ -124,6 +124,10 @@ The internal operating procedure, client intake checklist, evidence-confidence s
 
 The internal research procedure defines product-to-buyer mapping, source hierarchy, Q1/Q2/Q3 qualification, freshness and public-contact rules, sector-specific checks and quality gates in [docs/market-and-buyer-research-playbook.md](docs/market-and-buyer-research-playbook.md). A reusable client report structure is available in [docs/market-buyer-research-report-template.md](docs/market-buyer-research-report-template.md). Research qualification is not confirmation of purchasing intent.
 
+## Illustrative buyer-research deliverable
+
+[docs/illustrative-buyer-research-deliverable.md](docs/illustrative-buyer-research-deliverable.md) shows the structure and evidence discipline of a buyer-research handover using a clearly hypothetical product scenario. It contains no fabricated prospect identities, market statistics or purchasing-intent claims; replace placeholders only with source-backed research in a commissioned project.
+
 ## Client onboarding pack
 
 Use [docs/client-onboarding-pack.md](docs/client-onboarding-pack.md) to collect only the company, product, factory, market and evidence details required by the agreed service. It includes a minimum-start gate, evidence naming rules and client confirmation / publication permissions. Client-supplied information must not be represented as independently verified.
