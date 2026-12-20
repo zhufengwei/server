@@ -33,6 +33,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/project-delivery-sop.md` | Project stages, ownership, QA, change control and closeout. |
 | `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
 | `docs/client-discovery-and-proposal-worksheet.md` | Internal discovery-call guide, four service-specific qualification questions, scope units, quote structure and project-start checklist. |
+| `docs/client-proposal-template.md` | Bilingual client proposal template with scope, deliverables, milestones, acceptance, fees, exclusions, change control and approvals. |
 | `docs/service-engagement-options.md` | Client-facing starting scopes, required inputs, acceptance criteria, exclusions and project-start rules for four paid service lines. |
 | `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |
 | `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |
@@ -219,3 +220,8 @@ No paid services, paid subscriptions, external tracking scripts, or customer-dat
 ## Client discovery and proposal workflow
 
 [docs/client-discovery-and-proposal-worksheet.md](docs/client-discovery-and-proposal-worksheet.md) is an internal working sheet for qualifying inquiries and turning them into measurable project scopes, proposals and acceptance criteria. It contains no public prices or unapproved payment/legal terms.
+
+
+## Bilingual client proposal template
+
+[docs/client-proposal-template.md](docs/client-proposal-template.md) is a reusable Chinese-English proposal template. It keeps prices, tax treatment, payment terms, cancellation rules and legal clauses as explicit approval fields rather than inventing commercial terms.
