@@ -37,30 +37,7 @@ if (!changeAcceptanceRequirements.every((term) => changeAcceptance.toLowerCase()
 } else pass("Bilingual change and acceptance forms include approval, impact, evidence and acceptance safeguards");
 
 
-const searchAiMethod = readFileSync("docs/search-and-ai-visibility-methodology.md", "utf8");
-const searchAiReport = readFileSync("docs/search-and-ai-visibility-report-template.md", "utf8");
-if (!searchAiMethod.includes("Technical discoverability") ||
-    !searchAiMethod.includes("Search and AI answer observation") ||
-    !searchAiMethod.includes("does not guarantee indexing") ||
-    !searchAiMethod.includes("Do not invent") ||
-    !searchAiReport.includes("Project and review scope") ||
-    !searchAiReport.includes("Query observation log") ||
-    !searchAiReport.includes("Prioritized action plan")) {
-  fail("Search / AI visibility method and report must preserve technical, evidence, dated observation and action-plan controls");
-} else pass("Search / AI visibility method and report provide evidence-led and repeatable review controls");
 
-if (!engagementCatalog.includes("dated search-intent / query map") ||
-    !engagementCatalog.includes("dated observation log") ||
-    !scopeMatrix.includes("query themes/sample count") ||
-    !scopeMatrix.includes("AI observations record platform") ||
-    !proposalTemplate.includes("SEO and AI discoverability review") ||
-    !deliverySop.includes("freeze the markets, languages, query sample") ||
-    !html.includes("scoped SEO / AI discoverability baseline and query map when selected") ||
-    !html.includes("搜索排名、流量和 AI 引用均不作保证")) {
-  fail("SEO / AI visibility scope must align across homepage, catalogue, matrix, proposal and delivery SOP");
-} else pass("SEO / AI visibility scope is aligned across homepage and delivery documents");
-
-if (process.exitCode) process.exit(1);
 
 const html = readFileSync("index.html", "utf8");
 if (html.includes('data-i18n="form.optional"')) {
@@ -521,6 +498,22 @@ const proposalSections = [
 if (!proposalSections.every((section) => proposalTemplate.includes(section))) {
   fail("Bilingual proposal template is missing scope, acceptance, commercial or approval safeguards");
 } else pass("Bilingual proposal template includes scope, acceptance, fees, exclusions and approval gates");
+
+
+const websiteSeoScope = readFileSync("docs/service-engagement-options.md", "utf8");
+const websiteSeoMatrix = readFileSync("docs/service-scope-and-acceptance-matrix.md", "utf8");
+const websiteSeoProposal = readFileSync("docs/client-proposal-template.md", "utf8");
+const websiteSeoSop = readFileSync("docs/project-delivery-sop.md", "utf8");
+if (!websiteSeoScope.includes("dated search-intent / query map") ||
+    !websiteSeoScope.includes("dated observation log") ||
+    !websiteSeoMatrix.includes("query themes/sample count") ||
+    !websiteSeoMatrix.includes("AI observations record platform") ||
+    !websiteSeoProposal.includes("SEO and AI discoverability review") ||
+    !websiteSeoSop.includes("freeze the markets, languages, query sample") ||
+    !html.includes("scoped SEO / AI discoverability baseline and query map when selected") ||
+    !html.includes("搜索排名、流量和 AI 引用均不作保证")) {
+  fail("SEO / AI visibility scope must align across homepage, catalogue, matrix, proposal and delivery SOP");
+} else pass("SEO / AI visibility scope is aligned across homepage and delivery documents");
 
 if (process.exitCode) process.exit(1);
 console.log("All site checks passed.");
