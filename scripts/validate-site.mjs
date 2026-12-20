@@ -615,7 +615,12 @@ if (!localizedRouteHtml.startsWith('<!DOCTYPE html>\n<html lang="zh-CN">') ||
     !localizedRouteHtml.includes('href="./index.html" lang="en">English page</a>') ||
     localizedRouteHtml.includes("Help China manufacturers build a practical path") ||
     !localizedRouteHtml.includes("帮助中国制造企业建立可执行的出海增长路径。") ||
-    localizedRouteHtml.includes('id="langToggle"')) {
+    localizedRouteHtml.includes('id="langToggle"') ||
+    localizedRouteHtml.includes("var ZH =") ||
+    localizedRouteHtml.includes("function applyLang") ||
+    localizedRouteHtml.includes("data-i18n=") ||
+    !localizedRouteHtml.includes('var lang = "zh";') ||
+    !localizedRouteHtml.includes("function t(en, zh)")) {
   fail("Standalone Chinese route must expose Chinese language metadata and a route back to English");
 } else pass("Standalone Chinese route has localized metadata and cross-language navigation");
 
