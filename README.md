@@ -32,7 +32,7 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `docs/client-onboarding-pack.md` | Client and product intake fields, evidence register and permission gates. |
 | `docs/project-delivery-sop.md` | Project stages, ownership, QA, change control and closeout. |
 | `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
-| `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |\n| `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |
+| `docs/website-launch-qa-checklist.md` | Manual desktop/mobile, bilingual, form, privacy, SEO and release acceptance checklist. |\n| `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |\n| `docs/illustrative-certification-readiness-pack.md` | Client-readable certification document inventory, independent-provider questions, status controls and acceptance checklist. |
 
 ## Requirements
 
@@ -128,7 +128,7 @@ The internal research procedure defines product-to-buyer mapping, source hierarc
 
 [docs/illustrative-buyer-research-deliverable.md](docs/illustrative-buyer-research-deliverable.md) shows the structure and evidence discipline of a buyer-research handover using a clearly hypothetical product scenario. It contains no fabricated prospect identities, market statistics or purchasing-intent claims; replace placeholders only with source-backed research in a commissioned project.
 
-## Illustrative export-readiness assessment\n\n[docs/illustrative-export-readiness-assessment.md](docs/illustrative-export-readiness-assessment.md) demonstrates a client-readable seven-dimension review, evidence register, priority gaps and action plan. It is explicitly hypothetical and does not claim a real audit, test, certification decision or compliance result.\n\n## Client onboarding pack
+## Certification readiness and coordination\n\n[docs/illustrative-certification-readiness-pack.md](docs/illustrative-certification-readiness-pack.md) demonstrates document inventory, questions for qualified independent providers, third-party cost separation, controlled status vocabulary and client acceptance. NOMI GLOBAL coordinates agreed work; it does not test, audit or issue certificates.\n\n## Illustrative export-readiness assessment\n\n[docs/illustrative-export-readiness-assessment.md](docs/illustrative-export-readiness-assessment.md) demonstrates a client-readable seven-dimension review, evidence register, priority gaps and action plan. It is explicitly hypothetical and does not claim a real audit, test, certification decision or compliance result.\n\n## Client onboarding pack
 
 Use [docs/client-onboarding-pack.md](docs/client-onboarding-pack.md) to collect only the company, product, factory, market and evidence details required by the agreed service. It includes a minimum-start gate, evidence naming rules and client confirmation / publication permissions. Client-supplied information must not be represented as independently verified.
 
