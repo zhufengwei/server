@@ -128,4 +128,4 @@ The current NOMI GLOBAL website inquiry form is local-only: it prepares a text s
 4. **Project kickoff / 项目启动:** After both sides accept the proposal and terms, confirm the project owner, materials, permissions and milestones. / 双方确认建议书及商务条款后，确定负责人、资料、授权和里程碑。
 5. **Controlled delivery / 按范围交付:** Work is tracked against the approved scope; additional work requires an agreed change. / 按已批准范围跟踪交付，新增工作须另行确认变更。
 
-A completed checklist is not an order, contract, certification application or guarantee of commercial results. / 填写本清单不构成订单、合同或认证申请，也不代表对商业结果作出保证。
+A completed checklist is not an order, contract or certification application. It does not guarantee commercial results. / 填写本清单不构成订单、合同或认证申请，也不代表对商业结果作出保证。
