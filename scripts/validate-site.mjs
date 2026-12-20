@@ -351,6 +351,7 @@ if (!kickoffHomepage.includes("docs/project-kickoff-and-handover-pack.md") ||
 } else pass("Homepage links the client proposal and kickoff pack in both languages");
 
 
+const discoveryGuide = readFileSync("docs/client-discovery-and-proposal-worksheet.md", "utf8");
 const requiredDiscoverySections = [
   "20–30 分钟需求访谈流程",
   "四类服务的关键追问",
