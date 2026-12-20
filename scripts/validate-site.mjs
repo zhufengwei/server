@@ -132,6 +132,17 @@ if (!html.includes('id="inquiryForm"') || !html.includes('id="formStatus"')) {
   fail("Inquiry form or live status region is missing");
 } else pass("Inquiry form and live status region are present");
 
+const summaryBuilder = html.slice(html.indexOf("function buildText(d)"), html.indexOf("function isEmail"));
+if (!summaryBuilder.includes('if (d.name){ lines.push(t("Name:"') ||
+    !summaryBuilder.includes('if (d.email){ lines.push(t("Email:"')) {
+  fail("Optional name and email fields must be omitted from the inquiry summary when empty");
+} else pass("Inquiry summary omits blank optional name and email fields");
+
+if (!html.includes('"form.email.label":"您的邮箱（选填；如需回复请填写）"') ||
+    !html.includes("include it if you would like a reply")) {
+  fail("Inquiry email field must explain that a reply requires a contact email");
+} else pass("Inquiry email field explains the optional follow-up contact purpose");
+
 const serviceSummarySection = html.slice(html.indexOf("function collect()"), html.indexOf("function buildText"));
 if (!serviceSummarySection.includes('boxes[i].parentNode.querySelector("span")') ||
     serviceSummarySection.includes("services.push(boxes[i].value)")) {

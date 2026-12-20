@@ -678,7 +678,7 @@
         </div>
         <div class="grid grid-2">
           <div class="field" id="f-email">
-            <label for="email" data-i18n="form.email.label">Your email <span class="hint">(optional)</span></label>
+            <label for="email" data-i18n="form.email.label">Your email <span class="hint">(optional; include it if you would like a reply)</span></label>
             <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-err">
             <p class="error" id="email-err"></p>
           </div>
@@ -993,7 +993,7 @@
     "form.lead":"此表单仅在您的浏览器中生成咨询摘要，不会向 NOMI GLOBAL 发送资料，也不会由本页面保存。您可以复制或下载摘要，自行保存或通过其他渠道发送。",
     "form.name.label":"您的姓名（选填）",
     "form.company.label":"公司名称 *",
-    "form.email.label":"您的邮箱（选填）",
+    "form.email.label":"您的邮箱（选填；如需回复请填写）",
     "form.website.label":"公司网站（选填）",
     "form.optional":"（选填）",
     "form.market.label":"目标市场或国家（选填）",
@@ -1145,9 +1145,9 @@
     var lines = [];
     lines.push(t("NOMI GLOBAL website inquiry", "NOMI GLOBAL 网站咨询"));
     lines.push("");
-    lines.push(t("Name:", "姓名：") + " " + d.name);
+    if (d.name){ lines.push(t("Name:", "姓名：") + " " + d.name); }
     lines.push(t("Company:", "公司：") + " " + d.company);
-    lines.push(t("Email:", "邮箱：") + " " + d.email);
+    if (d.email){ lines.push(t("Email:", "邮箱：") + " " + d.email); }
     if (d.website){ lines.push(t("Website:", "网站：") + " " + d.website); }
     if (d.market){ lines.push(t("Target market:", "目标市场：") + " " + d.market); }
     lines.push(t("Sector:", "行业：") + " " + d.sector);
