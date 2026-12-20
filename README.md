@@ -53,6 +53,7 @@ A static bilingual website for **NOMI GLOBAL**, with an English homepage (`index
 | `docs/illustrative-export-readiness-assessment.md` | Clearly hypothetical client-readable assessment example with evidence, gap, standards-coordination and acceptance boundaries. |
 | `docs/illustrative-certification-readiness-pack.md` | Client-readable certification document inventory, independent-provider questions, status controls and acceptance checklist. |
 | `docs/lead-intake-security-and-privacy-checklist.md` | Pre-implementation security, data-minimization, retention, deletion, incident and release controls. |
+| `docs/gpt-overseas-opportunity-email-data-format.md` | GPT daily overseas-opportunity email subject, structured JSON schema, record types and evidence/confidence rules for n8n ingestion. |
 
 ## Requirements
 
