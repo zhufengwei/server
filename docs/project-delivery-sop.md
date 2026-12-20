@@ -71,6 +71,9 @@
 ### D. Website / SEO work
 - Approve legal identity, English company name, product facts, assets and publication rights before publication.
 - Keep SEO and AI-discovery recommendations evidence-led; do not guarantee ranking, citation or leads.
+- If SEO / AI-discoverability work is in scope, freeze the markets, languages, query sample, platforms, URLs and observation dates in the proposal; retain exact query/result evidence and distinguish cited, mentioned, not observed and not tested.
+- Maintain a verified company/product fact base; label client-provided claims and do not invent credentials, customers, capacity or independent verification.
+- Deliver a prioritized content/technical backlog with evidence, owner, dependency and closure criteria; treat writing, implementation and recurring monitoring as separate unless included.
 - Test links, responsive layout, language switch, keyboard access, forms and metadata.
 - Do not connect analytics, forms, email providers or other processors without explicit approval and privacy review.
 - Deployment and DNS changes require owner approval.

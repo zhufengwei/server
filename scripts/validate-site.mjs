@@ -468,6 +468,26 @@ if (!clientInputLinks.includes("docs/bilingual-client-input-checklist.md") ||
   fail("Homepage engagement section must link the bilingual client input checklist");
 } else pass("Homepage links the bilingual client input checklist in both languages");
 
+const proposalDoc = readFileSync("docs/client-proposal-template.md", "utf8");
+const proposalWebsiteSection = proposalDoc.slice(proposalDoc.indexOf("### D. 双语出海官网"), proposalDoc.indexOf("## 4."));
+const websiteEngagement = readFileSync("docs/service-engagement-options.md", "utf8");
+const websiteSop = readFileSync("docs/project-delivery-sop.md", "utf8");
+const scopeMatrixDoc = readFileSync("docs/service-scope-and-acceptance-matrix.md", "utf8");
+const aiScopeTerms = [
+  "SEO and AI search discoverability method",
+  "query themes/sample count",
+  "AI-answer observation log",
+  "prioritized content/technical backlog"
+];
+if (!aiScopeTerms.every((term) => proposalWebsiteSection.includes(term)) ||
+    !websiteEngagement.includes("scoped AI-answer observation") ||
+    !websiteEngagement.includes("sample counts and evidence fields") ||
+    !websiteSop.includes("distinguish cited, mentioned, not observed and not tested") ||
+    !scopeMatrixDoc.includes("query themes/sample count, AI platforms and observation rounds") ||
+    !scopeMatrixDoc.includes("ranking/citation guarantees")) {
+  fail("SEO and AI discoverability must be explicitly scoped and consistently reflected in proposal, service catalogue, SOP and quotation matrix");
+} else pass("SEO and AI discoverability scope is aligned across proposal, service catalogue, SOP and quotation matrix");
+
 const discoveryGuide = readFileSync("docs/client-discovery-and-proposal-worksheet.md", "utf8");
 const requiredDiscoverySections = [
   "20–30 分钟需求访谈流程",
