@@ -29,6 +29,12 @@ A single-file, bilingual (English default with a Chinese toggle) static landing 
 | `favicon.svg` | Lightweight NOMI GLOBAL browser icon. |
 | `robots.txt` | Basic public crawler policy. |
 | `README.md` | Setup, maintenance and release notes. |
+| `docs/export-readiness-assessment-playbook.md` | Internal seven-dimension method for evidence-based export-readiness assessments, prioritization and closure tracking. |
+| `docs/export-readiness-report-template.md` | Reusable client report structure for scope, evidence, findings, risk, priorities and action plan. |
+| `docs/market-and-buyer-research-playbook.md` | Research method for market selection, buyer mapping, public evidence, qualification, freshness and source controls. |
+| `docs/market-buyer-research-report-template.md` | Reusable market and buyer research report with prospect register, source log, exclusions and next steps. |
+| `docs/illustrative-buyer-research-deliverable.md` | Clearly hypothetical buyer-research example showing fit levels, evidence and non-guarantee boundaries. |
+| `docs/private-lead-intake-plan.md` | Private lead-intake architecture proposal; not enabled and subject to security, privacy and owner approval. |
 | `docs/client-onboarding-pack.md` | Client and product intake fields, evidence register and permission gates. |
 | `docs/project-delivery-sop.md` | Project stages, ownership, QA, change control and closeout. |
 | `docs/service-scope-and-acceptance-matrix.md` | Service work units, quotation structure, exclusions and acceptance criteria. |
