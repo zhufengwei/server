@@ -612,13 +612,17 @@ if (!localizedRouteHtml.startsWith('<!DOCTYPE html>\n<html lang="zh-CN">') ||
     !localizedRouteHtml.includes('<title>NOMI GLOBAL｜中国制造企业出海增长服务</title>') ||
     !localizedRouteHtml.includes('name="description" content="NOMI GLOBAL 为中国制造企业') ||
     !localizedRouteHtml.includes('property="og:locale" content="zh_CN"') ||
-    !localizedRouteHtml.includes('href="./index.html" lang="en">English page</a>')) {
+    !localizedRouteHtml.includes('href="./index.html" lang="en">English page</a>') ||
+    localizedRouteHtml.includes("Help China manufacturers build a practical path") ||
+    !localizedRouteHtml.includes("帮助中国制造企业建立可执行的出海增长路径。") ||
+    localizedRouteHtml.includes('id="langToggle"')) {
   fail("Standalone Chinese route must expose Chinese language metadata and a route back to English");
 } else pass("Standalone Chinese route has localized metadata and cross-language navigation");
 
 if (!bilingualLaunchChecklist.includes('lang="zh-CN"') ||
     !bilingualLaunchChecklist.includes("Chinese search/social descriptions") ||
-    !bilingualLaunchChecklist.includes("reciprocal hreflang links are added")) {
+    !bilingualLaunchChecklist.includes("reciprocal hreflang links are added") ||
+    !bilingualLaunchChecklist.includes("With JavaScript disabled, the Chinese route")) {
   fail("Launch QA checklist must test both language routes and domain-dependent hreflang setup");
 } else pass("Launch QA checklist covers both language routes and domain-dependent SEO links");
 
