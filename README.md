@@ -60,10 +60,10 @@ None beyond a modern web browser and a static file server. There is nothing to i
 
 ## Local preview
 
-Because the page is a single self-contained file, the simplest preview is to open it directly:
+Both language routes are self-contained HTML files. Open `index.html` for English or `zh.html` for Chinese:
 
 ```text
-Open index.html in your browser (double-click it, or drag it into a browser window).
+Open either `index.html` or `zh.html` in your browser (double-click it, or drag it into a browser window).
 ```
 
 If you prefer a local HTTP server (useful for testing how it behaves on a real origin), run one of the following from the repository root:
@@ -78,19 +78,19 @@ npx --yes serve .
 
 Then visit `http://localhost:8000/`.
 
-To check the mobile layout, open the browser dev tools, enable a narrow viewport (for example 390px wide) and confirm that the hamburger "Menu" button reveals the navigation and that the language toggle still works.
+To check the mobile layout, open the browser dev tools, enable a narrow viewport (for example 390px wide) and confirm that the hamburger "Menu" button reveals the navigation, the English page language toggle works, and the Chinese page links back to English.
 
 ## Static deployment
 
-Any static host works. Copy `index.html` (and optionally `README.md`) to your web root, or publish the repository contents as a static site.
+Any static host works. Publish both `index.html` and `zh.html`, along with `favicon.svg` and `robots.txt`, to the same web root, or publish the repository contents as a static site.
 
 - **GitHub Pages:** the file is already at the repository root as `index.html`, so enabling Pages on the `main` branch serves it at `https://&lt;owner&gt;.github.io/&lt;repo&gt;/`.
 - **Netlify / Vercel / Cloudflare Pages:** set the build command to none and the publish/output directory to the repository root. No framework preset is needed.
-- **Any nginx/Apache/object-storage host:** upload `index.html` and serve it as `text/html`.
+- **Any nginx/Apache/object-storage host:** upload both `index.html` and `zh.html` and serve them as `text/html`.
 
 There are no environment variables, no server-side code and no API endpoints to configure.
 
-Because there is no build step, updates are made by editing `index.html` and re-uploading/committing it.
+There is no runtime framework build. For content updates, edit `index.html` and its `ZH` dictionary, then run `node scripts/build-zh-page.mjs --write` to regenerate `zh.html`. CI runs the same generator in check-only mode. Do not edit `zh.html` directly.
 
 ## Editing contact details
 
@@ -105,7 +105,7 @@ var SITE_CONFIG = {
 - **To publish a contact email address:** replace the empty string with the real address, for example `contactEmail: "hello@example.com"`. Save and redeploy.
 - **To leave it unpublished:** keep the value as an empty string. The page then never claims an address exists, and the footer states that no office address, phone number or email address is published on this site yet.
 
-Other text you may want to change is stored in the same inline script, in the `ZH` translation object. Each entry is keyed (for example `"hero.title"`, `"form.submit"`) and pairs an English string that is written directly in the HTML with its Chinese equivalent. To edit the English copy, change the text inside the element that carries the matching `data-i18n` attribute; to edit the Chinese copy, change the matching key in `ZH`. Both languages are updated live by the language toggle, which also sets the `lang` attribute on the `&lt;html&gt;` element.
+Other text you may want to change is stored in the same inline script, in the `ZH` translation object. Each entry is keyed (for example `"hero.title"`, `"form.submit"`) and pairs an English string that is written directly in the HTML with its Chinese equivalent. To edit the English copy, change the text inside the element that carries the matching `data-i18n` attribute; to edit the Chinese copy, change the matching key in `ZH`. The English page updates its visible language and document `lang` attribute through the toggle. The Chinese route is generated with Chinese text already present in its HTML; after editing the source copy or `ZH` dictionary, regenerate it with `node scripts/build-zh-page.mjs --write`.
 
 Design tokens (deep navy, warm off-white, lime accent, radii, shadows, max width) are CSS custom properties at the top of the `&lt;style&gt;` block:
 
@@ -203,7 +203,7 @@ The certification section states explicitly that NOMI GLOBAL provides **readines
 
 ## Browser support
 
-Targeted at current evergreen desktop and mobile browsers (Chrome, Edge, Firefox, Safari). The layout uses CSS Grid and Flexbox, honours `prefers-reduced-motion`, and the page remains readable with JavaScript disabled — the English content is present in the HTML, while the language toggle and the inquiry form require JavaScript.
+Targeted at current evergreen desktop and mobile browsers (Chrome, Edge, Firefox, Safari). The layout uses CSS Grid and Flexbox, honours `prefers-reduced-motion`, and both routes retain their respective language content with JavaScript disabled. The English-page language toggle and the local-draft inquiry form require JavaScript.
 
 ## Search and brand foundations
 
