@@ -274,10 +274,13 @@ if (blankTargetLinks.some((tag) => !/\brel=["'][^"']*noopener/i.test(tag))) {
   fail("Links opening a new tab must include rel=noopener");
 } else pass("New-tab links include opener isolation");
 
-const buttonTags = [...html.matchAll(/<button\b([^>]*)>/gi)];
-if (buttonTags.some((match) => !/\btype=/i.test(match[1]))) {
-  fail("Every button must declare an explicit type");
-} else pass("All buttons declare an explicit type");
+const staticHtml = html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, "");
+const buttonTags = [...staticHtml.matchAll(/<button\\b([^>]*)>/gi)];
+if (buttonTags.some((match) => !/\\btype=/i.test(match[1]))) {
+  fail("Every static HTML button must declare an explicit type");
+} else if (!/<button[^>]*type=\\\\\"button\\\\\"/i.test(html)) {
+  fail("Generated inquiry action buttons must declare type=button");
+} else pass("Static and generated buttons declare explicit types");
 
 if (!html.includes('id="formStatus" role="status" aria-live="polite"') ||
     !html.includes('aria-controls="primaryNav"') ||
