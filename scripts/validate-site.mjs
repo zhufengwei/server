@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md", "docs/market-and-buyer-research-playbook.md", "docs/market-buyer-research-report-template.md", "docs/illustrative-buyer-research-deliverable.md", "docs/private-lead-intake-plan.md", "docs/client-onboarding-pack.md", "docs/project-delivery-sop.md", "docs/service-scope-and-acceptance-matrix.md", "docs/client-discovery-and-proposal-worksheet.md", "docs/project-kickoff-and-handover-pack.md", "docs/client-website-delivery-and-acceptance-checklist.md", "docs/client-proposal-template.md", "docs/illustrative-export-readiness-assessment.md", "docs/illustrative-certification-readiness-pack.md", "docs/lead-intake-security-and-privacy-checklist.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 const readme = readFileSync("README.md", "utf8");
@@ -396,6 +396,25 @@ if (!kickoffHomepage.includes("docs/project-kickoff-and-handover-pack.md") ||
   fail("Homepage engagement section must link the client proposal and kickoff pack in both languages");
 } else pass("Homepage links the client proposal and kickoff pack in both languages");
 
+
+const websiteAcceptance = readFileSync("docs/client-website-delivery-and-acceptance-checklist.md", "utf8");
+const websiteAcceptanceRequirements = [
+  "Project baseline", "Client inputs and publication rights", "Information architecture and page content",
+  "Design, responsive layout and accessibility", "Language and localization",
+  "Search visibility and structured data", "Forms, privacy and integrations",
+  "Performance, security and technical checks", "Test record and defect handling",
+  "Launch and handover", "Acceptance record"
+];
+if (!websiteAcceptanceRequirements.every((term) => websiteAcceptance.includes(term)) ||
+    !websiteAcceptance.includes("SEO implementation does not guarantee indexing") ||
+    !websiteAcceptance.includes("Never place API keys")) {
+  fail("Website delivery checklist must cover scope, content rights, QA, privacy, security and outcome boundaries");
+} else pass("Bilingual website delivery checklist covers inputs, acceptance and release safeguards");
+const websiteEngagementSection = html.slice(html.indexOf('id="engagements"'), html.indexOf('id="deliverables"'));
+if (!websiteEngagementSection.includes("docs/client-website-delivery-and-acceptance-checklist.md") ||
+    !websiteEngagementSection.includes('"eng.docs.website"')) {
+  fail("Homepage engagement section must link the website delivery and acceptance checklist in both languages");
+} else pass("Homepage links the website delivery and acceptance checklist in both languages");
 
 const discoveryGuide = readFileSync("docs/client-discovery-and-proposal-worksheet.md", "utf8");
 const requiredDiscoverySections = [
