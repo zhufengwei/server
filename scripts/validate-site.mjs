@@ -7,7 +7,7 @@ const fail = (message) => {
 };
 const pass = (message) => console.log("PASS: " + message);
 
-for (const path of ["index.html", "favicon.svg", "robots.txt"]) {
+for (const path of ["index.html", "favicon.svg", "robots.txt", "docs/export-readiness-assessment-playbook.md", "docs/export-readiness-report-template.md"]) {
   if (!existsSync(path)) fail("Missing required file: " + path);
 }
 if (process.exitCode) process.exit(1);
@@ -72,10 +72,37 @@ if (!html.includes('id="inquiryForm"') || !html.includes('id="formStatus"')) {
   fail("Inquiry form or live status region is missing");
 } else pass("Inquiry form and live status region are present");
 
-if (!html.includes("does not send or store your details") ||
-    !html.includes("no inquiry is delivered to NOMI GLOBAL through this page")) {
+if (!html.includes("Nothing is sent to NOMI GLOBAL or stored by this page.") ||
+    !html.includes("Nothing you type is uploaded or stored by this page.")) {
   fail("Inquiry form delivery limitation must remain explicit");
 } else pass("Inquiry form limitation is explicit");
+
+if (!html.includes('id=\\\"downloadBtn\\\"') || !html.includes("function downloadText") ||
+    !html.includes("URL.createObjectURL") || !html.includes("URL.revokeObjectURL")) {
+  fail("Local inquiry download action is incomplete");
+} else pass("Local inquiry download action and object-URL cleanup are present");
+
+const playbook = readFileSync("docs/export-readiness-assessment-playbook.md", "utf8");
+const dimensions = [...playbook.matchAll(/^### Dimension [A-G] —/gm)];
+if (dimensions.length !== 7) fail("Assessment playbook must define exactly seven dimensions");
+else pass("Assessment playbook defines all seven dimensions");
+if (!playbook.includes("V1 — Primary evidence") ||
+    !playbook.includes("V4 — Unverified / missing") ||
+    !playbook.includes("Seven-dimension scoring rubric")) {
+  fail("Assessment evidence-confidence rubric is incomplete");
+} else pass("Assessment evidence-confidence and scoring rubrics are present");
+if (!playbook.includes("does not guarantee certification") ||
+    !playbook.includes("not a formal audit")) {
+  fail("Assessment playbook disclaimer is incomplete");
+} else pass("Assessment playbook states its service boundaries");
+
+const reportTemplate = readFileSync("docs/export-readiness-report-template.md", "utf8");
+if (!reportTemplate.includes("Seven-dimension summary") ||
+    !reportTemplate.includes("Priority gap register") ||
+    !reportTemplate.includes("Evidence register") ||
+    !reportTemplate.includes("Client factual review")) {
+  fail("Client report template is missing required report sections");
+} else pass("Client report template contains assessment, gap, evidence and review sections");
 
 const favicon = readFileSync("favicon.svg", "utf8");
 if (!/<svg[\s>]/i.test(favicon)) fail("favicon.svg is not an SVG document");
