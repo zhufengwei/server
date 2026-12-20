@@ -770,7 +770,7 @@ function validateTextContrast(routeHtml, routeName) {
       failures.push("visible focus outline against " + backgroundName + " (minimum 3:1)");
     }
   }
-  if (!routeHtml.includes(".site-header :focus-visible,.hero :focus-visible,.site-footer :focus-visible{outline-color:var(--lime)}")) {
+  if (!routeHtml.includes(".skip:focus-visible,.site-header :focus-visible,.hero :focus-visible,.site-footer :focus-visible{outline-color:var(--lime)}")) {
     failures.push("dark-surface focus outlines must switch to the high-contrast lime token");
   }
   if (failures.length) fail(routeName + ": WCAG contrast failures: " + failures.join("; "));
