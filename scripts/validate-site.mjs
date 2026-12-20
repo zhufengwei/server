@@ -613,10 +613,12 @@ if (!releaseGuardViewportMeta || !releaseGuardReducedMotion || !releaseGuardResp
 
 const releaseGuardInquiryFormTag = html.match(/<form\b([^>]*)id=["']inquiryForm["']([^>]*)>/i);
 const releaseGuardInquiryFormHasAction = releaseGuardInquiryFormTag && /\baction\s*=/i.test(releaseGuardInquiryFormTag[0]);
-const releaseGuardInquiryFormPreventsSubmission = /form\.addEventListener\(["']submit["'],\s*function\(e\)\s*\{\s*e\.preventDefault\(\)/.test(html);
-if (!releaseGuardInquiryFormTag || releaseGuardInquiryFormHasAction || !releaseGuardInquiryFormPreventsSubmission) {
-  fail("Inquiry form must remain local-only until an approved secure intake endpoint and privacy design exist");
-} else pass("Inquiry form remains local-only and does not post visitor data");
+const releaseGuardInquiryFormUsesLocalClick = /prepareBtn\.addEventListener\(["']click["']/.test(html);
+const releaseGuardPrepareButtonIsNonSubmit = /<button\b(?=[^>]*\bid=["']prepareInquiryBtn["'])(?=[^>]*\btype=["']button["'])[^>]*>/i.test(html);
+if (!releaseGuardInquiryFormTag || releaseGuardInquiryFormHasAction ||
+    !releaseGuardInquiryFormUsesLocalClick || !releaseGuardPrepareButtonIsNonSubmit) {
+  fail("Inquiry form must remain local-only and use a non-submitting JavaScript-only preparation control");
+} else pass("Inquiry form remains local-only and has no native submit path");
 
 const workflowConfig = readFileSync(".github/workflows/site-check.yml", "utf8");
 if (!workflowConfig.includes("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1") ||
