@@ -1,0 +1,8 @@
+{
+  "subject": "NOMI Daily Leads 2026-12-21",
+  "from": "NOMI Synthetic Research <synthetic-research@example.test>",
+  "to": "intake@example.test",
+  "date": "2026-12-21T02:05:00.000Z",
+  "messageId": "<fixture-invalid-anonymous-customer@example.test>",
+  "textPlain": "合成修正测试邮件（非真实商机）：同一匿名低可信度线索已改为 procurement_signal。\n\n```json\n{\n  \"schema_version\": \"1.0\",\n  \"data_date\": \"2026-12-21\",\n  \"email_summary\": \"合成修正测试：匿名低可信度线索已正确归类为采购信号。\",\n  \"records\": [\n    {\n      \"record_type\": \"procurement_signal\",\n      \"company\": \"\",\n      \"country\": \"法国\",\n      \"contact_name\": \"\",\n      \"email\": \"\",\n      \"website\": \"\",\n      \"demand\": \"Synthetic anonymous demand correctly classified as procurement_signal\",\n      \"product_line\": \"光伏配件\",\n      \"source_url\": \"https://example-leads.example/signals/4001\",\n      \"record_date\": \"2026-12-21\",\n      \"confidence\": 0.4,\n      \"verification_status\": \"待核实\",\n      \"outreach_eligible\": false,\n      \"evidence\": \"Synthetic corrected fixture: anonymous low-confidence procurement signal\"\n    }\n  ]\n}\n```\n"
+}

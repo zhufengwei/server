@@ -25,3 +25,5 @@ jobs:
         run: node scripts/validate-site.mjs
       - name: Verify generated Chinese page is synchronized
         run: node scripts/build-zh-page.mjs
+      - name: Run overseas opportunity intake tests
+        run: node --test tests/*.test.mjs
